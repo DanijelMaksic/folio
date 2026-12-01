@@ -56,9 +56,16 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
                      <div className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground mb-1">
                         <Link
                            to={`/documents/${n.documentId}/pages/${n.pageNumber}`}
-                           className="underline"
+                           className="hover:underline text-primary underline-offset-4"
                         >
-                           {n.documentTitle} • {n.pageTitle}
+                           {n.documentTitle}
+                        </Link>
+                        <span>•</span>
+                        <Link
+                           to={`/documents/${n.documentId}/pages/${n.pageNumber}`}
+                           className="hover:underline text-primary underline-offset-4"
+                        >
+                           {n.pageTitle}
                         </Link>
                         <span>•</span>
                         <span>

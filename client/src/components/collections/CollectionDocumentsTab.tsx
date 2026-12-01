@@ -24,7 +24,7 @@ function CollectionDocumentsTab({
                      Your collection is empty.{' '}
                      <Link
                         to="/documents"
-                        className="text-primary underline underline-offset-4 hover:opacity-80 transition-opacity"
+                        className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
                      >
                         Go to documents
                      </Link>{' '}

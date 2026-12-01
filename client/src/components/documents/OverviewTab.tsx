@@ -64,7 +64,7 @@ function OverviewTab() {
                            {approvedTranscription.username ? (
                               <Link
                                  to={`/users/${approvedTranscription.username}`}
-                                 className="font-semibold underline text-primary"
+                                 className="font-semibold hover:underline text-primary underline-offset-4"
                               >
                                  {approvedTranscription.username}
                               </Link>

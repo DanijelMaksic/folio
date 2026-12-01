@@ -50,7 +50,10 @@ function BreadcrumbLink({
       defaultTagName: 'a',
       props: mergeProps<'a'>(
          {
-            className: cn('transition-colors hover:underline', className),
+            className: cn(
+               'transition-colors hover:underline underline-offset-4',
+               className,
+            ),
          },
          props,
       ),

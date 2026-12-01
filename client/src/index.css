@@ -15,6 +15,7 @@
    --color-popover: var(--popover);
    --color-popover-foreground: var(--popover-foreground);
    --color-primary: var(--primary);
+   --color-primary-hover: var(--primary-hover);
    --color-primary-foreground: var(--primary-foreground);
    --color-secondary: var(--secondary);
    --color-secondary-foreground: var(--secondary-foreground);
@@ -72,6 +73,7 @@
    --popover: #fff;
    --popover-foreground: var(--color-stone-900);
    --primary: var(--color-teal-700);
+   --primary-hover: var(--color-teal-600);
    --primary-foreground: #fff;
    --secondary: var(--color-stone-100);
    --secondary-foreground: var(--color-stone-900);
@@ -106,6 +108,7 @@
    --popover: var(--color-stone-900);
    --popover-foreground: var(--color-stone-50);
    --primary: var(--color-teal-400);
+   --primary-hover: var(--color-teal-500);
    --primary-foreground: var(--color-teal-950);
    --secondary: var(--color-stone-800);
    --secondary-foreground: var(--color-stone-50);

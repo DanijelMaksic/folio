@@ -48,7 +48,7 @@ function AboutTab({ collection }: { collection: Collection }) {
                <button
                   type="button"
                   onClick={() => setIsEditOpen(true)}
-                  className="text-primary underline underline-offset-4 hover:opacity-80 transition-opacity"
+                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
                >
                   Write one now.
                </button>
@@ -64,7 +64,7 @@ function AboutTab({ collection }: { collection: Collection }) {
          value: collection.creatorUsername ? (
             <Link
                to={`/users/${collection.creatorUsername}`}
-               className="text-primary underline underline-offset-4 hover:opacity-80"
+               className="text-primary hover:underline underline-offset-4"
             >
                {displayName(collection.creatorName)}
             </Link>
@@ -89,7 +89,7 @@ function AboutTab({ collection }: { collection: Collection }) {
             ) : (
                <Link
                   to={`/collections/?cat=${collection.categorySlug}`}
-                  className="text-primary underline underline-offset-4 hover:opacity-80"
+                  className="text-primary hover:underline underline-offset-4"
                >
                   {collection.categoryName}
                </Link>

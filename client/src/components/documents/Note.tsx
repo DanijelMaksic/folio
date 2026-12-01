@@ -76,13 +76,15 @@ function Note({ note }: { note: NoteData }) {
    return (
       <div className="flex gap-3">
          {avatar ? (
-            <Link to={`/users/${username}`}>
-               <img
-                  src={avatar}
-                  alt={`${session?.user?.name || session?.user.username}'s avatar`}
-                  className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2"
-               />
-            </Link>
+            <div>
+               <Link to={`/users/${username}`}>
+                  <img
+                     src={avatar}
+                     alt={`${session?.user?.name || session?.user.username}'s avatar`}
+                     className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2"
+                  />
+               </Link>
+            </div>
          ) : (
             <Link
                to={`/users/${username}`}
@@ -96,7 +98,7 @@ function Note({ note }: { note: NoteData }) {
             <div className="flex items-center gap-3 text-sm mb-1">
                <Link
                   to={`/users/${username}`}
-                  className="font-semibold hover:underline"
+                  className="font-semibold hover:underline underline-offset-4 hover:text-primary"
                >
                   {username}
                </Link>

@@ -107,21 +107,20 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
                      className="border rounded-md bg-muted py-3 px-6"
                   >
                      <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm text-muted-foreground mb-1">
-                        <div>
+                        <div className="flex items-center gap-1.5">
                            <Link
                               to={`/documents/${t.documentId}`}
-                              className="hover:underline"
+                              className="hover:underline text-primary underline-offset-4"
                            >
                               {t.documentTitle.length > 40
                                  ? `${t.documentTitle.slice(0, 40)}...`
                                  : t.documentTitle}
-                           </Link>{' '}
+                           </Link>
                            <span>•</span>
                            <Link
-                              className="hover:underline"
+                              className="hover:underline text-primary underline-offset-4"
                               to={`/documents/${t.documentId}/pages/${t.pageNumber}`}
                            >
-                              {' '}
                               {t.pageTitle.length > 20
                                  ? `${t.pageTitle.slice(0, 20)}...`
                                  : t.pageTitle}{' '}
@@ -133,7 +132,7 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
                            ) : (
                               <>
                                  •{' '}
-                                 <span className="text-sm border border-border capitalize  bg-muted rounded-md text-gray-500 px-2 py-1">
+                                 <span className="text-sm border border-border capitalize bg-muted rounded-md text-muted-foreground px-2 py-0.5">
                                     Replaced
                                  </span>
                               </>
@@ -144,7 +143,7 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
                            <span>Approved by:</span>{' '}
                            <Link
                               to={`/users/${t.approverUsername}`}
-                              className="hover:underline"
+                              className="hover:underline text-primary underline-offset-4"
                            >
                               {t.approverUsername}
                            </Link>

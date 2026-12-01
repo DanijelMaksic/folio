@@ -104,7 +104,7 @@ function VersionsTab() {
                   >
                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                         {v.transcriptionId === approved?.id && (
-                           <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
+                           <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground dark:font-semibold">
                               Current
                            </span>
                         )}
@@ -115,7 +115,7 @@ function VersionsTab() {
                            {v.authorUsername ? (
                               <Link
                                  to={`/users/${v.authorUsername}`}
-                                 className="hover:underline"
+                                 className="text-primary hover:underline underline-offset-4"
                               >
                                  {v.authorUsername}
                               </Link>
@@ -129,7 +129,7 @@ function VersionsTab() {
                            {v.approverUsername ? (
                               <Link
                                  to={`/users/${v.approverUsername}`}
-                                 className="hover:underline"
+                                 className="text-primary hover:underline underline-offset-4"
                               >
                                  {v.approverUsername}
                               </Link>

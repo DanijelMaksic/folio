@@ -36,7 +36,10 @@ function RevisionHistoryTab() {
    if (!session)
       return (
          <div className="text-[1rem] mt-2">
-            <Link to="/sign-in" className="hover:underline font-semibold">
+            <Link
+               to="/sign-in"
+               className="hover:underline font-semibold text-primary underline-offset-4"
+            >
                Sign in
             </Link>{' '}
             <span>to see your transcription history</span>
