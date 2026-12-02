@@ -131,7 +131,6 @@
    --sidebar-primary-foreground: var(--color-teal-950);
    --sidebar-accent: var(--color-stone-800);
    --sidebar-accent-foreground: var(--color-stone-50);
-   --sidebar-border: oklch(1 0 0 / 10%);
    --sidebar-ring: var(--color-teal-400);
 }
 

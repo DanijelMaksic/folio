@@ -50,7 +50,7 @@ export default function Dashboard() {
          {isEditor(user?.globalRole) && (
             <Link
                to="/category-settings"
-               className="rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background flex flex-col gap-1 dark:bg-muted"
+               className="rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted flex flex-col gap-1 dark:bg-muted"
             >
                <h3 className="text-xl font-medium">Category settings</h3>
                <p className="text-muted-foreground text-sm">
@@ -87,7 +87,7 @@ export default function Dashboard() {
                {data?.recentDocuments.length! > 0 && (
                   <Link
                      to={`/users/${user?.username}`}
-                     className="text-sm text-muted-foreground hover:underline"
+                     className="text-sm text-muted-foreground hover:underline underline-offset-4"
                   >
                      View all
                   </Link>

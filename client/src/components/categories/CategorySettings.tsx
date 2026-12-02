@@ -104,7 +104,7 @@ export default function CategorySettings() {
             <p className="text-muted-foreground">No categories yet.</p>
          )}
 
-         <ul className="divide-y border rounded-md">
+         <ul className="divide-y border rounded-md dark:bg-input/20">
             {categories.map((c) => (
                <li key={c.id} className="flex items-center gap-3 p-3">
                   {editing?.id === c.id ? (

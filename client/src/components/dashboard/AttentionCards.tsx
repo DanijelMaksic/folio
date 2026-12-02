@@ -38,7 +38,7 @@ export function AttentionCards({
                key={c.key}
                to={c.to}
                data-testid={`attention-${c.key}`}
-               className="flex items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background dark:bg-muted"
+               className="flex items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background dark:bg-muted dark:border-muted"
             >
                <span className="text-3xl font-semibold">{c.count}</span>
                <span className="text-sm text-muted-foreground">{c.label}</span>

@@ -94,7 +94,7 @@ function Note({ note }: { note: NoteData }) {
             </Link>
          )}
 
-         <div className="border rounded-md bg-background dark:bg-muted flex-1 pt-3 pb-6 px-6">
+         <div className="border dark:border-input/0 rounded-md bg-background dark:bg-input/30 flex-1 pt-3 pb-6 px-6">
             <div className="flex items-center gap-3 text-sm mb-1">
                <Link
                   to={`/users/${name}`}

@@ -37,7 +37,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
    });
 
    return (
-      <Card key={item.id}>
+      <Card key={item.id} className="dark:ring-0">
          <CardHeader>
             <CardTitle className="text-lg">
                {item.documentTitle.length > 40

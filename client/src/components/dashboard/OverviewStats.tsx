@@ -38,7 +38,7 @@ export function OverviewStats({ stats, isLoading }: Props) {
          {items.map((item) => (
             <div
                key={item.label}
-               className="rounded-lg border p-4 dark:bg-muted"
+               className="rounded-lg border p-4 dark:bg-muted dark:border-muted"
             >
                <dt className="text-xs text-muted-foreground">{item.label}</dt>
                <dd className="text-2xl font-semibold">{item.value}</dd>

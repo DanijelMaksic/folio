@@ -61,7 +61,7 @@ function RejectRoleRequestModal({
       >
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
-               <DialogTitle>Reject request</DialogTitle>
+               <DialogTitle className="text-lg">Reject request</DialogTitle>
                <DialogDescription>
                   {applicant ?? 'Deleted user'} will be notified by email. You
                   can include a reason, but it's optional.
