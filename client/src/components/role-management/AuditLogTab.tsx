@@ -159,7 +159,7 @@ function AuditLogTab() {
                   <div className="flex items-center gap-1.5">
                      <Link
                         to={`/users/${c.actorUsername}`}
-                        className="font-medium underline hover:text-gray-700"
+                        className="font-medium hover:underline underline-offset-4 text-primary"
                      >
                         {c.actorUsername ?? 'Deleted user'}
                      </Link>
@@ -171,7 +171,7 @@ function AuditLogTab() {
                      )}
                      <Link
                         to={`/users/${c.targetUsername}`}
-                        className="font-medium underline hover:text-gray-700"
+                        className="font-medium hover:underline underline-offset-4 text-primary"
                      >
                         {c.targetUsername ?? 'Deleted user'}
                      </Link>

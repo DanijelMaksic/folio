@@ -193,7 +193,7 @@ function RoleRequestsTab() {
 
                               <div>
                                  <Link
-                                    className="hover:underline font-medium text-lg"
+                                    className="hover:underline font-medium text-lg underline-offset-4 hover:text-primary"
                                     to={`/users/${request.username}`}
                                  >
                                     {request.name}

@@ -1,4 +1,10 @@
 import { Button } from '@/components/ui/button';
+import {
+   Dialog,
+   DialogContent,
+   DialogHeader,
+   DialogTitle,
+} from '@/components/ui/dialog';
 
 interface DeleteModalProps {
    heading: string;
@@ -16,9 +22,18 @@ function DeleteModal({
    onClose,
 }: DeleteModalProps) {
    return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-         <div className="bg-background rounded-xl p-6 w-full max-w-md space-y-4">
-            <h2 className="text-lg font-semibold">{heading}</h2>
+      <Dialog
+         open
+         onOpenChange={(open) => {
+            if (!open) onClose();
+         }}
+      >
+         <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+               <DialogTitle className="text-lg font-semibold">
+                  {heading}
+               </DialogTitle>
+            </DialogHeader>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
 
@@ -35,13 +50,13 @@ function DeleteModal({
                <Button
                   onClick={onDelete}
                   disabled={isPending}
-                  className="bg-red-700"
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive-hover"
                >
                   {isPending ? 'Deleting...' : 'Delete'}
                </Button>
             </div>
-         </div>
-      </div>
+         </DialogContent>
+      </Dialog>
    );
 }
 

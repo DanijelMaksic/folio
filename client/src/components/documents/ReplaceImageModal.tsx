@@ -12,6 +12,12 @@ import {
    AttachmentTitle,
 } from '@/components/ui/attachment';
 import { Paperclip, X } from 'lucide-react';
+import {
+   Dialog,
+   DialogContent,
+   DialogHeader,
+   DialogTitle,
+} from '@/components/ui/dialog';
 
 interface ReplaceImageModalProps {
    pageId: string;
@@ -83,12 +89,21 @@ function ReplaceImageModal({
    };
 
    return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-         <div className="bg-background rounded-lg p-6 w-full max-w-sm space-y-4 border">
-            <h2 className="text-lg font-semibold">Change Page Image</h2>
+      <Dialog
+         open
+         onOpenChange={(open) => {
+            if (!open) onClose();
+         }}
+      >
+         <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+               <DialogTitle className="text-lg font-semibold">
+                  Change page image
+               </DialogTitle>
+            </DialogHeader>
 
             <div className="space-y-2">
-               <Label>New Image</Label>
+               <Label>New image</Label>
 
                <input
                   ref={fileInputRef}
@@ -162,8 +177,8 @@ function ReplaceImageModal({
                   {replaceImage.isPending ? 'Uploading...' : 'Change Image'}
                </Button>
             </div>
-         </div>
-      </div>
+         </DialogContent>
+      </Dialog>
    );
 }
 

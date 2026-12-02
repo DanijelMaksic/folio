@@ -25,6 +25,7 @@
    --color-accent-foreground: var(--accent-foreground);
    --color-destructive: var(--destructive);
    --color-destructive-foreground: var(--destructive-foreground);
+   --color-destructive-hover: var(--destructive-hover);
    --color-border: var(--border);
    --color-input: var(--input);
    --color-ring: var(--ring);
@@ -82,6 +83,8 @@
    --accent: var(--color-stone-100);
    --accent-foreground: var(--color-stone-900);
    --destructive: var(--color-red-600);
+   --destructive-foreground: var(--color-red-50);
+   --destructive-hover: var(--color-red-700);
    --border: var(--color-stone-300);
    --input: var(--color-stone-200);
    --ring: var(--color-teal-600);
@@ -116,7 +119,9 @@
    --muted-foreground: var(--color-stone-400);
    --accent: var(--color-stone-800);
    --accent-foreground: var(--color-stone-50);
-   --destructive: var(--color-red-400);
+   --destructive: var(--color-red-700);
+   --destructive-foreground: var(--color-red-50);
+   --destructive-hover: var(--color-red-600);
    --border: oklch(1 0 0 / 10%);
    --input: oklch(1 0 0 / 15%);
    --ring: var(--color-teal-400);

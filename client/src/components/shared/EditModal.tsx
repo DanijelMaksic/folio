@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import {
    Dialog,
    DialogContent,
-   DialogDescription,
    DialogFooter,
    DialogHeader,
    DialogTitle,
@@ -56,8 +55,6 @@ function EditModal({
    });
 
    const [categoryId, setCategoryId] = useState(initialCategoryId ?? '');
-   const categoryDirty =
-      hasCategory && categoryId !== (initialCategoryId ?? '');
 
    const titleLength = watch('title')?.length ?? 0;
    const descriptionLength = watch('description')?.length ?? 0;

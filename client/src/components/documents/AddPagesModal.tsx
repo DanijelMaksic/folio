@@ -14,6 +14,12 @@ import {
 } from '@/components/ui/attachment';
 import { Paperclip, X } from 'lucide-react';
 import { IMAGES_MAX_TOTAL_BYTES } from '@shared';
+import {
+   Dialog,
+   DialogContent,
+   DialogHeader,
+   DialogTitle,
+} from '@/components/ui/dialog';
 
 interface SelectedFile {
    file: File;
@@ -125,9 +131,18 @@ function AddPagesModal({ documentId, onSuccess, onClose }: AddPagesModalProps) {
    };
 
    return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-         <div className="bg-background rounded-lg p-6 w-full max-w-xl space-y-4 border">
-            <h2 className="text-lg font-semibold">Add Pages</h2>
+      <Dialog
+         open
+         onOpenChange={(open) => {
+            if (!open) onClose();
+         }}
+      >
+         <DialogContent className="min-w-xl sm:max-w-md">
+            <DialogHeader>
+               <DialogTitle className="text-lg font-semibold">
+                  Add pages
+               </DialogTitle>
+            </DialogHeader>
 
             <div className="space-y-2">
                <Label>Images</Label>
@@ -196,8 +211,8 @@ function AddPagesModal({ documentId, onSuccess, onClose }: AddPagesModalProps) {
                   {addPages.isPending ? 'Uploading...' : 'Add Pages'}
                </Button>
             </div>
-         </div>
-      </div>
+         </DialogContent>
+      </Dialog>
    );
 }
 

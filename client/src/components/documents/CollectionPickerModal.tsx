@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import SearchBar from '@/components/shared/SearchBar';
 import { trpc } from '@/lib/trpc';
+import {
+   Dialog,
+   DialogContent,
+   DialogHeader,
+   DialogTitle,
+} from '@/components/ui/dialog';
 
 const PAGE_SIZE = 10;
 
@@ -57,9 +63,18 @@ function CollectionPickerModal({
    const showSearch = search.length > 0 || totalPages > 1;
 
    return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-         <div className="bg-background rounded-xl p-6 w-full max-w-md space-y-4">
-            <h2 className="text-lg font-semibold">Add to collection</h2>
+      <Dialog
+         open
+         onOpenChange={(open) => {
+            if (!open) onClose();
+         }}
+      >
+         <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+               <DialogTitle className="text-lg font-semibold">
+                  Add to collection
+               </DialogTitle>
+            </DialogHeader>
 
             {noCollections ? (
                <div>
@@ -149,8 +164,8 @@ function CollectionPickerModal({
                   </Button>
                )}
             </div>
-         </div>
-      </div>
+         </DialogContent>
+      </Dialog>
    );
 }
 
