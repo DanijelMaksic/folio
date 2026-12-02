@@ -3,6 +3,7 @@
 - Home page (general info, FAQ)
 - Contributor being able to suggest a category
 - New E2E tests
+- Modal for deleting notes
 
 ## Things to fix
 

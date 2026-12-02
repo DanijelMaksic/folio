@@ -50,7 +50,7 @@ export default function Dashboard() {
          {isEditor(user?.globalRole) && (
             <Link
                to="/category-settings"
-               className="rounded-lg border p-4 transition-colors hover:bg-muted flex flex-col gap-1"
+               className="rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background flex flex-col gap-1 dark:bg-muted"
             >
                <h3 className="text-xl font-medium">Category settings</h3>
                <p className="text-muted-foreground text-sm">

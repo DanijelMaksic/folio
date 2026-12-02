@@ -36,7 +36,10 @@ export function OverviewStats({ stats, isLoading }: Props) {
    return (
       <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
          {items.map((item) => (
-            <div key={item.label} className="rounded-lg border p-4">
+            <div
+               key={item.label}
+               className="rounded-lg border p-4 dark:bg-muted"
+            >
                <dt className="text-xs text-muted-foreground">{item.label}</dt>
                <dd className="text-2xl font-semibold">{item.value}</dd>
                {item.hint && (

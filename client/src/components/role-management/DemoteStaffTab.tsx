@@ -129,13 +129,13 @@ function DemoteStaffTab() {
                         <div className="flex flex-col text-sm">
                            <Link
                               to={`/users/${s.username}`}
-                              className="font-medium text-[1rem] hover:underline"
+                              className="font-medium text-[1rem] hover:underline underline-offset-4 hover:text-primary"
                            >
                               {s.name}
                            </Link>
                         </div>
 
-                        <span className="border border-border px-2.5 py-0.5 rounded-full text-gray-600">
+                        <span className="border border-border px-2.5 py-0.5 rounded-full text-foreground">
                            {s.globalRole}
                         </span>
                      </div>

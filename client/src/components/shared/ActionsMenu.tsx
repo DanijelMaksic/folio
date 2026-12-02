@@ -87,7 +87,7 @@ function ActionsMenu({
 
                {onDelete && (
                   <DropdownMenuItem
-                     className="text-red-600 focus:bg-red-100 focus:text-red-700 transition-all"
+                     className="text-red-600 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-400"
                      data-testid="delete-modal-btn"
                      onClick={onDelete}
                   >

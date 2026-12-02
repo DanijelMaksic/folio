@@ -49,8 +49,9 @@ function DeleteModal({
 
                <Button
                   onClick={onDelete}
+                  variant="destructive"
                   disabled={isPending}
-                  className="bg-destructive text-destructive-foreground hover:bg-destructive-hover"
+                  className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
                >
                   {isPending ? 'Deleting...' : 'Delete'}
                </Button>

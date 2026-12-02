@@ -157,6 +157,7 @@ export default function CategorySettings() {
                               setError('');
                               setToDelete(c);
                            }}
+                           className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
                         >
                            Delete
                         </Button>

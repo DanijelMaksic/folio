@@ -68,7 +68,7 @@ function PromoteAdmins() {
                         <div className="flex flex-col text-sm">
                            <Link
                               to={`/users/${e.username}`}
-                              className="font-medium text-[1rem] hover:underline"
+                              className="font-medium text-[1rem] hover:underline underline-offset-4 hover:text-primary"
                            >
                               {e.name}
                            </Link>

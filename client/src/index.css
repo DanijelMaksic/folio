@@ -119,10 +119,10 @@
    --muted-foreground: var(--color-stone-400);
    --accent: var(--color-stone-800);
    --accent-foreground: var(--color-stone-50);
-   --destructive: var(--color-red-700);
-   --destructive-foreground: var(--color-red-50);
-   --destructive-hover: var(--color-red-600);
-   --border: oklch(1 0 0 / 10%);
+   --destructive: var(--color-red-900);
+   --destructive-foreground: var(--color-red-300);
+   --destructive-hover: var(--color-red-950);
+   --border: oklch(1 0 0 / 15%);
    --input: oklch(1 0 0 / 15%);
    --ring: var(--color-teal-400);
    --sidebar: var(--color-stone-900);
