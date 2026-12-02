@@ -63,7 +63,7 @@ function Note({ note }: { note: NoteData }) {
    const isAuthor = !!note.userId && note.userId === session?.user.id;
    const canEdit = isAuthor && isContributor(role);
    const canDelete = isAuthor || isEditor(role);
-   const username = note.authorUsername ?? 'Deleted user';
+   const name = note.authorName ?? 'Deleted user';
    const edited =
       !!note.updatedAt &&
       new Date(note.updatedAt).getTime() > new Date(note.createdAt).getTime();
@@ -77,30 +77,30 @@ function Note({ note }: { note: NoteData }) {
       <div className="flex gap-3">
          {avatar ? (
             <div>
-               <Link to={`/users/${username}`}>
+               <Link to={`/users/${name}`}>
                   <img
                      src={avatar}
-                     alt={`${session?.user?.name || session?.user.username}'s avatar`}
-                     className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2"
+                     alt={`${session?.user?.name || session?.user.name}'s avatar`}
+                     className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 hover:border-primary transition"
                   />
                </Link>
             </div>
          ) : (
             <Link
-               to={`/users/${username}`}
-               className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase"
+               to={`/users/${name}`}
+               className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase hover:border-primary transition"
             >
-               {username[0]}
+               {name[0]}
             </Link>
          )}
 
-         <div className="border rounded-md bg-muted flex-1 pt-3 pb-6 px-6">
+         <div className="border rounded-md bg-background dark:bg-muted flex-1 pt-3 pb-6 px-6">
             <div className="flex items-center gap-3 text-sm mb-1">
                <Link
-                  to={`/users/${username}`}
+                  to={`/users/${name}`}
                   className="font-semibold hover:underline underline-offset-4 hover:text-primary"
                >
-                  {username}
+                  {name}
                </Link>
 
                <Tooltip>

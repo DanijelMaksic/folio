@@ -112,7 +112,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                      className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 self-start mt-8"
                   />
                ) : (
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase self-start mt-8">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase self-start mt-8">
                      {session?.user.name[0]}
                   </div>
                )}
@@ -122,7 +122,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                   onSubmit={handleSubmit(({ content }) =>
                      create.mutate({ pageId, content }),
                   )}
-                  className={`my-8 border rounded-md flex-1 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
+                  className={`my-8 border rounded-md flex-1 bg-secondary dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
                >
                   <Textarea
                      rows={expanded ? 3 : 1}
@@ -130,11 +130,11 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                      aria-invalid={!!errors.content}
                      onFocus={() => setExpanded(true)}
                      {...register('content')}
-                     className="max-h-66 overflow-y-auto wrap-anywhere"
+                     className="max-h-66 overflow-y-auto wrap-anywhere bg-background dark:bg-muted!"
                   />
 
                   {expanded && (
-                     <div className="flex justify-between gap-2 my-3 mx-4">
+                     <div className="flex justify-between gap-2 my-3 mx-4 ">
                         <div className="flex flex-col">
                            {noteLength > 900 && (
                               <span
@@ -231,7 +231,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
             )}
          </div>
 
-         <div className="flex flex-col gap-3 my-8 w-full">
+         <div className="flex flex-col gap-5 my-8 w-full">
             {isPending ? (
                <p className="text-muted-foreground">Loading...</p>
             ) : data?.notes.length ? (

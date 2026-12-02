@@ -14,7 +14,6 @@ import {
    DropdownMenuItem,
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import TranscriptionFilter from '@/components/documents/TranscriptionFilter';
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
 

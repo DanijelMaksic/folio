@@ -120,7 +120,7 @@ function DemoteStaffTab() {
                         ) : (
                            <Link
                               to={`/users/${s.username}`}
-                              className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase"
+                              className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase hover:border-primary transition"
                            >
                               {s.username[0]}
                            </Link>
@@ -129,7 +129,7 @@ function DemoteStaffTab() {
                         <div className="flex flex-col text-sm">
                            <Link
                               to={`/users/${s.username}`}
-                              className="font-medium text-[1rem] hover:underline underline-offset-4 hover:text-primary"
+                              className="font-medium text-[1rem] hover:underline underline-offset-4 hover:text-primary hover:border-primary transition"
                            >
                               {s.name}
                            </Link>

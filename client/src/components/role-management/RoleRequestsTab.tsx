@@ -179,13 +179,13 @@ function RoleRequestsTab() {
                                     <img
                                        src={request.userAvatar}
                                        alt={`${request.username}'s avatar`}
-                                       className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2"
+                                       className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 hover:border-primary transition"
                                     />
                                  </Link>
                               ) : (
                                  <Link
                                     to={`/users/${request.username}`}
-                                    className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase"
+                                    className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase hover:border-primary transition"
                                  >
                                     {request?.username?.[0]}
                                  </Link>

@@ -72,7 +72,7 @@ function Nav() {
                         render={
                            <button
                               type="button"
-                              className="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-3 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none bg-stone-50 dark:bg-secondary"
+                              className="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-3 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none bg-stone-50 dark:bg-secondary dark:hover:bg-secondary/50 transition"
                            >
                               {user.image ? (
                                  <img

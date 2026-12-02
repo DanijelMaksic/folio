@@ -4,6 +4,7 @@
 - Contributor being able to suggest a category
 - New E2E tests
 - Modal for deleting notes
+- "Needs review" page count
 
 ## Things to fix
 
@@ -13,3 +14,4 @@
 ## Things to refactor
 
 - Make empty space smaller beneath heading in approved transcription (and preview)
+- User widget in role management

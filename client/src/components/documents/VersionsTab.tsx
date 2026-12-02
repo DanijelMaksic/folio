@@ -58,7 +58,7 @@ function VersionsTab() {
    );
 
    return (
-      <div className="space-y-3 border bg-accent rounded-md px-4 py-3 mb-6">
+      <div className="space-y-3 border bg-muted rounded-md px-4 py-3 mb-6">
          <div className="flex items-center justify-between">
             <h2 className="text-lg font-medium">Version history</h2>
 
@@ -99,7 +99,7 @@ function VersionsTab() {
                {versions.map((v) => (
                   <li
                      key={v.id}
-                     className="border rounded-md bg-muted p-4 space-y-2"
+                     className="border rounded-md bg-background/50 p-4 space-y-2"
                      data-testid="version-item"
                   >
                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">

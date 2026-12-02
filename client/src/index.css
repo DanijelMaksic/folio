@@ -76,7 +76,7 @@
    --primary: var(--color-teal-700);
    --primary-hover: var(--color-teal-600);
    --primary-foreground: #fff;
-   --secondary: var(--color-stone-100);
+   --secondary: oklch(0.96 0.002 77);
    --secondary-foreground: var(--color-stone-900);
    --muted: var(--color-stone-100);
    --muted-foreground: var(--color-stone-600);
@@ -122,8 +122,8 @@
    --destructive: var(--color-red-900);
    --destructive-foreground: var(--color-red-300);
    --destructive-hover: var(--color-red-950);
-   --border: oklch(1 0 0 / 15%);
-   --input: oklch(1 0 0 / 15%);
+   --border: oklch(0.321 0.0085 51);
+   --input: oklch(0.321 0.0085 51);
    --ring: var(--color-teal-400);
    --sidebar: var(--color-stone-900);
    --sidebar-foreground: var(--color-stone-50);
@@ -144,5 +144,8 @@
    }
    html {
       @apply font-sans;
+   }
+   a {
+      @apply cursor-default;
    }
 }

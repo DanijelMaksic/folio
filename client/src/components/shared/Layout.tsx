@@ -15,7 +15,13 @@ function Layout() {
          }
       >
          {!focusMode && <Header />}
-         <main className={focusMode ? 'min-h-0 flex-1' : 'flex-1'}>
+         <main
+            className={
+               focusMode
+                  ? 'min-h-0 flex-1'
+                  : 'flex-1 bg-secondary dark:bg-background  '
+            }
+         >
             <Outlet />
          </main>
          {!focusMode && <Footer />}

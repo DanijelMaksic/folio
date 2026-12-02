@@ -17,7 +17,7 @@ export function DocumentCard({ document }: { document: Document }) {
       <Link
          to={`/documents/${id}`}
          data-testid="document-card"
-         className="relative flex flex-col justify-between h-90 rounded-xl p-6 group cursor-pointer hover:translate-y-[-6px] transition duration-300 hover:shadow-2xl overflow-hidden"
+         className="relative flex flex-col justify-between h-90 rounded-xl p-6 group hover:translate-y-[-6px] transition duration-300 hover:shadow-2xl overflow-hidden"
       >
          <span className="absolute -inset-px m-0 bg-linear-to-t from-gray-800 group-hover:from-gray-900 z-10 pointer-events-none rounded-xl md:rounded-2xl transition duration-300 group-hover:saturate-120" />
 

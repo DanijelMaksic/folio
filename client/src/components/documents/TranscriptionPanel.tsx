@@ -181,7 +181,7 @@ function TranscriptionPanel({
 
    return (
       <div
-         className={`border rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 ${
+         className={`border bg-background dark:bg-muted rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 ${
             focusMode ? 'min-h-0' : ''
          }`}
       >
@@ -254,7 +254,7 @@ function TranscriptionPanel({
                   </div>
                ) : (
                   <Textarea
-                     className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! ${
+                     className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! ${
                         focusMode
                            ? 'min-h-0 resize-none overflow-y-auto'
                            : 'min-h-90 resize-y'

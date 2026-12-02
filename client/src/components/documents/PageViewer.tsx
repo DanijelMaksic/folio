@@ -105,7 +105,7 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
    return (
       <div
          ref={containerRef}
-         className={`bg-muted flex justify-center border items-center rounded-md overflow-hidden relative ${
+         className={`bg-background dark:bg-muted flex justify-center shadow-lg items-center rounded-md overflow-hidden relative ${
             isFullscreen
                ? 'h-screen w-full'
                : focusMode
@@ -170,7 +170,7 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
                <img
                   src={page.imageUrl}
                   alt={page.title}
-                  className={`w-fit shadow-sm ${fill ? 'max-h-full' : 'max-h-[70vh]'}`}
+                  className={`w-fit shadow-md ${fill ? 'max-h-full' : 'max-h-[70vh]'}`}
                />
             </TransformComponent>
          </TransformWrapper>

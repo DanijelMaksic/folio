@@ -19,12 +19,12 @@ function SearchBar({
             onChange={(e) => onChange(e.target.value)}
             value={value}
             data-testid="search-bar"
-            className="border-border w-full"
+            className="border-border w-full bg-background"
          />
          <Button
             variant="outline"
             aria-label="Search"
-            className="border-border"
+            className="border-border bg-background"
          >
             <SearchIcon />
          </Button>

@@ -365,9 +365,9 @@ function PageDetails() {
                         </Button>
                      )}
 
-                     <Pagination className="border rounded-md border-border py-1 px-2">
+                     <Pagination className="border rounded-md border-border py-1 px-1">
                         <PaginationContent>
-                           <PaginationItem className="flex items-center border-r border-border pr-2 py-0.5">
+                           <PaginationItem className="flex items-center border-r border-border pr-1">
                               <button
                                  onClick={(e) => {
                                     e.preventDefault();
@@ -379,8 +379,8 @@ function PageDetails() {
                                  aria-disabled={page.pageNumber === 1}
                                  className={
                                     page.pageNumber === 1
-                                       ? 'pointer-events-none opacity-30'
-                                       : ''
+                                       ? 'pointer-events-none opacity-30 px-1 py-0.5'
+                                       : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] rounded-sm px-1 py-0.5 '
                                  }
                               >
                                  <ChevronLeft size={22} />
@@ -391,7 +391,7 @@ function PageDetails() {
                               Page {page.pageNumber} of {pageCount}
                            </span>
 
-                           <PaginationItem className="flex items-center border-l border-border pl-2">
+                           <PaginationItem className="flex items-center border-l border-border pl-1">
                               <button
                                  onClick={(e) => {
                                     e.preventDefault();
@@ -403,8 +403,8 @@ function PageDetails() {
                                  aria-disabled={page.pageNumber === pageCount}
                                  className={
                                     page.pageNumber === pageCount
-                                       ? 'pointer-events-none opacity-30'
-                                       : ''
+                                       ? 'pointer-events-none opacity-30 px-1 py-0.5'
+                                       : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] rounded-sm px-1 py-0.5'
                                  }
                               >
                                  <ChevronRight size={22} />
