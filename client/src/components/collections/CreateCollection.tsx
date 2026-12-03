@@ -36,10 +36,13 @@ export default function CreateCollection() {
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">Create a collection</h1>
 
-            <Link to={navigate(-1)} className="flex items-center gap-1 group">
+            <button
+               onClick={() => navigate(-1)}
+               className="flex items-center gap-1 group hover:text-primary"
+            >
                <ArrowLeft className="size-5 group-hover:-translate-x-1 transition-transform" />
-               <span className="text-sm">Back</span>
-            </Link>
+               <span>Back</span>
+            </button>
          </div>
 
          <div className="space-y-2">

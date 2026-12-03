@@ -13,7 +13,7 @@ import {
 import { and, desc, eq, ne, sql } from 'drizzle-orm';
 import { TRPCError } from '@trpc/server';
 
-const RECENT_LIMIT = 5;
+const RECENT_LIMIT = 4;
 
 export const dashboardRouter = router({
    getOverview: protectedProcedure

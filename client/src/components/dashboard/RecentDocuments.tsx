@@ -12,7 +12,7 @@ export function RecentDocuments({ documents, isLoading }: Props) {
 
    if (isLoading) {
       return (
-         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+         <div className="grid grid-cols-4 gap-3">
             {Array.from({ length: 5 }).map((_, i) => (
                <div
                   key={i}
@@ -32,15 +32,15 @@ export function RecentDocuments({ documents, isLoading }: Props) {
    }
 
    return (
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-4 gap-3">
          {documents.map((doc) => (
             <Link
                key={doc.id}
                to={`/documents/${doc.id}`}
                data-testid="dashboard-document"
-               className="overflow-hidden rounded-lg border transition-colors hover:bg-muted hover:border-primary"
+               className="overflow-hidden rounded-lg border transition hover:bg-muted hover:border-primary group"
             >
-               <div className="aspect-[3/4] bg-muted">
+               <div className="relative aspect-[3/4] bg-muted">
                   {doc.coverImageUrl ? (
                      <img
                         src={detail(doc.coverImageUrl, 200)}
@@ -48,6 +48,7 @@ export function RecentDocuments({ documents, isLoading }: Props) {
                         className="h-full w-full object-cover"
                      />
                   ) : null}
+                  <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/15 dark:group-hover:bg-black/30" />
                </div>
                <div className="p-2">
                   <p className="truncate text-sm font-medium">{doc.title}</p>

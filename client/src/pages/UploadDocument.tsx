@@ -176,7 +176,10 @@ export default function UploadDocument() {
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">Upload Document</h1>
 
-            <Link to="/documents" className="flex items-center gap-1 group">
+            <Link
+               to="/documents"
+               className="flex items-center gap-1 group hover:text-primary"
+            >
                <ArrowLeft className="size-5 group-hover:-translate-x-1 transition-transform" />
                <span>Back</span>
             </Link>
