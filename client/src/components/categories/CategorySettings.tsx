@@ -82,6 +82,7 @@ export default function CategorySettings() {
                onChange={(e) => setNewName(e.target.value)}
                placeholder="New category name"
                maxLength={40}
+               className="bg-background"
             />
             <Button
                disabled={create.isPending || newName.trim().length < 2}
@@ -104,7 +105,7 @@ export default function CategorySettings() {
             <p className="text-muted-foreground">No categories yet.</p>
          )}
 
-         <ul className="divide-y border rounded-md dark:bg-input/20">
+         <ul className="divide-y border rounded-md bg-background dark:bg-input/20">
             {categories.map((c) => (
                <li key={c.id} className="flex items-center gap-3 p-3">
                   {editing?.id === c.id ? (

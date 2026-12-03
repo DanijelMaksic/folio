@@ -30,13 +30,13 @@ const SORT_LABELS: Record<DocumentSort, string> = {
 
 export type DocumentStatusType =
    | 'all-documents'
-   | 'transcribed'
-   | 'not-transcribed';
+   | 'completed'
+   | 'not-completed';
 
 const VALID_STATUSES: DocumentStatusType[] = [
    'all-documents',
-   'transcribed',
-   'not-transcribed',
+   'completed',
+   'not-completed',
 ];
 
 export default function Documents() {
@@ -225,7 +225,7 @@ export default function Documents() {
                         : 'No documents found.'}
                   </p>
                ) : (
-                  <div className="grid grid-cols-4 gap-4 transition-opacity duration-150">
+                  <div className="grid grid-cols-4 gap-3 transition-opacity duration-150 mb-12">
                      {documents.map((document) => (
                         <DocumentCard document={document} key={document.id} />
                      ))}

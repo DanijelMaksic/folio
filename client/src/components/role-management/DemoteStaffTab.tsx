@@ -102,7 +102,7 @@ function DemoteStaffTab() {
          {!staff?.length ? (
             <p className="text-sm text-muted-foreground">No staff.</p>
          ) : (
-            <ul className="divide-y rounded-md border">
+            <ul className="divide-y rounded-md border bg-background dark:bg-input/15">
                {staff.map((s) => (
                   <li
                      key={s.id}

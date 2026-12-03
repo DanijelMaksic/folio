@@ -26,11 +26,11 @@ function DocTranscribedFilter({ onSetStatus, status }: Props) {
                render={
                   <Button
                      variant="outline"
-                     className="capitalize justify-between min-w-40"
+                     className="justify-between min-w-40"
                   >
-                     {status === 'all-documents' && 'all documents'}
-                     {status === 'transcribed' && 'transcribed'}
-                     {status === 'not-transcribed' && 'not transcribed'}
+                     {status === 'all-documents' && 'All documents'}
+                     {status === 'completed' && 'Completed'}
+                     {status === 'not-completed' && 'Not completed'}
                      <ChevronDown className="size-4 text-muted-foreground" />
                   </Button>
                }
@@ -45,17 +45,17 @@ function DocTranscribedFilter({ onSetStatus, status }: Props) {
                         <Check className="ml-auto size-4" />
                      )}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => onSetStatus('transcribed')}>
-                     Transcribed
-                     {status === 'transcribed' && (
+                  <DropdownMenuItem onClick={() => onSetStatus('completed')}>
+                     Completed
+                     {status === 'completed' && (
                         <Check className="ml-auto size-4" />
                      )}
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                     onClick={() => onSetStatus('not-transcribed')}
+                     onClick={() => onSetStatus('not-completed')}
                   >
-                     Not Transcribed
-                     {status === 'not-transcribed' && (
+                     Not completed
+                     {status === 'not-completed' && (
                         <Check className="ml-auto size-4" />
                      )}
                   </DropdownMenuItem>

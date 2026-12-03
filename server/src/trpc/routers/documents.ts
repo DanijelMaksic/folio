@@ -231,9 +231,9 @@ export const documentsRouter = router({
          const fullyTranscribedSql = sql`(${pageCountSql} > 0 AND ${pageCountSql} = ${transcribedCountSql})`;
 
          const transcribedFilter =
-            input.status === 'transcribed'
+            input.status === 'completed'
                ? and(eq(documents.status, 'ready'), fullyTranscribedSql)
-               : input.status === 'not-transcribed'
+               : input.status === 'not-completed'
                  ? and(
                       eq(documents.status, 'ready'),
                       sql`NOT ${fullyTranscribedSql}`,

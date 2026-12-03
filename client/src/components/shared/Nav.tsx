@@ -20,6 +20,8 @@ import { ChevronDown } from 'lucide-react';
 import { isEditor } from '@shared';
 import ThemeToggle from '@/components/shared/ThemeToggle';
 
+const hoverStyle = 'hover:text-primary hover:underline underline-offset-4';
+
 function Nav() {
    const { data: session } = useSession();
    const user = session?.user;
@@ -30,17 +32,17 @@ function Nav() {
    return (
       <NavigationMenu>
          <NavigationMenuList className="gap-3">
-            <NavigationMenuItem>
+            <NavigationMenuItem className={hoverStyle}>
                <NavigationMenuLink render={<Link to="/">Home</Link>} />
             </NavigationMenuItem>
 
-            <NavigationMenuItem>
+            <NavigationMenuItem className={hoverStyle}>
                <NavigationMenuLink
                   render={<Link to="/documents">Documents</Link>}
                />
             </NavigationMenuItem>
 
-            <NavigationMenuItem>
+            <NavigationMenuItem className={hoverStyle}>
                <NavigationMenuLink
                   render={<Link to="/collections">Collections</Link>}
                />
@@ -48,12 +50,12 @@ function Nav() {
 
             {!user ? (
                <>
-                  <NavigationMenuItem>
+                  <NavigationMenuItem className={hoverStyle}>
                      <NavigationMenuLink
                         render={<Link to="/sign-in">Sign In</Link>}
                      />
                   </NavigationMenuItem>
-                  <NavigationMenuItem>
+                  <NavigationMenuItem className={hoverStyle}>
                      <NavigationMenuLink
                         render={<Link to="/sign-up">Sign up</Link>}
                      />
@@ -61,7 +63,7 @@ function Nav() {
                </>
             ) : (
                <>
-                  <NavigationMenuItem>
+                  <NavigationMenuItem className={hoverStyle}>
                      <NavigationMenuLink
                         render={<Link to="/dashboard">Dashboard</Link>}
                      />
@@ -72,7 +74,7 @@ function Nav() {
                         render={
                            <button
                               type="button"
-                              className="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-3 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none bg-stone-50 dark:bg-secondary dark:hover:bg-secondary/50 transition"
+                              className="flex items-center gap-2 rounded-full border border-border py-1 pl-1 pr-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none bg-stone-50 dark:bg-secondary transition hover:border-primary"
                            >
                               {user.image ? (
                                  <img

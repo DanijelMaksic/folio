@@ -38,7 +38,7 @@ export function RecentDocuments({ documents, isLoading }: Props) {
                key={doc.id}
                to={`/documents/${doc.id}`}
                data-testid="dashboard-document"
-               className="overflow-hidden rounded-lg border transition-colors hover:bg-muted"
+               className="overflow-hidden rounded-lg border transition-colors hover:bg-muted hover:border-primary"
             >
                <div className="aspect-[3/4] bg-muted">
                   {doc.coverImageUrl ? (

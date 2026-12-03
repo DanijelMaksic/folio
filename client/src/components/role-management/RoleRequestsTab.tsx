@@ -111,7 +111,7 @@ function RoleRequestsTab() {
          <div className="flex items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-3">
                <h3 className="text-xl font-medium">Pending requests</h3>
-               <span className="bg-secondary text-secondary-foreground text-lg px-2.5 rounded-md">
+               <span className="dark:bg-secondary bg-background text-secondary-foreground text-lg px-2.5 rounded-md shadow-sm">
                   {data.length}
                </span>
             </div>
@@ -162,7 +162,7 @@ function RoleRequestsTab() {
                </p>
             </div>
          ) : (
-            <ul className="space-y-4 dark:bg-input/30 rounded-lg">
+            <ul className="space-y-4 dark:bg-input/30 rounded-lg bg-background">
                {data.map((request) => {
                   const busy = approvingId === request.id;
 
@@ -221,7 +221,7 @@ function RoleRequestsTab() {
                            </span>
                         </p>
 
-                        <blockquote className="whitespace-pre-wrap break-words rounded-md bg-background/80 p-3 text-sm">
+                        <blockquote className="whitespace-pre-wrap break-words rounded-md dark:bg-background/80 p-3 text-sm bg-secondary">
                            {request.message}
                         </blockquote>
 

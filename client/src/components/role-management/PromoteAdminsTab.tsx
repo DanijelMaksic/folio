@@ -41,7 +41,7 @@ function PromoteAdmins() {
          {!editors?.length ? (
             <p className="text-sm text-muted-foreground">No editors.</p>
          ) : (
-            <ul className="divide-y rounded-md border">
+            <ul className="divide-y rounded-md border bg-background dark:bg-input/15">
                {editors.map((e) => (
                   <li
                      key={e.id}

@@ -43,13 +43,13 @@ const SORT_LABELS: Record<CollectionSort, string> = {
 
 export type CollectionStatusType =
    | 'all-collections'
-   | 'transcribed'
-   | 'not-transcribed';
+   | 'completed'
+   | 'not-completed';
 
 const VALID_STATUSES: CollectionStatusType[] = [
    'all-collections',
-   'transcribed',
-   'not-transcribed',
+   'completed',
+   'not-completed',
 ];
 
 export default function Collections() {

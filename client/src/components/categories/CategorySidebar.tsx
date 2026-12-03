@@ -8,7 +8,7 @@ type Props = {
 
 const TAG_STYLES = {
    on: 'bg-primary text-primary-foreground border-primary',
-   off: 'bg-background hover:bg-muted border-border',
+   off: 'bg-background border-border hover:border-primary transition',
 };
 
 export default function CategorySidebar({ value, onChange }: Props) {

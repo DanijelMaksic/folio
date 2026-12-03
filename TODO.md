@@ -5,6 +5,8 @@
 - New E2E tests
 - Modal for deleting notes
 - "Needs review" page count
+- Border color follows the cursor (cursor has primary color radius on hover)
+- Add filtering by 'not started'
 
 ## Things to fix
 
