@@ -15,7 +15,6 @@ export function DocumentCard({ document }: { document: Document }) {
    const { detail } = useCloudinaryUrl();
 
    const percentComplete = stats?.percent;
-
    const isComplete = percentComplete === 100;
 
    return (
@@ -33,10 +32,10 @@ export function DocumentCard({ document }: { document: Document }) {
          <span />
 
          <div className="z-20 space-y-0.5">
-            <div className="space-x-1 text-sm text-gray-300/70">
+            <div className="space-x-1 text-sm text-stone-300/70">
                <span>{uploaderName ?? 'Deleted user'}</span>
                <span>•</span>
-               <span className="space-x-2 text-sm text-gray-300/70">
+               <span className="space-x-2 text-sm text-stone-300/70">
                   {pageCount} {Number(pageCount) === 1 ? 'Page' : 'Pages'}
                </span>
                {categoryName && (
@@ -48,14 +47,14 @@ export function DocumentCard({ document }: { document: Document }) {
             </div>
 
             <h2
-               className="text-gray-50 text-xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-7 md:leading-10"
+               className="text-stone-50 text-xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-7 md:leading-10"
                style={{ textShadow: '2px 2px 12px rgba(0, 0, 0, 1)' }}
             >
                {title.length > 40 ? `${title.slice(0, 40)}...` : title}
             </h2>
          </div>
 
-         {!isComplete && (
+         {!isComplete ? (
             <div
                role="progressbar"
                aria-valuenow={percentComplete}
@@ -74,15 +73,13 @@ export function DocumentCard({ document }: { document: Document }) {
                )}
 
                <div
-                  className="h-full dark:bg-primary/40 bg-primary/90 transition-all"
+                  className="h-full dark:bg-primary/40 bg-primary transition-all"
                   style={{ width: `${percentComplete}%` }}
                />
             </div>
-         )}
-
-         {isComplete && (
+         ) : (
             <div
-               className={`absolute bottom-0 left-0 right-0 dark:bg-primary/40 bg-primary/90 z-10 ${isComplete ? 'py-1' : 'py-3'} flex items-center justify-between gap-2`}
+               className={`absolute bottom-0 left-0 right-0 dark:bg-primary/40 bg-primary z-10 ${isComplete ? 'py-1' : 'py-3'} flex items-center justify-between gap-2`}
             >
                <div className="flex items-center gap-2 uppercase text-teal-300 font-semibold tracking-widest text-xs ml-5">
                   <Check size={16} />

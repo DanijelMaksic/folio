@@ -234,7 +234,7 @@ export default function Collections() {
                      {search ? 'No collections found.' : 'No collections yet.'}
                   </p>
                ) : (
-                  <div className="grid grid-cols-3 gap-4 transition-opacity duration-150">
+                  <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">
                      {collections.map((collection) => (
                         <CollectionCard
                            collection={collection}
