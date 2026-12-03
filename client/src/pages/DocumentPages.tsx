@@ -262,7 +262,7 @@ function DocumentPages() {
    const showControls = isReady && (!!pages.length || hasActiveFilter);
 
    return (
-      <div className="max-w-full mx-auto pt-3 pb-12 px-20">
+      <div className="max-w-full mx-auto pt-3 pb-12 px-20 mb-6">
          {collection && isReady && (
             <div className="mt-2">
                <Breadcrumb>

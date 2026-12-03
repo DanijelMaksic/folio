@@ -4,7 +4,13 @@ import { Collection } from '@shared';
 import { Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export function CollectionCard({ collection }: { collection: Collection }) {
+export function CollectionCard({
+   collection,
+   type,
+}: {
+   collection: Collection;
+   type?: string;
+}) {
    const { id, title, creatorName, coverImageUrl, categoryName, description } =
       collection;
 
@@ -29,8 +35,15 @@ export function CollectionCard({ collection }: { collection: Collection }) {
             <div className="flex flex-col justify-between w-full">
                <div className="z-20 space-y-0.5 px-8 py-5">
                   <div className="space-x-2 text-sm text-muted-foreground">
-                     <span>{creatorName ?? 'Deleted user'}</span>
-                     <span>•</span>
+                     {type === 'user' ? (
+                        ''
+                     ) : (
+                        <>
+                           <span>{creatorName ?? 'Deleted user'}</span>
+                           <span>•</span>
+                        </>
+                     )}
+
                      <span>
                         {stats?.totalDocuments}{' '}
                         {Number(stats?.totalDocuments) === 1
@@ -46,13 +59,15 @@ export function CollectionCard({ collection }: { collection: Collection }) {
                   </div>
 
                   <h2 className="text-secondary-foreground text-3xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-9 md:leading-10 mt-2">
-                     {title.length > 100 ? `${title.slice(0, 100)}...` : title}
+                     {title.length > (type === 'user' ? 60 : 100)
+                        ? `${title.slice(0, type === 'user' ? 60 : 100)}...`
+                        : title}
                   </h2>
 
                   {description && (
                      <p className="text-muted-foreground mt-4 mr-6 leading-[1.6rem]">
-                        {description.length > 590
-                           ? `${description.slice(0, 590)}...`
+                        {description.length > (type === 'user' ? 500 : 590)
+                           ? `${description.slice(0, type === 'user' ? 500 : 590)}...`
                            : description}
                      </p>
                   )}

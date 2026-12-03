@@ -58,7 +58,7 @@ function VersionsTab() {
    );
 
    return (
-      <div className="space-y-3 border bg-muted rounded-md px-4 py-3 mb-6">
+      <div className="space-y-3 border bg-muted rounded-md px-4 py-3 mb-13">
          <div className="flex items-center justify-between">
             <h2 className="text-lg font-medium">Version history</h2>
 

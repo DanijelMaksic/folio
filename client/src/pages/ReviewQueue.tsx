@@ -67,7 +67,7 @@ export default function ReviewQueue() {
    }
 
    return (
-      <div className="max-w-3xl mx-auto py-8 px-4">
+      <div className="max-w-3xl mx-auto py-8 px-4 mb-10">
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold mb-6">Review Queue</h1>
 

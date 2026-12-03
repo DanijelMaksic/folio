@@ -73,7 +73,7 @@ export default function CategorySettings() {
    if (isLoading) return <div>Loading...</div>;
 
    return (
-      <div className="max-w-2xl mx-auto py-8 px-6 space-y-6">
+      <div className="max-w-2xl mx-auto py-8 px-6 space-y-6 mb-10">
          <h1 className="text-2xl font-semibold">Category settings</h1>
 
          <div className="flex gap-2">
@@ -198,6 +198,7 @@ export default function CategorySettings() {
                      onClick={() =>
                         toDelete && remove.mutate({ id: toDelete.id })
                      }
+                     className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
                   >
                      {remove.isPending ? 'Deleting...' : 'Delete'}
                   </Button>

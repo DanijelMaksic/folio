@@ -27,7 +27,7 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
    return (
       <>
          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-xl font-semibold">
                {isMe ? 'My notes' : 'List of notes'}
             </h3>
             <ListControls

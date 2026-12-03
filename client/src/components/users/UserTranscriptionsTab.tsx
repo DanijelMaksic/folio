@@ -57,7 +57,7 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
    return (
       <>
          <div className="flex items-center justify-between gap-3 my-3">
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-xl font-semibold">
                List of approved transcriptions
             </h3>
 

@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 function GuidelinesTab() {
    return (
-      <div className="flex flex-col gap-3 text-[1rem] mt-2 mb-4">
+      <div className="flex flex-col gap-3 text-[1rem] mt-2 mb-12">
          <p>
             Once you sign up, a new Transcribe tab will appear above each page.
          </p>

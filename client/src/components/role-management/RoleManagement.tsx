@@ -29,7 +29,7 @@ function RoleManagement() {
    }
 
    return (
-      <div className="max-w-3xl mx-auto py-8 px-4 space-y-3">
+      <div className="max-w-3xl mx-auto py-8 px-4 space-y-3 mb-10.5">
          <h1 className="text-2xl font-semibold">Role Management</h1>
 
          <RoleManagementTabs tab={tab} onTabChange={handleTabChange} />

@@ -32,7 +32,7 @@ function UserCollectionsTab({
       useListParams<Sort>(SORTS, 'newest');
 
    const { data, isLoading } = trpc.collections.list.useQuery(
-      { userId, page, limit: 12, search: search || undefined, sort },
+      { userId, page, limit: 10, search: search || undefined, sort },
       { placeholderData: (prev) => prev },
    );
 
@@ -41,7 +41,7 @@ function UserCollectionsTab({
    return (
       <>
          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-xl font-semibold">
                {isMe ? 'My collections' : 'List of collections'}
             </h3>
 
@@ -62,9 +62,13 @@ function UserCollectionsTab({
                {search ? 'No collections found.' : 'No collections yet.'}
             </p>
          ) : (
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4">
                {collections.map((collection) => (
-                  <CollectionCard key={collection.id} collection={collection} />
+                  <CollectionCard
+                     key={collection.id}
+                     collection={collection}
+                     type="user"
+                  />
                ))}
             </div>
          )}

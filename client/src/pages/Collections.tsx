@@ -139,7 +139,7 @@ export default function Collections() {
    const { data, isLoading } = trpc.collections.list.useQuery(
       {
          page,
-         limit: 20,
+         limit: 10,
          search: search || undefined,
          sort,
          status,

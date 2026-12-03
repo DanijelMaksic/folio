@@ -33,7 +33,7 @@ function UserPage() {
    const isMe = session?.user.id === profile.id;
 
    return (
-      <div className="max-w-4xl mx-auto p-6">
+      <div className="max-w-4xl mx-auto p-6 mb-12">
          <div className="flex items-center gap-5 mb-8">
             {profile.image ? (
                <img

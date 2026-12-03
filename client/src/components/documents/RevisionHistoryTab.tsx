@@ -47,7 +47,7 @@ function RevisionHistoryTab() {
       );
 
    return (
-      <ul className="mt-2 space-y-2 max-h-96 overflow-y-auto">
+      <ul className="mt-2 mb-12.5 space-y-2 max-h-96 overflow-y-auto">
          {!revisions?.length && (
             <li className="text-md text-muted-foreground">No revisions yet.</li>
          )}

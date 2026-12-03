@@ -60,14 +60,14 @@ export function DocumentCard({ document }: { document: Document }) {
                aria-valuenow={percentComplete}
                aria-valuemin={0}
                aria-valuemax={100}
-               className="absolute bottom-0 left-0 right-0 h-6 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10"
+               className="absolute bottom-0 left-0 right-0 h-7 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10"
             >
                {percentComplete === 0 ? (
-                  <p className="absolute bottom-0 left-0 right-0 py-1 uppercase text-stone-400 font-semibold tracking-widest text-xs ml-5">
+                  <p className="absolute bottom-0 left-0 right-0 py-1.5 uppercase text-stone-400 font-semibold tracking-widest text-xs ml-5">
                      Not started
                   </p>
                ) : (
-                  <p className="absolute bottom-0 left-0 right-0 py-1 uppercase text-teal-300 font-semibold tracking-widest text-xs ml-5">
+                  <p className="absolute bottom-0 left-0 right-0 py-1.5 uppercase text-teal-300 font-semibold tracking-widest text-xs ml-5">
                      {percentComplete}% Complete
                   </p>
                )}
@@ -79,7 +79,7 @@ export function DocumentCard({ document }: { document: Document }) {
             </div>
          ) : (
             <div
-               className={`absolute bottom-0 left-0 right-0 dark:bg-primary/40 bg-primary z-10 ${isComplete ? 'py-1' : 'py-3'} flex items-center justify-between gap-2`}
+               className={`absolute bottom-0 left-0 right-0 dark:bg-primary/40 bg-primary z-10 ${isComplete ? 'py-1.5' : 'py-3'} flex items-center justify-between gap-2`}
             >
                <div className="flex items-center gap-2 uppercase text-teal-300 font-semibold tracking-widest text-xs ml-5">
                   <Check size={16} />
