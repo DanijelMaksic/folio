@@ -5,14 +5,12 @@ import SignIn from './pages/SignIn';
 import VerifyOtp from '@/pages/VerifyOtp';
 import Documents from '@/pages/Documents';
 import DocumentPages from '@/pages/DocumentPages';
-import UploadDocument from '@/pages/UploadDocument';
 import ReviewQueue from '@/pages/ReviewQueue';
 import Layout from '@/components/shared/Layout';
 import Home from '@/pages/Home';
 import PageNotFound from '@/pages/PageNotFound';
 import Collections from '@/pages/Collections';
 import CollectionDetails from '@/pages/CollectionDetails';
-import CreateCollection from '@/components/collections/CreateCollection';
 import PageDetails from '@/pages/PageDetails';
 import ReviewPage from '@/pages/ReviewPage';
 import Dashboard from '@/pages/Dashboard';
@@ -39,14 +37,7 @@ export default function App() {
                <Route path="/verify-otp" element={<VerifyOtp />} />
 
                <Route path="/documents" element={<Documents />} />
-               <Route
-                  path="/documents/upload"
-                  element={
-                     <ProtectedRoute>
-                        <UploadDocument />
-                     </ProtectedRoute>
-                  }
-               />
+
                <Route path="/documents/:id" element={<DocumentPages />} />
                <Route
                   path="/documents/:id/pages/:pageNumber"
@@ -54,14 +45,7 @@ export default function App() {
                />
 
                <Route path="/collections" element={<Collections />} />
-               <Route
-                  path="/collections/create"
-                  element={
-                     <ProtectedRoute>
-                        <CreateCollection />
-                     </ProtectedRoute>
-                  }
-               />
+
                <Route path="/collections/:id" element={<CollectionDetails />} />
 
                <Route

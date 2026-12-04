@@ -31,6 +31,7 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 
 export type SortType = 'asc' | 'desc';
 const SORTS: SortType[] = ['asc', 'desc'];
@@ -57,6 +58,7 @@ function DocumentPages() {
    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
    const [isAddPagesOpen, setIsAddPagesOpen] = useState(false);
    const [isCollectionOpen, setIsCollectionOpen] = useState(false);
+   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
    const [deleteError, setDeleteError] = useState('');
    const [collectionError, setCollectionError] = useState('');
@@ -450,11 +452,16 @@ function DocumentPages() {
                addToColPending={addToCollection.isPending}
                onSelect={setSelectedCollectionId}
                onSave={handleAddToCollection}
+               setIsCreateOpen={() => setIsCreateOpen(true)}
                onClose={() => {
                   setIsCollectionOpen(false);
                   setCollectionError('');
                }}
             />
+         )}
+
+         {isCreateOpen && (
+            <CreateCollectionModal onClose={() => setIsCreateOpen(false)} />
          )}
       </div>
    );

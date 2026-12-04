@@ -72,7 +72,7 @@ export default function VerifyOtp() {
                      required
                   />
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button type="submit" className="w-full">
+                  <Button type="submit" className="w-full dark:font-semibold">
                      Verify
                   </Button>
                   <Button

@@ -1,5 +1,5 @@
 import { trpc } from '@/lib/trpc';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { isContributor } from '@shared';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
+import UploadDocumentModal from '@/pages/UploadDocumentModal';
 
 export type DocumentSort = 'newest' | 'oldest' | 'title-asc' | 'title-desc';
 
@@ -40,11 +41,11 @@ const VALID_STATUSES: DocumentStatusType[] = [
 ];
 
 export default function Documents() {
-   const navigate = useNavigate();
    const [searchParams, setSearchParams] = useSearchParams();
    const { data: session } = useSession();
    const user = session?.user;
    const canTranscribe = isContributor(user?.globalRole);
+   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
    const page = Math.max(Number(searchParams.get('page')) || 1, 1);
    const search = searchParams.get('search') ?? '';
@@ -197,7 +198,7 @@ export default function Documents() {
 
                {canTranscribe && (
                   <Button
-                     onClick={() => navigate('/documents/upload')}
+                     onClick={() => setIsUploadOpen(true)}
                      className="dark:font-semibold"
                   >
                      <Plus /> Upload document
@@ -239,6 +240,13 @@ export default function Documents() {
                )}
             </div>
          </div>
+
+         {isUploadOpen && (
+            <UploadDocumentModal
+               onClose={() => setIsUploadOpen(false)}
+               isLoading={isLoading}
+            />
+         )}
       </div>
    );
 }

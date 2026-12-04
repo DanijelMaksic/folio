@@ -1,7 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import AppPagination from '@/components/shared/AppPagination';
 import { trpc } from '@/lib/trpc';
-import { useNavigate } from 'react-router-dom';
 import { isContributor } from '@shared';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
@@ -17,6 +16,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import ColTranscribedFilter from '@/components/collections/ColTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
+import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 
 export type CollectionSort =
    | 'newest'
@@ -53,11 +53,11 @@ const VALID_STATUSES: CollectionStatusType[] = [
 ];
 
 export default function Collections() {
-   const navigate = useNavigate();
    const [searchParams, setSearchParams] = useSearchParams();
    const { data: session } = useSession();
    const user = session?.user;
    const canTranscribe = isContributor(user?.globalRole);
+   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
    const page = Math.max(Number(searchParams.get('page')) || 1, 1);
    const search = searchParams.get('search') ?? '';
@@ -207,7 +207,7 @@ export default function Collections() {
 
                   {canTranscribe && (
                      <Button
-                        onClick={() => navigate('/collections/create')}
+                        onClick={() => setIsCreateOpen(true)}
                         className="dark:font-semibold"
                      >
                         <Plus /> Create collection
@@ -251,6 +251,13 @@ export default function Collections() {
                )}
             </div>
          </div>
+
+         {isCreateOpen && (
+            <CreateCollectionModal
+               onClose={() => setIsCreateOpen(false)}
+               isLoading={isLoading}
+            />
+         )}
       </div>
    );
 }

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import SearchBar from '@/components/shared/SearchBar';
 import { trpc } from '@/lib/trpc';
@@ -17,6 +16,7 @@ interface CollectionPickerModalProps {
    selectedId: string | null;
    error?: string;
    onClose: () => void;
+   setIsCreateOpen: () => void;
    onSelect: (id: string | null) => void;
    onSave: () => void;
 }
@@ -27,6 +27,7 @@ function CollectionPickerModal({
    onSelect,
    selectedId,
    onClose,
+   setIsCreateOpen,
    onSave,
 }: CollectionPickerModalProps) {
    const [search, setSearch] = useState('');
@@ -77,12 +78,19 @@ function CollectionPickerModal({
             </DialogHeader>
 
             {noCollections ? (
-               <div>
-                  <p>You don't have any collections.</p>
-                  <Link to="/collections/create" className="underline">
+               <span className="text-muted-foreground">
+                  You don't have any collections.{' '}
+                  <button
+                     type="button"
+                     onClick={() => {
+                        setIsCreateOpen();
+                        setTimeout(onClose, 50);
+                     }}
+                     className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
+                  >
                      Create one to get started.
-                  </Link>
-               </div>
+                  </button>
+               </span>
             ) : (
                <>
                   {showSearch && (
