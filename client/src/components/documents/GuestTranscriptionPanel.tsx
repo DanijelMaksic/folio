@@ -88,7 +88,7 @@ function GuestPanelActions() {
             Save
          </button>
 
-         <button className="px-3 py-1 text-sm bg-primary text-primary-foreground rounded">
+         <button className="px-3 py-1 text-sm bg-primary text-primary-foreground rounded dark:font-semibold">
             Submit
          </button>
       </div>

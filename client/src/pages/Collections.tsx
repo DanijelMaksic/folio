@@ -206,8 +206,11 @@ export default function Collections() {
                   </div>
 
                   {canTranscribe ? (
-                     <Button onClick={() => navigate('/collections/create')}>
-                        <Plus /> Create
+                     <Button
+                        onClick={() => navigate('/collections/create')}
+                        className="dark:font-semibold"
+                     >
+                        <Plus /> Create collection
                      </Button>
                   ) : (
                      <>

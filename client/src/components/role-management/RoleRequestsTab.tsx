@@ -243,6 +243,7 @@ function RoleRequestsTab() {
                                  setApprovingId(request.id);
                                  approve.mutate({ id: request.id });
                               }}
+                              className="dark:font-semibold"
                            >
                               {busy ? 'Approving...' : 'Approve'}
                            </Button>

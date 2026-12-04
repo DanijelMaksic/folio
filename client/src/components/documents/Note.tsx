@@ -172,6 +172,7 @@ function Note({ note }: { note: NoteData }) {
                         <Button
                            type="submit"
                            size="sm"
+                           className="dark:font-semibold"
                            disabled={
                               !isDirty || update.isPending || length > 1000
                            }

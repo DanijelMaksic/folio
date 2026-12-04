@@ -156,7 +156,7 @@ function DemoteStaffTab() {
                                        <Button
                                           size="sm"
                                           disabled
-                                          className="pointer-events-none"
+                                          className="pointer-events-none dark:font-semibold"
                                        >
                                           Demote
                                        </Button>

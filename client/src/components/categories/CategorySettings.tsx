@@ -87,6 +87,7 @@ export default function CategorySettings() {
             <Button
                disabled={create.isPending || newName.trim().length < 2}
                onClick={() => create.mutate({ name: newName })}
+               className="dark:font-semibold"
             >
                Add
             </Button>
@@ -119,6 +120,7 @@ export default function CategorySettings() {
                         />
                         <Button
                            size="sm"
+                           className="dark:font-semibold"
                            disabled={
                               update.isPending || editing.name.trim().length < 2
                            }

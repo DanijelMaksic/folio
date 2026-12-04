@@ -100,6 +100,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
                      )
                   }
                   disabled={session?.user.id === item.userId}
+                  className="dark:font-semibold"
                >
                   Review
                </Button>

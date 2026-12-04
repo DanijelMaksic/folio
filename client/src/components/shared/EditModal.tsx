@@ -155,6 +155,7 @@ function EditModal({
                         descriptionLength! > 1000 ||
                         titleLength > 250
                      }
+                     className="dark:font-semibold"
                   >
                      {isPending ? 'Saving...' : 'Save Changes'}
                   </Button>

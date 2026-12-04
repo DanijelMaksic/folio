@@ -79,7 +79,7 @@ function TranscriptionPanelActions({
                </Tooltip>
 
                <button
-                  className="px-3 py-1 text-sm bg-primary text-primary-foreground disabled:pointer-events-none rounded  hover:opacity-90 disabled:opacity-50"
+                  className="px-3 py-1 text-sm bg-primary text-primary-foreground disabled:pointer-events-none rounded dark:font-semibold hover:opacity-90 disabled:opacity-50"
                   onClick={() => setIsSubmitOpen(true)}
                   disabled={isSubmitting || !hasContent}
                >

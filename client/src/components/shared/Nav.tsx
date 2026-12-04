@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button';
 import {
    NavigationMenu,
    NavigationMenuItem,
@@ -15,12 +14,13 @@ import {
    DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
 import { signOut, useSession } from '@/lib/auth-client';
-import { Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { isEditor } from '@shared';
 import ThemeToggle from '@/components/shared/ThemeToggle';
 
-const hoverStyle = 'hover:text-primary hover:underline underline-offset-4';
+const linkStyle =
+   'hover:text-primary aria-[current=page]:text-primary aria-[current=page]:underline hover:underline underline-offset-4';
 
 function Nav() {
    const { data: session } = useSession();
@@ -32,40 +32,72 @@ function Nav() {
    return (
       <NavigationMenu>
          <NavigationMenuList className="gap-3">
-            <NavigationMenuItem className={hoverStyle}>
-               <NavigationMenuLink render={<Link to="/">Home</Link>} />
-            </NavigationMenuItem>
-
-            <NavigationMenuItem className={hoverStyle}>
+            <NavigationMenuItem>
                <NavigationMenuLink
-                  render={<Link to="/documents">Documents</Link>}
+                  className={linkStyle}
+                  render={
+                     <NavLink to="/" end>
+                        Home
+                     </NavLink>
+                  }
                />
             </NavigationMenuItem>
 
-            <NavigationMenuItem className={hoverStyle}>
+            <NavigationMenuItem>
                <NavigationMenuLink
-                  render={<Link to="/collections">Collections</Link>}
+                  className={linkStyle}
+                  render={
+                     <NavLink to="/documents" end={false}>
+                        Documents
+                     </NavLink>
+                  }
+               />
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+               <NavigationMenuLink
+                  className={linkStyle}
+                  render={
+                     <NavLink to="/collections" end={false}>
+                        Collections
+                     </NavLink>
+                  }
                />
             </NavigationMenuItem>
 
             {!user ? (
                <>
-                  <NavigationMenuItem className={hoverStyle}>
+                  <NavigationMenuItem>
                      <NavigationMenuLink
-                        render={<Link to="/sign-in">Sign In</Link>}
+                        className={linkStyle}
+                        render={
+                           <NavLink to="/sign-in" end={false}>
+                              Sign in
+                           </NavLink>
+                        }
                      />
                   </NavigationMenuItem>
-                  <NavigationMenuItem className={hoverStyle}>
+                  <NavigationMenuItem>
                      <NavigationMenuLink
-                        render={<Link to="/sign-up">Sign up</Link>}
+                        className={linkStyle}
+                        render={
+                           <NavLink to="/sign-up" end={false}>
+                              Sign up
+                           </NavLink>
+                        }
                      />
                   </NavigationMenuItem>{' '}
                </>
             ) : (
                <>
-                  <NavigationMenuItem className={hoverStyle}>
+                  <NavigationMenuItem>
                      <NavigationMenuLink
-                        render={<Link to="/dashboard">Dashboard</Link>}
+                        className={linkStyle}
+                        render={
+                           <NavLink to="/dashboard" end={false}>
+                              Dashboard
+                           </NavLink>
+                        }
                      />
                   </NavigationMenuItem>
 

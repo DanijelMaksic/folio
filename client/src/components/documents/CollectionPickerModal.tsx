@@ -159,7 +159,11 @@ function CollectionPickerModal({
                </Button>
 
                {noCollections ? null : (
-                  <Button onClick={onSave} disabled={addToColPending}>
+                  <Button
+                     onClick={onSave}
+                     disabled={addToColPending}
+                     className="dark:font-semibold"
+                  >
                      {addToColPending ? 'Saving...' : 'Save'}
                   </Button>
                )}

@@ -196,8 +196,11 @@ export default function Documents() {
                </div>
 
                {canTranscribe ? (
-                  <Button onClick={() => navigate('/documents/upload')}>
-                     <Plus /> Upload
+                  <Button
+                     onClick={() => navigate('/documents/upload')}
+                     className="dark:font-semibold"
+                  >
+                     <Plus /> Upload document
                   </Button>
                ) : (
                   <>

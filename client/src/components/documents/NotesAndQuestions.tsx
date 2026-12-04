@@ -160,6 +160,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                            </Button>
                            <Button
                               type="submit"
+                              className="dark:font-semibold"
                               disabled={
                                  create.isPending ||
                                  noteLength > NOTE_MAX_LENGTH

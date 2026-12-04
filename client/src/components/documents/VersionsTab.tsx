@@ -91,7 +91,7 @@ function VersionsTab() {
                Loading...
             </p>
          ) : !versions?.length ? (
-            <p className="text-muted-foreground py-10 text-center text-[1rem] border rounded-md">
+            <p className="text-muted-foreground py-10 text-center text-[1rem] border rounded-md bg-background/50">
                No approved versions yet.
             </p>
          ) : (

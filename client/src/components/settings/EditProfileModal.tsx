@@ -155,7 +155,11 @@ function EditProfileModal({
                   >
                      Cancel
                   </Button>
-                  <Button type="submit" disabled={isSubmitting || !isDirty}>
+                  <Button
+                     type="submit"
+                     disabled={isSubmitting || !isDirty}
+                     className="dark:font-semibold"
+                  >
                      {isSubmitting ? 'Saving...' : 'Save changes'}
                   </Button>
                </DialogFooter>

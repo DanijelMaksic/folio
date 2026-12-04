@@ -32,7 +32,11 @@ function SignInModal({
             </DialogHeader>
 
             <DialogFooter>
-               <Button type="button" onClick={() => navigate('/sign-in')}>
+               <Button
+                  type="button"
+                  onClick={() => navigate('/sign-in')}
+                  className="dark:font-semibold"
+               >
                   Sign in
                </Button>
                <Button type="button" variant="outline" onClick={onClose}>

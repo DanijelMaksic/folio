@@ -124,6 +124,7 @@ function PromoteAdmins() {
                         selected &&
                         promote.mutate({ userId: selected.id, role: 'admin' })
                      }
+                     className="dark:font-semibold"
                   >
                      {promote.isPending ? 'Promoting...' : 'Make admin'}
                   </Button>

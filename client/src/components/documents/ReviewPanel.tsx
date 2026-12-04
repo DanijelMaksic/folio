@@ -71,7 +71,11 @@ function ReviewPanel({
             )}
          </div>
 
-         <Button onClick={handleApprove} disabled={busy}>
+         <Button
+            onClick={handleApprove}
+            disabled={busy}
+            className="dark:font-semibold"
+         >
             {approveMutation.isPending ? 'Approving...' : 'Approve'}
          </Button>
          {errors.root && (

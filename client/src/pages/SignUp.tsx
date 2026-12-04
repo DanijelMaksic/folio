@@ -135,7 +135,11 @@ export default function SignUp() {
                      )}
                   </div>
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button type="submit" className="w-full" disabled={isPending}>
+                  <Button
+                     type="submit"
+                     className="w-full dark:font-semibold"
+                     disabled={isPending}
+                  >
                      {isPending ? 'Creating account...' : 'Sign up'}
                   </Button>
                </form>
