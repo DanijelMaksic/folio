@@ -91,7 +91,12 @@ export default function SignIn() {
                      </p>
                   )}
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button type="submit" className="w-full" disabled={loading}>
+
+                  <Button
+                     type="submit"
+                     className="w-full dark:font-semibold"
+                     disabled={loading}
+                  >
                      {loading ? 'Signing in...' : 'Sign in'}
                   </Button>
                </form>

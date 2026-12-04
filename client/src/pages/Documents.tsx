@@ -195,18 +195,13 @@ export default function Documents() {
                   </DropdownMenu>
                </div>
 
-               {canTranscribe ? (
+               {canTranscribe && (
                   <Button
                      onClick={() => navigate('/documents/upload')}
                      className="dark:font-semibold"
                   >
                      <Plus /> Upload document
                   </Button>
-               ) : (
-                  <>
-                     <span></span>
-                     <span></span>
-                  </>
                )}
             </div>
          </div>

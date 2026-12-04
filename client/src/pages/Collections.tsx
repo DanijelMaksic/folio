@@ -205,18 +205,13 @@ export default function Collections() {
                      </DropdownMenu>
                   </div>
 
-                  {canTranscribe ? (
+                  {canTranscribe && (
                      <Button
                         onClick={() => navigate('/collections/create')}
                         className="dark:font-semibold"
                      >
                         <Plus /> Create collection
                      </Button>
-                  ) : (
-                     <>
-                        <span></span>
-                        <span></span>
-                     </>
                   )}
                </div>
             </div>
