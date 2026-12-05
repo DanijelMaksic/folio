@@ -19,7 +19,7 @@ export const listCollectionsSchema = z.object({
    search: z.string().optional(),
    status: z.enum(['all-collections', 'completed', 'not-completed']).optional(),
    sort: z
-      .enum(['newest', 'oldest', 'title-asc', 'title-desc', 'most-documents'])
+      .enum(['newest', 'oldest', 'title-asc', 'most-documents'])
       .default('newest'),
    userId: z.string().optional(),
    categoryId: z.string().nullable().optional(),

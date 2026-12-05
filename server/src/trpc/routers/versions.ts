@@ -5,10 +5,11 @@ import { pages } from '@/db/schema/pages.js';
 import { transcriptions } from '@/db/schema/transcriptions.js';
 import { versions } from '@/db/schema/versions.js';
 import { documentVisibility } from '@/lib/document-visibility.js';
+import { escapeLike } from '@/lib/search.js';
 import { publicProcedure, router } from '@/trpc/trpc.js';
 import { listUserVersionsSchema, listVersionsSchema } from '@folio/shared';
 import { TRPCError } from '@trpc/server';
-import { and, asc, count, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, ilike, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
 const author = alias(user, 'author');
@@ -52,7 +53,10 @@ export const versionsRouter = router({
    listByUser: publicProcedure
       .input(listUserVersionsSchema)
       .query(async ({ ctx, input }) => {
-         const { userId, page, limit, sort } = input;
+         const { userId, page, limit, sort, search } = input;
+
+         const term = search?.trim();
+         const pattern = term ? `%${escapeLike(term)}%` : undefined;
 
          if (!userId)
             throw new TRPCError({
@@ -65,9 +69,14 @@ export const versionsRouter = router({
                ? desc(versions.approvedAt)
                : asc(versions.approvedAt);
 
+         const searchWhere = pattern
+            ? or(ilike(versions.content, pattern))
+            : undefined;
+
          const where = and(
             eq(versions.userId, userId),
             documentVisibility(ctx.user),
+            searchWhere,
          );
 
          const tiebreak =

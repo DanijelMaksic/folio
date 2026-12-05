@@ -16,6 +16,7 @@ function ListControls({
    sort,
    onSort,
    options,
+   sortWidth,
 }: {
    placeholder: string;
    input: string;
@@ -23,6 +24,7 @@ function ListControls({
    sort: string;
    onSort: (v: string) => void;
    options: { value: string; label: string }[];
+   sortWidth: string;
 }) {
    const [selectedOption, setSelectedOption] = useState('Newest');
 
@@ -43,7 +45,7 @@ function ListControls({
                   render={
                      <Button
                         variant="outline"
-                        className="justify-between min-w-41"
+                        className={`justify-between min-w-${sortWidth}`}
                      >
                         {selectedOption}
                         <ChevronDown className="size-4 text-muted-foreground" />

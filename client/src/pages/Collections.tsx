@@ -22,14 +22,12 @@ export type CollectionSort =
    | 'newest'
    | 'oldest'
    | 'title-asc'
-   | 'title-desc'
    | 'most-documents';
 
 const SORTS: CollectionSort[] = [
    'newest',
    'oldest',
    'title-asc',
-   'title-desc',
    'most-documents',
 ];
 
@@ -37,7 +35,6 @@ const SORT_LABELS: Record<CollectionSort, string> = {
    newest: 'Newest',
    oldest: 'Oldest',
    'title-asc': 'Title A–Z',
-   'title-desc': 'Title Z–A',
    'most-documents': 'Most documents',
 };
 

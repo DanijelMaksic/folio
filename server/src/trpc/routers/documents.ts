@@ -182,6 +182,8 @@ export const documentsRouter = router({
             )
          )`;
 
+         const completionSql = sql`(${transcribedCountSql})::numeric / NULLIF(${pageCountSql}, 0)`;
+
          const orderBy = {
             newest: [desc(documents.createdAt), desc(documents.id)],
             oldest: [asc(documents.createdAt), asc(documents.id)],
@@ -189,17 +191,13 @@ export const documentsRouter = router({
                asc(sql`lower(${documents.title})`),
                asc(documents.id),
             ],
-            'title-desc': [
-               desc(sql`lower(${documents.title})`),
-               asc(documents.id),
-            ],
-            'most-pages': [
-               desc(pageCountSql),
+            'most-completed': [
+               desc(completionSql),
                desc(documents.createdAt),
                desc(documents.id),
             ],
-            'most-transcribed': [
-               desc(transcribedCountSql),
+            'least-completed': [
+               asc(completionSql),
                desc(documents.createdAt),
                desc(documents.id),
             ],
@@ -240,10 +238,20 @@ export const documentsRouter = router({
                    )
                  : undefined;
 
+         const inProgressFilter =
+            input.sort === 'most-completed' || input.sort === 'least-completed'
+               ? and(
+                    eq(documents.status, 'ready'),
+                    sql`${transcribedCountSql} > 0`,
+                    sql`${transcribedCountSql} < ${pageCountSql}`,
+                 )
+               : undefined;
+
          const where = and(
             documentVisibility(ctx.user),
             searchFilter,
             transcribedFilter,
+            inProgressFilter,
             input.categoryId
                ? eq(documents.categoryId, input.categoryId)
                : undefined,

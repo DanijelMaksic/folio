@@ -58,7 +58,17 @@ function UserPage() {
                      year: 'numeric',
                   })}
                   {' • '}
-                  {profile.stats.approvedTranscriptions} approved transcriptions
+                  {profile.stats.approvedTranscriptions === 1 ? (
+                     <>
+                        {profile.stats.approvedTranscriptions} approved
+                        transcription
+                     </>
+                  ) : (
+                     <>
+                        {profile.stats.approvedTranscriptions} approved
+                        transcriptions
+                     </>
+                  )}
                </p>
             </div>
 

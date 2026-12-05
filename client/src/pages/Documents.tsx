@@ -18,15 +18,27 @@ import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
 
-export type DocumentSort = 'newest' | 'oldest' | 'title-asc' | 'title-desc';
+export type DocumentSort =
+   | 'newest'
+   | 'oldest'
+   | 'title-asc'
+   | 'most-completed'
+   | 'least-completed';
 
-const SORTS: DocumentSort[] = ['newest', 'oldest', 'title-asc', 'title-desc'];
+const SORTS: DocumentSort[] = [
+   'newest',
+   'oldest',
+   'title-asc',
+   'most-completed',
+   'least-completed',
+];
 
 const SORT_LABELS: Record<DocumentSort, string> = {
    newest: 'Newest',
    oldest: 'Oldest',
    'title-asc': 'Title A–Z',
-   'title-desc': 'Title Z–A',
+   'most-completed': 'Most completed',
+   'least-completed': 'Least completed',
 };
 
 export type DocumentStatusType =
@@ -173,7 +185,7 @@ export default function Documents() {
                         render={
                            <Button
                               variant="outline"
-                              className="justify-between min-w-26"
+                              className="justify-between min-w-41"
                            >
                               {SORT_LABELS[sort]}
                               <ChevronDown className="size-4 text-muted-foreground" />
@@ -218,11 +230,28 @@ export default function Documents() {
                {isLoading ? (
                   <p>Loading...</p>
                ) : !documents.length ? (
-                  <p className="text-muted-foreground">
-                     {search
-                        ? 'No results found for your search.'
-                        : 'No documents found.'}
-                  </p>
+                  <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
+                     {search && status !== 'all-documents' ? (
+                        'No documents match your search and filter.'
+                     ) : search ? (
+                        `No results found for your search.`
+                     ) : status !== 'all-documents' ? (
+                        'No documents match this filter.'
+                     ) : (
+                        <div className="flex flex-col items-center">
+                           <span>No documents yet</span>
+                           <span>
+                              <button
+                                 className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                 // onClick={onUploadDocument}
+                              >
+                                 Upload a document
+                              </button>{' '}
+                              to get started
+                           </span>
+                        </div>
+                     )}
+                  </div>
                ) : (
                   <div className="grid grid-cols-4 gap-3 transition-opacity duration-150 mb-12">
                      {documents.map((document) => (

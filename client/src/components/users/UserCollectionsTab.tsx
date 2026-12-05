@@ -4,20 +4,13 @@ import ListControls from '@/components/users/ListControls';
 import AppPagination from '@/components/shared/AppPagination';
 import { CollectionCard } from '@/components/collections/CollectionCard';
 
-const SORTS = [
-   'newest',
-   'oldest',
-   'title-asc',
-   'title-desc',
-   'most-documents',
-] as const;
+const SORTS = ['newest', 'oldest', 'title-asc', 'most-documents'] as const;
 type Sort = (typeof SORTS)[number];
 
 const OPTIONS = [
    { value: 'newest', label: 'Newest' },
    { value: 'oldest', label: 'Oldest' },
    { value: 'title-asc', label: 'Title A–Z' },
-   { value: 'title-desc', label: 'Title Z–A' },
    { value: 'most-documents', label: 'Most documents' },
 ];
 
@@ -52,6 +45,7 @@ function UserCollectionsTab({
                sort={sort}
                onSort={(v) => setSort(v as Sort)}
                options={OPTIONS}
+               sortWidth="41"
             />
          </div>
 

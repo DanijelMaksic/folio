@@ -21,30 +21,20 @@ import { Button } from '@/components/ui/button';
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import { DocumentStatusType } from '@/pages/Documents';
 
-type DocumentSort =
-   | 'newest'
-   | 'oldest'
-   | 'title-asc'
-   | 'title-desc'
-   | 'most-pages'
-   | 'most-transcribed';
+type DocumentSort = 'newest' | 'oldest' | 'title-asc' | 'most-completed';
 
 const SORTS: DocumentSort[] = [
    'newest',
    'oldest',
    'title-asc',
-   'title-desc',
-   'most-pages',
-   'most-transcribed',
+   'most-completed',
 ];
 
 const SORT_LABELS: Record<DocumentSort, string> = {
    newest: 'Newest',
    oldest: 'Oldest',
    'title-asc': 'Title A–Z',
-   'title-desc': 'Title Z–A',
-   'most-pages': 'Most pages',
-   'most-transcribed': 'Most transcribed',
+   'most-completed': 'Most completed',
 };
 
 const VALID_STATUSES: DocumentStatusType[] = [

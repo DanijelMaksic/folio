@@ -715,6 +715,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 **Completed:**
 
-- Not
+- Sorting by: least complete and most complete (document/collection)
 
 **Decisions:**
+
+- Migrate document upload and collection creation from separate route to a modal

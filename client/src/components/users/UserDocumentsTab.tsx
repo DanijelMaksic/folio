@@ -8,17 +8,15 @@ type DocumentSort =
    | 'newest'
    | 'oldest'
    | 'title-asc'
-   | 'title-desc'
-   | 'most-pages'
-   | 'most-transcribed';
+   | 'most-completed'
+   | 'least-completed';
 
 const SORTS: DocumentSort[] = [
    'newest',
    'oldest',
    'title-asc',
-   'title-desc',
-   'most-pages',
-   'most-transcribed',
+   'most-completed',
+   'least-completed',
 ];
 
 type Sort = (typeof SORTS)[number];
@@ -27,9 +25,8 @@ const OPTIONS = [
    { value: 'newest', label: 'Newest' },
    { value: 'oldest', label: 'Oldest' },
    { value: 'title-asc', label: 'Title A–Z' },
-   { value: 'title-desc', label: 'Title Z–A' },
-   { value: 'most-pages', label: 'Most pages' },
-   { value: 'most-transcribed', label: 'Most transcribed' },
+   { value: 'most-completed', label: 'Most completed' },
+   { value: 'least-completed', label: 'Least completed' },
 ];
 
 function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
@@ -57,6 +54,7 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
                sort={sort}
                onSort={(v) => setSort(v as Sort)}
                options={OPTIONS}
+               sortWidth="41"
             />
          </div>
 

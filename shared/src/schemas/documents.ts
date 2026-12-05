@@ -41,9 +41,8 @@ export const listDocumentsSchema = z.object({
          'newest',
          'oldest',
          'title-asc',
-         'title-desc',
-         'most-pages',
-         'most-transcribed',
+         'most-completed',
+         'least-completed',
       ])
       .default('newest'),
    userId: z.string().optional(),

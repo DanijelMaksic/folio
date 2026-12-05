@@ -63,10 +63,6 @@ export const collectionsRouter = router({
                asc(sql`lower(${collections.title})`),
                asc(collections.id),
             ],
-            'title-desc': [
-               desc(sql`lower(${collections.title})`),
-               asc(collections.id),
-            ],
             'most-documents': [
                desc(documentCountSql),
                desc(collections.createdAt),

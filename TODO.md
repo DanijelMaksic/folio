@@ -8,7 +8,6 @@
 - Border color follows the cursor (cursor has primary color radius on hover)
 - Filtering by 'not started'
 - "[number] per page" button for showing more results (12 or 24)
-- Sorting by: least complete and most complete (document/collection)
 
 ## Things to fix
 
@@ -22,3 +21,4 @@
 - User widget in role management
 - In `CategorySettings.tsx`, use `DeleteModal.tsx` instead of custom dialog, also add DialogDescription to `DeleteModal.tsx`
 - Refactor filters (by date) in separate component
+- Move from rawSort and handleSetSort to using `sort` from `useListParams`

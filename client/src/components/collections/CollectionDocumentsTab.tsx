@@ -19,11 +19,11 @@ function CollectionDocumentsTab({
          ) : !displayedDocuments?.length ? (
             <div className="text-muted-foreground">
                {search && status !== 'all-documents' ? (
-                  'No pages match your search and filter.'
+                  'No documents match your search and filter.'
                ) : search ? (
                   `No results found for your search.`
                ) : status !== 'all-documents' ? (
-                  'No pages match this filter.'
+                  'No documents match this filter.'
                ) : (
                   <div className="flex flex-col items-center justify-center mt-10 gap-3">
                      <Layers

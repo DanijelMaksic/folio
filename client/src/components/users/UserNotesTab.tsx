@@ -37,6 +37,7 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
                sort={sort}
                onSort={(v) => setSort(v as Sort)}
                options={OPTIONS}
+               sortWidth="26"
             />
          </div>
 

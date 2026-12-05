@@ -2,44 +2,26 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { trpc } from '@/lib/trpc';
 import AppPagination from '@/components/shared/AppPagination';
 import { useListParams } from '@/hooks/useListParams';
-import {
-   DropdownMenu,
-   DropdownMenuContent,
-   DropdownMenuItem,
-   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Button } from '@/components/ui/button';
-import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
 import TranscriptionText from '@/components/documents/TranscriptionText';
 import { formatDate } from '@/lib/helpers';
+import ListControls from '@/components/users/ListControls';
 
-type VersionSort = 'newest' | 'oldest';
+const SORTS = ['newest', 'oldest'] as const;
 
-const SORTS: VersionSort[] = ['newest', 'oldest'];
+type Sort = (typeof SORTS)[number];
 
-const SORT_LABELS: Record<VersionSort, string> = {
-   newest: 'Newest',
-   oldest: 'Oldest',
-};
+const OPTIONS = [
+   { value: 'newest', label: 'Newest' },
+   { value: 'oldest', label: 'Oldest' },
+];
 
 function UserTranscriptionsTab({ userId }: { userId: string }) {
-   const { page } = useListParams<VersionSort>(SORTS, 'newest');
+   const { page, search, sort, input, setInput, setSort } = useListParams<Sort>(
+      SORTS,
+      'newest',
+   );
 
    const [searchParams, setSearchParams] = useSearchParams();
-
-   const rawSort = searchParams.get('sort') as VersionSort | null;
-   const sort: VersionSort =
-      rawSort && SORTS.includes(rawSort) ? rawSort : 'newest';
-
-   const handleSetSort = (newSort: VersionSort) => {
-      setSearchParams((prev) => {
-         const next = new URLSearchParams(prev);
-         if (newSort === 'newest') next.delete('sort');
-         else next.set('sort', newSort);
-         next.set('page', '1');
-         return next;
-      });
-   };
 
    const handlePageChange = (newPage: number) => {
       setSearchParams((prev) => {
@@ -50,49 +32,26 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
    };
 
    const { data, isLoading } = trpc.versions.listByUser.useQuery(
-      { userId: userId, limit: 10, page, sort },
+      { userId: userId, limit: 10, page, sort, search: search || undefined },
       { enabled: !!userId, placeholderData: (prev) => prev },
    );
 
    return (
       <>
-         <div className="flex items-center justify-between gap-3 my-3">
+         <div className="flex items-center justify-between gap-3">
             <h3 className="text-xl font-semibold">
                List of approved transcriptions
             </h3>
 
-            <div
-               className={`flex items-center gap-2.5 ${!data?.versions ? 'opacity-50 pointer-events-none' : ''}`}
-            >
-               <span className="pl-3">
-                  <ArrowUpDown className="text-stone-500" size={20} />
-               </span>
-
-               <DropdownMenu modal={false}>
-                  <DropdownMenuTrigger
-                     render={
-                        <Button
-                           variant="outline"
-                           className="justify-between min-w-24"
-                        >
-                           {SORT_LABELS[sort]}
-                           <ChevronDown className="size-4 text-muted-foreground" />
-                        </Button>
-                     }
-                  />
-                  <DropdownMenuContent align="end">
-                     {SORTS.map((s) => (
-                        <DropdownMenuItem
-                           key={s}
-                           onClick={() => handleSetSort(s)}
-                        >
-                           {SORT_LABELS[s]}
-                           {s === sort && <Check className="ml-auto size-4" />}
-                        </DropdownMenuItem>
-                     ))}
-                  </DropdownMenuContent>
-               </DropdownMenu>
-            </div>
+            <ListControls
+               placeholder="Search transcriptions..."
+               input={input}
+               onInput={setInput}
+               sort={sort}
+               onSort={(v) => setSort(v as Sort)}
+               options={OPTIONS}
+               sortWidth="26"
+            />
          </div>
 
          {isLoading ? (
