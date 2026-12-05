@@ -12,7 +12,7 @@ function TranscriptionPlaceholder({ type }: { type: string }) {
             {type === 'not-signed-in' && (
                <Link
                   to="/sign-in"
-                  className="border rounded-lg px-2 py-1 hover:bg-gray-100 border-border transition-all"
+                  className="border rounded-lg px-2 py-1 hover:bg-stone-100 border-border transition-all"
                >
                   Sign in to contribute
                </Link>

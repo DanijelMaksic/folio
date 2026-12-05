@@ -71,9 +71,9 @@ export default function ReviewQueue() {
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold mb-6">Review Queue</h1>
 
-            <div className="flex items-center gap-2 border rounded-md self-start">
+            <div className="flex items-center gap-2.5 self-start">
                <span className="pl-3">
-                  <ArrowUpDown className="text-gray-500" />
+                  <ArrowUpDown className="text-stone-500" size={20} />
                </span>
 
                <DropdownMenu modal={false}>

@@ -118,10 +118,10 @@ function RoleRequestsTab() {
 
             {data && (
                <div
-                  className={`flex items-center gap-2 border rounded-md ${!data?.length ? 'opacity-50 pointer-events-none' : ''}`}
+                  className={`flex items-center gap-2.5 ${!data?.length ? 'opacity-50 pointer-events-none' : ''}`}
                >
                   <span className="pl-3">
-                     <ArrowUpDown className="text-gray-500" />
+                     <ArrowUpDown className="text-stone-500" size={20} />
                   </span>
 
                   <DropdownMenu modal={false}>

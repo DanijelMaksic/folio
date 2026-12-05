@@ -6,8 +6,9 @@
 - Modal for deleting notes
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
-- Add filtering by 'not started'
-- Refactor upload and create into modals
+- Filtering by 'not started'
+- "[number] per page" button for showing more results (12 or 24)
+- Sorting by: least complete and most complete (document/collection)
 
 ## Things to fix
 
@@ -20,3 +21,4 @@
 - Make empty space smaller beneath heading in approved transcription (and preview)
 - User widget in role management
 - In `CategorySettings.tsx`, use `DeleteModal.tsx` instead of custom dialog, also add DialogDescription to `DeleteModal.tsx`
+- Refactor filters (by date) in separate component

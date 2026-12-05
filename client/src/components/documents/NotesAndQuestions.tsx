@@ -176,7 +176,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
          ) : (
             <div className="flex items-center justify-between gap-3">
                <div className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase self-start mt-8">
-                  <User2 className="text-gray-500" />
+                  <User2 className="text-stone-500" />
                </div>
 
                <div className="my-8 border rounded-md flex-1">
@@ -197,9 +197,9 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
             </div>
 
             {data?.notes && (
-               <div className="flex items-center gap-2 border rounded-md">
+               <div className="flex items-center gap-2.5">
                   <span className="pl-3">
-                     <ArrowUpDown className="text-gray-500" />
+                     <ArrowUpDown className="text-stone-500" size={20} />
                   </span>
 
                   <DropdownMenu modal={false}>

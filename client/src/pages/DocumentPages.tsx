@@ -39,8 +39,8 @@ const SORTS: SortType[] = ['asc', 'desc'];
 export type StatusType = 'all-pages' | 'transcribed' | 'not-transcribed';
 
 const SORT_LABELS: Record<SortType, string> = {
-   asc: 'Page order (asc)',
-   desc: 'Reverse order (desc)',
+   asc: 'First to last',
+   desc: 'Last to first',
 };
 
 const VALID_STATUSES: StatusType[] = [
@@ -346,9 +346,12 @@ function DocumentPages() {
                               status={status}
                            />
 
-                           <div className="flex items-center gap-2 border rounded-md">
+                           <div className="flex items-center gap-2.5">
                               <span className="pl-3">
-                                 <ArrowUpDown className="text-gray-500" />
+                                 <ArrowUpDown
+                                    className="text-stone-500"
+                                    size={20}
+                                 />
                               </span>
 
                               <DropdownMenu modal={false}>
@@ -356,7 +359,7 @@ function DocumentPages() {
                                     render={
                                        <Button
                                           variant="outline"
-                                          className="justify-between min-w-47"
+                                          className="justify-between min-w-30"
                                        >
                                           {SORT_LABELS[sort]}
                                           <ChevronDown className="size-4 text-muted-foreground" />

@@ -114,10 +114,10 @@ function AuditLogTab() {
                <RoleChangeTypeFilter onSetType={handleSetType} type={type} />
 
                <div
-                  className={`flex items-center gap-2 border rounded-md ${!data.roleChanges ? 'opacity-50 pointer-events-none' : ''}`}
+                  className={`flex items-center gap-2.5 ${!data.roleChanges ? 'opacity-50 pointer-events-none' : ''}`}
                >
                   <span className="pl-3">
-                     <ArrowUpDown className="text-gray-500" />
+                     <ArrowUpDown className="text-stone-500" size={20} />
                   </span>
 
                   <DropdownMenu modal={false}>

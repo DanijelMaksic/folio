@@ -25,7 +25,7 @@ function SearchBar({
          />
          <Label
             htmlFor="search"
-            className="border border-border bg-background dark:bg-input/30  px-2"
+            className="border border-border bg-background dark:bg-input/30 px-2 text-muted-foreground"
          >
             <SearchIcon size={20} />
          </Label>

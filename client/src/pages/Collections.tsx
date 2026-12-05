@@ -172,9 +172,9 @@ export default function Collections() {
                />
 
                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2 border rounded-md">
+                  <div className="flex items-center gap-2.5">
                      <span className="pl-3">
-                        <ArrowUpDown className="text-gray-500" />
+                        <ArrowUpDown className="text-stone-500" size={20} />
                      </span>
 
                      <DropdownMenu modal={false}>

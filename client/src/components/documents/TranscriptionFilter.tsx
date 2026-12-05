@@ -19,9 +19,9 @@ function TranscriptionFilter({
    status,
 }: TranscriptionFilterProps) {
    return (
-      <div className="flex items-center justify-between gap-3 border rounded-md">
+      <div className="flex items-center justify-between gap-2.5">
          <span className="pl-3">
-            <Filter className="text-gray-500" />
+            <Filter className="text-stone-500" size={20} />
          </span>
 
          <DropdownMenu modal={false}>
@@ -29,7 +29,7 @@ function TranscriptionFilter({
                render={
                   <Button
                      variant="outline"
-                     className="justify-between min-w-40"
+                     className="justify-between min-w-37"
                   >
                      {status === 'all-pages' && 'All pages'}
                      {status === 'transcribed' && 'Transcribed'}
