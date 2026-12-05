@@ -1,12 +1,13 @@
 import { CollectionTabsProps } from '@/components/collections/CollectionTabs';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
-import { Link } from 'react-router-dom';
+import { Layers } from 'lucide-react';
 
 function CollectionDocumentsTab({
    isLoadingDocs,
    displayedDocuments,
-   isSearchActive,
+   search,
+   status,
    page,
    totalPages,
    onPageChange,
@@ -16,24 +17,39 @@ function CollectionDocumentsTab({
          {isLoadingDocs ? (
             <p className="text-muted-foreground">Loading documents...</p>
          ) : !displayedDocuments?.length ? (
-            <p className="text-muted-foreground">
-               {isSearchActive ? (
-                  'No documents found.'
+            <div className="text-muted-foreground">
+               {search && status !== 'all-documents' ? (
+                  'No pages match your search and filter.'
+               ) : search ? (
+                  `No results found for your search.`
+               ) : status !== 'all-documents' ? (
+                  'No pages match this filter.'
                ) : (
-                  <>
-                     Your collection is empty.{' '}
-                     <Link
-                        to="/documents"
-                        className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                     >
-                        Go to documents
-                     </Link>{' '}
-                     to add some.
-                  </>
+                  <div className="flex flex-col items-center justify-center mt-10 gap-3">
+                     <Layers
+                        size={120}
+                        strokeWidth={1}
+                        className="text-stone-400 dark:text-stone-600"
+                     />
+
+                     <div className="flex flex-col items-center text-[1rem]">
+                        <span>Your collection is empty</span>
+                        <div>
+                           <button
+                              type="button"
+                              // onClick={onAddDocuments}
+                              className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                           >
+                              Upload a document
+                           </button>
+                           <span> to get started.</span>
+                        </div>
+                     </div>
+                  </div>
                )}
-            </p>
+            </div>
          ) : (
-            <div className="grid grid-cols-3 gap-4 transition-opacity duration-150">
+            <div className="grid grid-cols-5 gap-4 transition-opacity duration-150">
                {displayedDocuments.map((document) => (
                   <DocumentCard document={document} key={document.id} />
                ))}

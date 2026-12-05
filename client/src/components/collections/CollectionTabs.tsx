@@ -4,6 +4,7 @@ import StatisticsTab from '@/components/collections/StatisticsTab';
 import CollectionDocumentsTab from '@/components/collections/CollectionDocumentsTab';
 import { ReactElement } from 'react';
 import { Collection } from '@shared';
+import { DocumentStatusType } from '@/pages/Documents';
 
 interface DisplayedDocument {
    id: string;
@@ -24,7 +25,8 @@ interface DisplayedDocument {
 export interface CollectionTabsProps {
    isLoadingDocs: boolean;
    displayedDocuments: DisplayedDocument[] | undefined;
-   isSearchActive: boolean;
+   search: string;
+   status: DocumentStatusType;
    page: number;
    collection: Collection;
    totalPages: number;
@@ -35,7 +37,8 @@ export interface CollectionTabsProps {
 function CollectionTabs({
    isLoadingDocs,
    displayedDocuments,
-   isSearchActive,
+   search,
+   status,
    collection,
    page,
    totalPages,
@@ -58,7 +61,8 @@ function CollectionTabs({
             <CollectionDocumentsTab
                isLoadingDocs={isLoadingDocs}
                displayedDocuments={displayedDocuments}
-               isSearchActive={isSearchActive}
+               search={search}
+               status={status}
                page={page}
                totalPages={totalPages}
                onPageChange={onPageChange}

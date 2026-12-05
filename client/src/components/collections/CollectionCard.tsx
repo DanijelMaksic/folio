@@ -1,7 +1,7 @@
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
 import { trpc } from '@/lib/trpc';
 import { Collection } from '@shared';
-import { Check } from 'lucide-react';
+import { Check, Library } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function CollectionCard({
@@ -108,11 +108,16 @@ export function CollectionCard({
             {coverImageUrl ? (
                <img
                   src={detail(coverImageUrl, 450)}
-                  alt="Document image"
+                  alt=""
                   className="h-90 min-w-70 object-cover"
                />
             ) : (
-               <div className="bg-secondary h-90 min-w-70" />
+               <div className="h-90 min-w-70 bg-stone-300 dark:bg-stone-800 flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
+                  <Library size={100} />
+                  <span className="font-bold text-lg uppercase text-stone-500/70 dark:text-stone-600">
+                     No documents
+                  </span>
+               </div>
             )}
          </div>
       </Link>

@@ -155,7 +155,7 @@ export default function Collections() {
    const totalPages = data?.totalPages ?? 1;
 
    return (
-      <div className="py-6 px-20">
+      <div className="py-6 px-20 mb-12.5">
          <div className="flex items-center justify-between gap-3 border-b pb-3 mb-4">
             <h1 className="text-2xl font-semibold">Collections</h1>
 

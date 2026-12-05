@@ -329,6 +329,7 @@ function DocumentPages() {
                   document={document}
                   onPageChange={handlePageChange}
                   currentPage={page}
+                  onAddPages={() => setIsAddPagesOpen(true)}
                >
                   <div className="flex items-center justify-center gap-3">
                      {showControls && (
@@ -359,7 +360,7 @@ function DocumentPages() {
                                     render={
                                        <Button
                                           variant="outline"
-                                          className="justify-between min-w-30"
+                                          className="justify-between min-w-33"
                                        >
                                           {SORT_LABELS[sort]}
                                           <ChevronDown className="size-4 text-muted-foreground" />

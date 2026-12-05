@@ -188,7 +188,7 @@ export default function UploadDocumentModal({
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
-                  <h1 className="text-2xl font-semibold">Upload Document</h1>
+                  <h1 className="text-2xl font-semibold">Upload a document</h1>
                </DialogTitle>
             </DialogHeader>
 

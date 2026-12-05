@@ -18,6 +18,8 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
+import { DocumentStatusType } from '@/pages/Documents';
 
 type DocumentSort =
    | 'newest'
@@ -45,6 +47,12 @@ const SORT_LABELS: Record<DocumentSort, string> = {
    'most-transcribed': 'Most transcribed',
 };
 
+const VALID_STATUSES: DocumentStatusType[] = [
+   'all-documents',
+   'completed',
+   'not-completed',
+];
+
 function CollectionDetails() {
    const [serverError, setServerError] = useState('');
    const [deleteError, setDeleteError] = useState('');
@@ -69,6 +77,12 @@ function CollectionDetails() {
    const rawSort = searchParams.get('sort') as DocumentSort | null;
    const sort: DocumentSort =
       rawSort && SORTS.includes(rawSort) ? rawSort : 'newest';
+
+   const rawStatus = searchParams.get('status') as DocumentStatusType | null;
+   const status: DocumentStatusType =
+      rawStatus && VALID_STATUSES.includes(rawStatus)
+         ? rawStatus
+         : 'all-documents';
 
    useEffect(() => {
       const t = setTimeout(() => setDebouncedSearch(search), 500);
@@ -100,6 +114,7 @@ function CollectionDetails() {
          collectionId: collectionId!,
          search: debouncedSearch || undefined,
          page,
+         status,
          limit: PAGE_SIZE,
          sort,
       },
@@ -141,20 +156,36 @@ function CollectionDetails() {
       deleteCollection.mutate({ id: collectionId as string });
    };
 
-   const isSearchActive = debouncedSearch.length > 0;
+   const handleSetStatus = (newStatus: DocumentStatusType) => {
+      setSearchParams((prev) => {
+         const next = new URLSearchParams(prev);
+         if (newStatus === 'all-documents') {
+            next.delete('status');
+         } else {
+            next.set('status', newStatus);
+         }
+         next.set('page', '1');
+         return next;
+      });
+   };
+
+   const hasActiveFilter = status !== 'all-documents' || !!debouncedSearch;
 
    if (isLoadingCollection) return <p>Loading...</p>;
 
    if (!collection) return <p>Collection not found</p>;
 
+   const showControls = displayedDocuments?.length! > 0 || hasActiveFilter;
+
    return (
-      <div className="max-w-4xl mx-auto py-6 px-12 space-y-3">
+      <div className="max-w-full pt-3 pb-12 px-20 mb-6 mt-2">
          <h1 className="text-2xl font-semibold">{collection.title}</h1>
 
          {collection.id && (
             <CollectionTabs
                isLoadingDocs={isLoadingDocs}
-               isSearchActive={isSearchActive}
+               search={debouncedSearch}
+               status={status}
                displayedDocuments={displayedDocuments}
                collection={collection}
                page={page}
@@ -162,44 +193,55 @@ function CollectionDetails() {
                onPageChange={setPage}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
-                  <SearchBar
-                     placeholder="Search documents..."
-                     value={search}
-                     onChange={setSearch}
-                  />
+                  {showControls && (
+                     <SearchBar
+                        placeholder="Search documents..."
+                        value={search}
+                        onChange={setSearch}
+                     />
+                  )}
 
-                  <div className="flex items-center gap-2.5">
-                     <span className="pl-3">
-                        <ArrowUpDown className="text-stone-500" size={20} />
-                     </span>
+                  {showControls && (
+                     <DocTranscribedFilter
+                        onSetStatus={handleSetStatus}
+                        status={status}
+                     />
+                  )}
 
-                     <DropdownMenu modal={false}>
-                        <DropdownMenuTrigger
-                           render={
-                              <Button
-                                 variant="outline"
-                                 className="justify-between min-w-41"
-                              >
-                                 {SORT_LABELS[sort]}
-                                 <ChevronDown className="size-4 text-muted-foreground" />
-                              </Button>
-                           }
-                        />
-                        <DropdownMenuContent align="end">
-                           {SORTS.map((s) => (
-                              <DropdownMenuItem
-                                 key={s}
-                                 onClick={() => handleSetSort(s)}
-                              >
-                                 {SORT_LABELS[s]}
-                                 {s === sort && (
-                                    <Check className="ml-auto size-4" />
-                                 )}
-                              </DropdownMenuItem>
-                           ))}
-                        </DropdownMenuContent>
-                     </DropdownMenu>
-                  </div>
+                  {showControls && (
+                     <div className="flex items-center gap-2.5">
+                        <span className="pl-3">
+                           <ArrowUpDown className="text-stone-500" size={20} />
+                        </span>
+
+                        <DropdownMenu modal={false}>
+                           <DropdownMenuTrigger
+                              render={
+                                 <Button
+                                    variant="outline"
+                                    className="justify-between min-w-41"
+                                 >
+                                    {SORT_LABELS[sort]}
+                                    <ChevronDown className="size-4 text-muted-foreground" />
+                                 </Button>
+                              }
+                           />
+                           <DropdownMenuContent align="end">
+                              {SORTS.map((s) => (
+                                 <DropdownMenuItem
+                                    key={s}
+                                    onClick={() => handleSetSort(s)}
+                                 >
+                                    {SORT_LABELS[s]}
+                                    {s === sort && (
+                                       <Check className="ml-auto size-4" />
+                                    )}
+                                 </DropdownMenuItem>
+                              ))}
+                           </DropdownMenuContent>
+                        </DropdownMenu>
+                     </div>
+                  )}
 
                   <ActionsMenu
                      show={canTranscribe && (isMyCollection || editor)}

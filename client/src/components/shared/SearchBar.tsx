@@ -14,22 +14,20 @@ function SearchBar({
    value: string;
 }) {
    return (
-      <ButtonGroup className="w-xs">
+      <>
+         <Label htmlFor="search" className="text-stone-500">
+            <SearchIcon size={20} />
+         </Label>
+
          <Input
             placeholder={placeholder}
             onChange={(e) => onChange(e.target.value)}
             value={value}
             id="search"
             data-testid="search-bar"
-            className="border-border w-full bg-background"
+            className="border-border min-w-60 bg-background"
          />
-         <Label
-            htmlFor="search"
-            className="border border-border bg-background dark:bg-input/30 px-2 text-muted-foreground"
-         >
-            <SearchIcon size={20} />
-         </Label>
-      </ButtonGroup>
+      </>
    );
 }
 
