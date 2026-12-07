@@ -67,7 +67,7 @@ function CollectionDetails() {
    const [search, setSearch] = useState('');
    const [debouncedSearch, setDebouncedSearch] = useState('');
 
-   const PAGE_SIZE = 9;
+   const PAGE_SIZE = 20;
    const [page, setPage] = useState(1);
 
    const utils = trpc.useUtils();

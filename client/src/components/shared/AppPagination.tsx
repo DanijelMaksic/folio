@@ -35,7 +35,9 @@ function AppPagination({
                   }}
                   aria-disabled={currentPage === 1}
                   className={
-                     currentPage === 1 ? 'pointer-events-none opacity-50' : ''
+                     currentPage === 1
+                        ? 'pointer-events-none opacity-50'
+                        : 'hover:border-primary'
                   }
                />
             </PaginationItem>
@@ -54,6 +56,7 @@ function AppPagination({
                            e.preventDefault();
                            onPageChange(p);
                         }}
+                        className={`hover:border-primary ${p === currentPage ? 'bg-primary! text-primary-foreground font-semibold pointer-events-none border-primary!' : ''}`}
                      >
                         {p}
                      </PaginationLink>
@@ -73,7 +76,7 @@ function AppPagination({
                   className={
                      currentPage === totalPages
                         ? 'pointer-events-none opacity-50'
-                        : ''
+                        : 'hover:border-primary'
                   }
                />
             </PaginationItem>

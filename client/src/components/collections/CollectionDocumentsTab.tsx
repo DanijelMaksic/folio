@@ -1,7 +1,9 @@
 import { CollectionTabsProps } from '@/components/collections/CollectionTabs';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
+import UploadDocumentModal from '@/pages/UploadDocumentModal';
 import { Layers } from 'lucide-react';
+import { useState } from 'react';
 
 function CollectionDocumentsTab({
    isLoadingDocs,
@@ -12,6 +14,8 @@ function CollectionDocumentsTab({
    totalPages,
    onPageChange,
 }: CollectionTabsProps) {
+   const [isUploadOpen, setIsUploadOpen] = useState(false);
+
    return (
       <div className="space-y-4">
          {isLoadingDocs ? (
@@ -37,12 +41,12 @@ function CollectionDocumentsTab({
                         <div>
                            <button
                               type="button"
-                              // onClick={onAddDocuments}
+                              onClick={() => setIsUploadOpen(true)}
                               className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
                            >
                               Upload a document
                            </button>
-                           <span> to get started</span>
+                           <span> and save it to see it here</span>
                         </div>
                      </div>
                   </div>
@@ -61,6 +65,13 @@ function CollectionDocumentsTab({
                currentPage={page}
                totalPages={totalPages}
                onPageChange={onPageChange}
+            />
+         )}
+
+         {isUploadOpen && (
+            <UploadDocumentModal
+               onClose={() => setIsUploadOpen(false)}
+               isLoading={isLoadingDocs}
             />
          )}
       </div>

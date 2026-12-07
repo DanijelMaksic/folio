@@ -1,7 +1,7 @@
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
 import { trpc } from '@/lib/trpc';
 import { Document } from '@shared';
-import { Check, Files, FileX } from 'lucide-react';
+import { Check, Files } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function DocumentCard({ document }: { document: Document }) {

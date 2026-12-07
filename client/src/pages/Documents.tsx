@@ -4,7 +4,7 @@ import { isContributor } from '@shared';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
 import { DocumentCard } from '@/components/documents/DocumentCard.js';
-import { ArrowUpDown, Check, ChevronDown, Plus } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, Library, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import SearchBar from '@/components/shared/SearchBar';
 import AppPagination from '@/components/shared/AppPagination';
@@ -240,7 +240,11 @@ export default function Documents() {
                      ) : status !== 'all-documents' ? (
                         'No documents match this filter'
                      ) : (
-                        <div className="flex flex-col items-center">
+                        <div className="flex flex-col items-center mt-25">
+                           <Library
+                              size={120}
+                              className="text-stone-400 dark:text-stone-700"
+                           />
                            <span>No documents yet</span>
                            <span>
                               <button
@@ -249,25 +253,30 @@ export default function Documents() {
                               >
                                  Upload a document
                               </button>{' '}
-                              to get started
+                              to start transcribing
                            </span>
                         </div>
                      )}
                   </div>
                ) : (
-                  <div className="grid grid-cols-4 gap-3 transition-opacity duration-150 mb-12">
-                     {documents.map((document) => (
-                        <DocumentCard document={document} key={document.id} />
-                     ))}
-                  </div>
-               )}
+                  <div className="mb-12">
+                     <div className="grid grid-cols-4 gap-3 transition-opacity duration-150">
+                        {documents.map((document) => (
+                           <DocumentCard
+                              document={document}
+                              key={document.id}
+                           />
+                        ))}
+                     </div>
 
-               {!documents.length ? null : (
-                  <AppPagination
-                     currentPage={page}
-                     totalPages={totalPages}
-                     onPageChange={handlePageChange}
-                  />
+                     {!documents.length ? null : (
+                        <AppPagination
+                           currentPage={page}
+                           totalPages={totalPages}
+                           onPageChange={handlePageChange}
+                        />
+                     )}
+                  </div>
                )}
             </div>
          </div>

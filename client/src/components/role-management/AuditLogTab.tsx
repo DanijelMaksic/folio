@@ -46,7 +46,7 @@ function AuditLogTab() {
 
    const { data, isLoading } = trpc.admin.listRoleChanges.useQuery(
       {
-         limit: 20,
+         limit: 8,
          sort,
          page,
          type,

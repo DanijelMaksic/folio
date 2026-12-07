@@ -71,12 +71,6 @@ function UserPage() {
                   )}
                </p>
             </div>
-
-            {isMe && (
-               <Link to="/settings" className="ml-auto text-sm underline">
-                  Edit profile
-               </Link>
-            )}
          </div>
 
          <Tabs value={tab} onValueChange={(v) => setParams({ tab: String(v) })}>

@@ -5,7 +5,7 @@ import { isContributor } from '@shared';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
 import { CollectionCard } from '@/components/collections/CollectionCard';
-import { ArrowUpDown, Check, ChevronDown, Plus } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, Layers, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import SearchBar from '@/components/shared/SearchBar';
 import {
@@ -238,7 +238,13 @@ export default function Collections() {
                      ) : status !== 'all-collections' ? (
                         'No collections match this filter'
                      ) : (
-                        <div className="flex flex-col items-center">
+                        <div className="flex flex-col items-center mt-25">
+                           <Layers
+                              size={120}
+                              strokeWidth={1}
+                              className="text-stone-400 dark:text-stone-600"
+                           />
+
                            <span>No collections yet</span>
                            <span>
                               <button

@@ -7,13 +7,13 @@ function TranscriptionPlaceholder({ type }: { type: string }) {
    const [searchParams, setSearchParams] = useSearchParams();
 
    return (
-      <div className="flex items-center justify-center flex-col gap-2 shadow-lg rounded-md h-full py-32 bg-background dark:bg-muted">
+      <div className="flex items-center justify-center flex-col gap-1 shadow-lg rounded-md h-full py-32 bg-background dark:bg-muted">
          <FileText
             size={120}
             strokeWidth={0.9}
             className="text-stone-400 dark:text-stone-600"
          />
-         <div className="flex flex-col gap-2 justify-center items-center text-muted-foreground/80">
+         <div className="flex flex-col justify-center items-center text-muted-foreground/80">
             <h2 className="text-lg">No transcriptions yet...</h2>
 
             {type === 'not-signed-in' && (
