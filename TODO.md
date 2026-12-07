@@ -17,6 +17,7 @@
 - When navigating, scroll position is saved
 - Remove border from modals in dark mode
 - Tooltip styles are inverted (dark mode styles are in light mode)
+- Error message styles in dark mode
 
 ## Things to refactor
 

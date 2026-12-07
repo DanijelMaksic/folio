@@ -17,6 +17,7 @@ import {
 import ColTranscribedFilter from '@/components/collections/ColTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
+import { Link } from 'react-router-dom';
 
 export type CollectionSort =
    | 'newest'
@@ -231,12 +232,22 @@ export default function Collections() {
                   <p>Loading...</p>
                ) : !collections.length ? (
                   <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
-                     {search && status !== 'all-collections' ? (
-                        'No collections match your search and filter'
+                     {search &&
+                     category !== '' &&
+                     status !== 'all-collections' ? (
+                        'No collections match your search, category and filter'
+                     ) : search && category !== '' ? (
+                        'No collections match this search and category'
+                     ) : category !== '' && status !== 'all-collections' ? (
+                        'No collections match this filter and category'
+                     ) : search && status !== 'all-collections' ? (
+                        'No collections match this search and filter'
                      ) : search ? (
-                        `No results found for your search`
+                        `No results found for this search`
                      ) : status !== 'all-collections' ? (
                         'No collections match this filter'
+                     ) : category !== '' ? (
+                        'No collections in this category'
                      ) : (
                         <div className="flex flex-col items-center mt-25">
                            <Layers
@@ -246,15 +257,28 @@ export default function Collections() {
                            />
 
                            <span>No collections yet</span>
-                           <span>
-                              <button
-                                 className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                 onClick={() => setIsCreateOpen(true)}
-                              >
-                                 Create a collection
-                              </button>{' '}
-                              to get started
-                           </span>
+
+                           {user ? (
+                              <span>
+                                 <button
+                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                    onClick={() => setIsCreateOpen(true)}
+                                 >
+                                    Create a collection
+                                 </button>{' '}
+                                 to get started
+                              </span>
+                           ) : (
+                              <span>
+                                 <Link
+                                    to="/sign-in"
+                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                 >
+                                    Sign in
+                                 </Link>{' '}
+                                 to create collections
+                              </span>
+                           )}
                         </div>
                      )}
                   </div>

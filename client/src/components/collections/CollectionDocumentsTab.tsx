@@ -13,6 +13,7 @@ function CollectionDocumentsTab({
    page,
    totalPages,
    onPageChange,
+   isMyCollection,
 }: CollectionTabsProps) {
    const [isUploadOpen, setIsUploadOpen] = useState(false);
 
@@ -29,25 +30,28 @@ function CollectionDocumentsTab({
                ) : status !== 'all-documents' ? (
                   'No documents match this filter'
                ) : (
-                  <div className="flex flex-col items-center justify-center mt-10 gap-3">
+                  <div className="flex flex-col items-center justify-center mt-25 gap-3">
                      <Layers
                         size={120}
                         strokeWidth={1}
                         className="text-stone-400 dark:text-stone-600"
                      />
 
-                     <div className="flex flex-col items-center text-[1rem]">
-                        <span>Your collection is empty</span>
-                        <div>
-                           <button
-                              type="button"
-                              onClick={() => setIsUploadOpen(true)}
-                              className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                           >
-                              Upload a document
-                           </button>
-                           <span> and save it to see it here</span>
-                        </div>
+                     <div className="flex flex-col items-center text-[1rem] dark:text-stone-500">
+                        <span>This collection is empty</span>
+                        {isMyCollection && (
+                           <div>
+                              {' '}
+                              <button
+                                 type="button"
+                                 onClick={() => setIsUploadOpen(true)}
+                                 className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                              >
+                                 Upload a document
+                              </button>
+                              <span> and save it to see it here</span>
+                           </div>
+                        )}
                      </div>
                   </div>
                )}

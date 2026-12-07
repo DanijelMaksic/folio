@@ -23,6 +23,7 @@ interface PagesTabProps {
    totalPages: number;
    onPageChange: (newNumber: number) => void;
    onAddPages: () => void;
+   isMyDocument: boolean;
 }
 
 function PagesTab({
@@ -36,6 +37,7 @@ function PagesTab({
    currentPage,
    onPageChange,
    onAddPages,
+   isMyDocument,
 }: PagesTabProps) {
    return (
       <>
@@ -44,7 +46,7 @@ function PagesTab({
                {isLoadingPages ? (
                   <p>Loading pages...</p>
                ) : !pages.length ? (
-                  <div className="flex flex-col items-center justify-center mt-10 gap-3">
+                  <div className="flex flex-col items-center justify-center mt-25 gap-3">
                      <Files
                         size={120}
                         strokeWidth={1}
@@ -61,15 +63,17 @@ function PagesTab({
                         ) : (
                            <div className="flex flex-col items-center">
                               <span>This document is empty</span>
-                              <span>
-                                 <button
-                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                    onClick={onAddPages}
-                                 >
-                                    Add pages
-                                 </button>{' '}
-                                 to get started
-                              </span>
+                              {isMyDocument && (
+                                 <span>
+                                    <button
+                                       className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                       onClick={onAddPages}
+                                    >
+                                       Add pages
+                                    </button>{' '}
+                                    to get started
+                                 </span>
+                              )}
                            </div>
                         )}
                      </div>

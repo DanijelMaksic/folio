@@ -30,6 +30,7 @@ export interface DocumentTabsProps {
    children: ReactElement;
    onTabChange: (tab: string) => void;
    onAddPages: () => void;
+   isMyDocument: boolean;
 }
 
 function DocumentTabs({
@@ -47,6 +48,7 @@ function DocumentTabs({
    onTabChange,
    children,
    onAddPages,
+   isMyDocument,
 }: DocumentTabsProps) {
    return (
       <div className="">
@@ -86,6 +88,7 @@ function DocumentTabs({
                   totalPages={totalPages}
                   onPageChange={onPageChange}
                   onAddPages={onAddPages}
+                  isMyDocument={isMyDocument}
                />
             </TabsContent>
             <TabsContent value="about">

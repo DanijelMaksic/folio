@@ -1,5 +1,5 @@
 import { trpc } from '@/lib/trpc';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { isContributor } from '@shared';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
@@ -246,15 +246,27 @@ export default function Documents() {
                               className="text-stone-400 dark:text-stone-700"
                            />
                            <span>No documents yet</span>
-                           <span>
-                              <button
-                                 className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                 onClick={() => setIsUploadOpen(true)}
-                              >
-                                 Upload a document
-                              </button>{' '}
-                              to start transcribing
-                           </span>
+                           {user ? (
+                              <span>
+                                 <button
+                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                    onClick={() => setIsUploadOpen(true)}
+                                 >
+                                    Upload a document
+                                 </button>{' '}
+                                 to start transcribing
+                              </span>
+                           ) : (
+                              <span>
+                                 <Link
+                                    to="/sign-in"
+                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                 >
+                                    Sign in
+                                 </Link>{' '}
+                                 to upload documents
+                              </span>
+                           )}
                         </div>
                      )}
                   </div>

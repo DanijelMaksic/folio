@@ -189,6 +189,7 @@ function CollectionDetails() {
                page={page}
                totalPages={totalPages}
                onPageChange={setPage}
+               isMyCollection={isMyCollection}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
                   {showControls && (

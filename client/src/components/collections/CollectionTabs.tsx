@@ -32,6 +32,7 @@ export interface CollectionTabsProps {
    totalPages: number;
    onPageChange: (page: number) => void;
    children: ReactElement;
+   isMyCollection: boolean;
 }
 
 function CollectionTabs({
@@ -44,6 +45,7 @@ function CollectionTabs({
    totalPages,
    onPageChange,
    children,
+   isMyCollection,
 }: CollectionTabsProps) {
    return (
       <Tabs defaultValue="documents">
@@ -68,6 +70,7 @@ function CollectionTabs({
                onPageChange={onPageChange}
                children={children}
                collection={collection}
+               isMyCollection={isMyCollection}
             />
          </TabsContent>
          <TabsContent value="about">

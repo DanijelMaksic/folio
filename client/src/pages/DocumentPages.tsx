@@ -326,6 +326,7 @@ function DocumentPages() {
                   documentId={documentId}
                   onTabChange={handleTabChange}
                   totalPages={totalPages}
+                  isMyDocument={isMyDocument}
                   document={document}
                   onPageChange={handlePageChange}
                   currentPage={page}

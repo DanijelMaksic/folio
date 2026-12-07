@@ -728,3 +728,7 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 - Removed filtering by 'not completed', and added two new filters: 'in progress' and 'not started'
 
 - Refactor the transcription creation; now transcription is created on first save/submit, not on dedicated "Start transcribing" button
+
+**Issues resolved:**
+
+- Signed out user can upload a document through empty placeholder
