@@ -226,17 +226,23 @@ export const documentsRouter = router({
             : undefined;
          // processing/failed ones (so they can follow progress or delete)
 
-         const fullyTranscribedSql = sql`(${pageCountSql} > 0 AND ${pageCountSql} = ${transcribedCountSql})`;
+         const ready = eq(documents.status, 'ready');
 
          const transcribedFilter =
             input.status === 'completed'
-               ? and(eq(documents.status, 'ready'), fullyTranscribedSql)
-               : input.status === 'not-completed'
+               ? and(
+                    ready,
+                    sql`(${pageCountSql} > 0 AND ${pageCountSql} = ${transcribedCountSql})`,
+                 )
+               : input.status === 'in-progress'
                  ? and(
-                      eq(documents.status, 'ready'),
-                      sql`NOT ${fullyTranscribedSql}`,
+                      ready,
+                      sql`${transcribedCountSql} > 0`,
+                      sql`${transcribedCountSql} < ${pageCountSql}`,
                    )
-                 : undefined;
+                 : input.status === 'not-started'
+                   ? and(ready, sql`${transcribedCountSql} = 0`)
+                   : undefined;
 
          const inProgressFilter =
             input.sort === 'most-completed' || input.sort === 'least-completed'

@@ -53,11 +53,11 @@ function PagesTab({
 
                      <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
                         {search && status !== 'all-pages' ? (
-                           'No pages match your search and filter.'
+                           'No pages match your search and filter'
                         ) : search ? (
-                           `No results found for your search.`
+                           `No results found for your search`
                         ) : status !== 'all-pages' ? (
-                           'No pages match this filter.'
+                           'No pages match this filter'
                         ) : (
                            <div className="flex flex-col items-center">
                               <span>This document is empty</span>

@@ -4,14 +4,21 @@ import ListControls from '@/components/users/ListControls';
 import AppPagination from '@/components/shared/AppPagination';
 import { CollectionCard } from '@/components/collections/CollectionCard';
 
-const SORTS = ['newest', 'oldest', 'title-asc', 'most-documents'] as const;
+const SORTS = [
+   'newest',
+   'oldest',
+   'title-asc',
+   'most-completed',
+   'least-completed',
+] as const;
 type Sort = (typeof SORTS)[number];
 
 const OPTIONS = [
    { value: 'newest', label: 'Newest' },
    { value: 'oldest', label: 'Oldest' },
    { value: 'title-asc', label: 'Title A–Z' },
-   { value: 'most-documents', label: 'Most documents' },
+   { value: 'most-completed', label: 'Most completed' },
+   { value: 'least-completed', label: 'Least completed' },
 ];
 
 function UserCollectionsTab({
@@ -53,7 +60,9 @@ function UserCollectionsTab({
             <p>Loading...</p>
          ) : !collections.length ? (
             <p className="text-muted-foreground">
-               {search ? 'No collections found.' : 'No collections yet.'}
+               {search
+                  ? 'No results found for your search'
+                  : 'No collections yet'}
             </p>
          ) : (
             <div className="grid grid-cols-1 gap-4">

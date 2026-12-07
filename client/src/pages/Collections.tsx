@@ -22,31 +22,36 @@ export type CollectionSort =
    | 'newest'
    | 'oldest'
    | 'title-asc'
-   | 'most-documents';
+   | 'most-completed'
+   | 'least-completed';
 
 const SORTS: CollectionSort[] = [
    'newest',
    'oldest',
    'title-asc',
-   'most-documents',
+   'most-completed',
+   'least-completed',
 ];
 
 const SORT_LABELS: Record<CollectionSort, string> = {
    newest: 'Newest',
    oldest: 'Oldest',
    'title-asc': 'Title A–Z',
-   'most-documents': 'Most documents',
+   'most-completed': 'Most completed',
+   'least-completed': 'Least completed',
 };
 
 export type CollectionStatusType =
    | 'all-collections'
-   | 'completed'
-   | 'not-completed';
+   | 'in-progress'
+   | 'not-started'
+   | 'completed';
 
 const VALID_STATUSES: CollectionStatusType[] = [
    'all-collections',
+   'in-progress',
+   'not-started',
    'completed',
-   'not-completed',
 ];
 
 export default function Collections() {
@@ -225,9 +230,28 @@ export default function Collections() {
                {isLoading ? (
                   <p>Loading...</p>
                ) : !collections.length ? (
-                  <p className="text-muted-foreground">
-                     {search ? 'No collections found.' : 'No collections yet.'}
-                  </p>
+                  <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
+                     {search && status !== 'all-collections' ? (
+                        'No collections match your search and filter'
+                     ) : search ? (
+                        `No results found for your search`
+                     ) : status !== 'all-collections' ? (
+                        'No collections match this filter'
+                     ) : (
+                        <div className="flex flex-col items-center">
+                           <span>No collections yet</span>
+                           <span>
+                              <button
+                                 className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                                 onClick={() => setIsCreateOpen(true)}
+                              >
+                                 Create a collection
+                              </button>{' '}
+                              to get started
+                           </span>
+                        </div>
+                     )}
+                  </div>
                ) : (
                   <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">
                      {collections.map((collection) => (

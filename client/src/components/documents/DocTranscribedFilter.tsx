@@ -29,8 +29,9 @@ function DocTranscribedFilter({ onSetStatus, status }: Props) {
                      className="justify-between min-w-40"
                   >
                      {status === 'all-documents' && 'All documents'}
+                     {status === 'in-progress' && 'In progress'}
+                     {status === 'not-started' && 'Not started'}
                      {status === 'completed' && 'Completed'}
-                     {status === 'not-completed' && 'Not completed'}
                      <ChevronDown className="size-4 text-muted-foreground" />
                   </Button>
                }
@@ -45,17 +46,21 @@ function DocTranscribedFilter({ onSetStatus, status }: Props) {
                         <Check className="ml-auto size-4" />
                      )}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => onSetStatus('completed')}>
-                     Completed
-                     {status === 'completed' && (
+                  <DropdownMenuItem onClick={() => onSetStatus('in-progress')}>
+                     In progress
+                     {status === 'in-progress' && (
                         <Check className="ml-auto size-4" />
                      )}
                   </DropdownMenuItem>
-                  <DropdownMenuItem
-                     onClick={() => onSetStatus('not-completed')}
-                  >
-                     Not completed
-                     {status === 'not-completed' && (
+                  <DropdownMenuItem onClick={() => onSetStatus('not-started')}>
+                     Not started
+                     {status === 'not-started' && (
+                        <Check className="ml-auto size-4" />
+                     )}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => onSetStatus('completed')}>
+                     Completed
+                     {status === 'completed' && (
                         <Check className="ml-auto size-4" />
                      )}
                   </DropdownMenuItem>

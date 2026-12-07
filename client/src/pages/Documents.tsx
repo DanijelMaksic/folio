@@ -43,13 +43,15 @@ const SORT_LABELS: Record<DocumentSort, string> = {
 
 export type DocumentStatusType =
    | 'all-documents'
-   | 'completed'
-   | 'not-completed';
+   | 'in-progress'
+   | 'not-started'
+   | 'completed';
 
 const VALID_STATUSES: DocumentStatusType[] = [
    'all-documents',
+   'in-progress',
+   'not-started',
    'completed',
-   'not-completed',
 ];
 
 export default function Documents() {
@@ -232,18 +234,18 @@ export default function Documents() {
                ) : !documents.length ? (
                   <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
                      {search && status !== 'all-documents' ? (
-                        'No documents match your search and filter.'
+                        'No documents match your search and filter'
                      ) : search ? (
-                        `No results found for your search.`
+                        `No results found for your search`
                      ) : status !== 'all-documents' ? (
-                        'No documents match this filter.'
+                        'No documents match this filter'
                      ) : (
                         <div className="flex flex-col items-center">
                            <span>No documents yet</span>
                            <span>
                               <button
                                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                 // onClick={onUploadDocument}
+                                 onClick={() => setIsUploadOpen(true)}
                               >
                                  Upload a document
                               </button>{' '}

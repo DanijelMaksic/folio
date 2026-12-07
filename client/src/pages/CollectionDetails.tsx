@@ -21,13 +21,19 @@ import { Button } from '@/components/ui/button';
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import { DocumentStatusType } from '@/pages/Documents';
 
-type DocumentSort = 'newest' | 'oldest' | 'title-asc' | 'most-completed';
+type DocumentSort =
+   | 'newest'
+   | 'oldest'
+   | 'title-asc'
+   | 'most-completed'
+   | 'least-completed';
 
 const SORTS: DocumentSort[] = [
    'newest',
    'oldest',
    'title-asc',
    'most-completed',
+   'least-completed',
 ];
 
 const SORT_LABELS: Record<DocumentSort, string> = {
@@ -35,12 +41,14 @@ const SORT_LABELS: Record<DocumentSort, string> = {
    oldest: 'Oldest',
    'title-asc': 'Title A–Z',
    'most-completed': 'Most completed',
+   'least-completed': 'Least completed',
 };
 
 const VALID_STATUSES: DocumentStatusType[] = [
    'all-documents',
+   'in-progress',
+   'not-started',
    'completed',
-   'not-completed',
 ];
 
 function CollectionDetails() {

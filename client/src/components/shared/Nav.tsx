@@ -15,7 +15,16 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { signOut, useSession } from '@/lib/auth-client';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
+import {
+   ChevronDown,
+   KeyRound,
+   ListChecks,
+   LogOut,
+   Settings,
+   Tag,
+   Tags,
+   User,
+} from 'lucide-react';
 import { isEditor } from '@shared';
 import ThemeToggle from '@/components/shared/ThemeToggle';
 
@@ -134,11 +143,13 @@ function Nav() {
                                  navigate(`/users/${user.username}`)
                               }
                            >
+                              <User className="text-muted-foreground" />
                               Profile
                            </DropdownMenuItem>
                            <DropdownMenuItem
                               onClick={() => navigate('/settings')}
                            >
+                              <Settings className="text-muted-foreground" />
                               Settings
                            </DropdownMenuItem>
                            {isEditor(user.globalRole) && (
@@ -148,6 +159,7 @@ function Nav() {
                                  <DropdownMenuItem
                                     onClick={() => navigate('/review')}
                                  >
+                                    <ListChecks className="text-muted-foreground" />
                                     Review queue
                                  </DropdownMenuItem>
 
@@ -156,6 +168,7 @@ function Nav() {
                                        navigate('/category-settings')
                                     }
                                  >
+                                    <Tag className="text-muted-foreground" />
                                     Category settings
                                  </DropdownMenuItem>
                               </>
@@ -165,6 +178,7 @@ function Nav() {
                               <DropdownMenuItem
                                  onClick={() => navigate('/role-management')}
                               >
+                                 <KeyRound className="text-muted-foreground" />
                                  Role management
                               </DropdownMenuItem>
                            )}
@@ -175,6 +189,7 @@ function Nav() {
                                  signOut().then(() => navigate('/'))
                               }
                            >
+                              <LogOut className="text-muted-foreground" />
                               Sign out
                            </DropdownMenuItem>
                         </DropdownMenuGroup>

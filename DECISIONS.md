@@ -717,6 +717,12 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Sorting by: least complete and most complete (document/collection)
 
+- Filtering by 'in progress' and 'not started'
+
 **Decisions:**
 
-- Migrate document upload and collection creation from separate route to a modal
+- Migrated document upload and collection creation from separate route to a modal
+
+- Removed sorting by: title Z-A, most pages and most documents
+
+- Removed filtering by 'not completed', and added two new filters: 'in progress' and 'not started'

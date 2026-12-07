@@ -57,7 +57,11 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
          {isLoading ? (
             <p>Loading...</p>
          ) : !data?.versions.length ? (
-            <p className="text-muted-foreground">No transcriptions yet</p>
+            <p className="text-muted-foreground">
+               {search
+                  ? 'No results found for your search'
+                  : 'No transcriptions yet'}
+            </p>
          ) : (
             <div className="flex flex-col gap-3">
                {data?.versions.map((t) => (

@@ -6,7 +6,6 @@
 - Modal for deleting notes
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
-- Filtering by 'not started'
 - "[number] per page" button for showing more results (12 or 24)
 
 ## Things to fix
@@ -14,6 +13,8 @@
 - Fix E2E tests
 - When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page
 - When navigating, scroll position is saved
+- Remove border from modals in dark mode
+- Tooltip styles are inverted (dark mode styles are in light mode)
 
 ## Things to refactor
 
@@ -22,3 +23,4 @@
 - In `CategorySettings.tsx`, use `DeleteModal.tsx` instead of custom dialog, also add DialogDescription to `DeleteModal.tsx`
 - Refactor filters (by date) in separate component
 - Move from rawSort and handleSetSort to using `sort` from `useListParams`
+- Refactor sorting into separate component

@@ -52,9 +52,29 @@ export const collectionsRouter = router({
          const pattern = term ? `%${escapeLike(term)}%` : undefined;
 
          const documentCountSql = sql<number>`(
-          SELECT COUNT(*) FROM documents d
-          WHERE d.collection_id = ${collections.id} AND d.status = 'ready'
+           SELECT COUNT(*) FROM documents d
+           WHERE d.collection_id = ${collections.id} AND d.status = 'ready'
          )`;
+
+         const collectionPageCountSql = sql<number>`(
+           SELECT COUNT(*) FROM document_pages p
+           INNER JOIN documents d ON d.id = p.document_id
+           WHERE d.collection_id = ${collections.id}
+           AND d.status = 'ready'
+         )`;
+
+         const collectionApprovedPageCountSql = sql<number>`(
+           SELECT COUNT(*) FROM document_pages p
+           INNER JOIN documents d ON d.id = p.document_id
+           WHERE d.collection_id = ${collections.id}
+           AND d.status = 'ready'
+           AND EXISTS (
+              SELECT 1 FROM transcriptions t
+              WHERE t.page_id = p.id AND t.status = 'approved'
+           )
+         )`;
+
+         const completionSql = sql`(${collectionApprovedPageCountSql})::numeric / NULLIF(${collectionPageCountSql}, 0)`;
 
          const orderBy = {
             newest: [desc(collections.createdAt), desc(collections.id)],
@@ -63,8 +83,13 @@ export const collectionsRouter = router({
                asc(sql`lower(${collections.title})`),
                asc(collections.id),
             ],
-            'most-documents': [
-               desc(documentCountSql),
+            'most-completed': [
+               desc(completionSql),
+               desc(collections.createdAt),
+               desc(collections.id),
+            ],
+            'least-completed': [
+               asc(completionSql),
                desc(collections.createdAt),
                desc(collections.id),
             ],
@@ -94,18 +119,30 @@ export const collectionsRouter = router({
                 )
             )`;
 
-         const fullyTranscribedSql = sql`(${documentCountSql} > 0 AND ${documentCountSql} = ${transcribedDocumentCountSql})`;
-
          const transcribedFilter =
             input.status === 'completed'
-               ? fullyTranscribedSql
-               : input.status === 'not-completed'
-                 ? sql`NOT ${fullyTranscribedSql}`
-                 : undefined;
+               ? sql`(${collectionPageCountSql} > 0 AND ${collectionPageCountSql} = ${collectionApprovedPageCountSql})`
+               : input.status === 'in-progress'
+                 ? and(
+                      sql`${collectionApprovedPageCountSql} > 0`,
+                      sql`${collectionApprovedPageCountSql} < ${collectionPageCountSql}`,
+                   )
+                 : input.status === 'not-started'
+                   ? sql`${collectionApprovedPageCountSql} = 0`
+                   : undefined;
+
+         const inProgressFilter =
+            input.sort === 'most-completed' || input.sort === 'least-completed'
+               ? and(
+                    sql`${collectionApprovedPageCountSql} > 0`,
+                    sql`${collectionApprovedPageCountSql} < ${collectionPageCountSql}`,
+                 )
+               : undefined;
 
          const where = and(
             input.userId ? eq(collections.createdBy, input.userId) : undefined,
             searchWhere,
+            inProgressFilter,
             input.categorySlug
                ? eq(categories.slug, input.categorySlug)
                : undefined,
@@ -226,8 +263,29 @@ export const collectionsRouter = router({
 
          const [results, [{ total }]] = await Promise.all([
             db
-               .select()
+               .select({
+                  id: collections.id,
+                  title: collections.title,
+                  description: collections.description,
+                  createdBy: collections.createdBy,
+                  creatorName: user.name,
+                  creatorUsername: user.username,
+                  createdAt: collections.createdAt,
+                  categoryName: categories.name,
+                  categorySlug: categories.slug,
+                  coverImageUrl: sql<string | null>`(
+                     SELECT dp.image_url FROM document_pages dp
+                     INNER JOIN documents d ON d.id = dp.document_id
+                     WHERE d.collection_id = ${collections.id}
+                     AND d.status = 'ready'
+                     AND dp.page_number = 1
+                     ORDER BY d.created_at DESC
+                     LIMIT 1
+                  )`,
+               })
                .from(collections)
+               .leftJoin(user, eq(user.id, collections.createdBy))
+               .leftJoin(categories, eq(categories.id, collections.categoryId))
                .where(where)
                .limit(input.limit)
                .offset(offset)

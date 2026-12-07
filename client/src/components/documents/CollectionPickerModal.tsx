@@ -8,6 +8,7 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
+import { CollectionCardMini } from '@/components/collections/CollectionCardMini';
 
 const PAGE_SIZE = 10;
 
@@ -24,9 +25,9 @@ interface CollectionPickerModalProps {
 function CollectionPickerModal({
    addToColPending,
    error,
-   onSelect,
-   selectedId,
    onClose,
+   selectedId,
+   onSelect,
    setIsCreateOpen,
    onSave,
 }: CollectionPickerModalProps) {
@@ -70,7 +71,7 @@ function CollectionPickerModal({
             if (!open) onClose();
          }}
       >
-         <DialogContent className="sm:max-w-md">
+         <DialogContent className="min-w-160 max-h-160 sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
                   Add to collection
@@ -105,32 +106,19 @@ function CollectionPickerModal({
                      <p>Loading...</p>
                   ) : noResults ? (
                      <p className="text-muted-foreground">
-                        No collections found.
+                        No collections found
                      </p>
                   ) : (
-                     <div className="grid grid-cols-3 gap-3">
+                     <ul className="flex-wrap max-h-100 overflow-y-auto pr-1">
                         {collections?.map((collection) => (
-                           <button
+                           <CollectionCardMini
+                              collection={collection}
                               key={collection.id}
-                              onClick={() =>
-                                 onSelect(
-                                    selectedId === collection.id
-                                       ? null
-                                       : collection.id,
-                                 )
-                              }
-                              className={`border border-border rounded-md p-4 ${
-                                 collection.id === selectedId
-                                    ? 'bg-primary text-primary-foreground'
-                                    : ''
-                              }`}
-                           >
-                              {collection?.title.length > 35
-                                 ? `${collection?.title.slice(0, 35)}...`
-                                 : collection?.title}
-                           </button>
+                              onSelect={onSelect}
+                              selectedId={selectedId}
+                           />
                         ))}
-                     </div>
+                     </ul>
                   )}
 
                   {totalPages > 1 && (

@@ -45,7 +45,7 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
             <p>Loading...</p>
          ) : !notes.length ? (
             <p className="text-muted-foreground">
-               {search ? 'No notes found.' : 'No notes yet.'}
+               {search ? 'No results found for your search' : 'No notes yet'}
             </p>
          ) : (
             <div className="flex flex-col gap-3">

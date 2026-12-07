@@ -63,7 +63,7 @@ export function DocumentCard({ document }: { document: Document }) {
             </div>
 
             <h2
-               className="text-stone-50 text-xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-7 md:leading-10"
+               className="text-stone-50 text-xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-7 md:leading-10 mb-1"
                style={{ textShadow: '2px 2px 12px rgba(0, 0, 0, 1)' }}
             >
                {title.length > 40 ? `${title.slice(0, 40)}...` : title}

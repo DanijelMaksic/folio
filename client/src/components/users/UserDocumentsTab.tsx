@@ -62,7 +62,9 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
             <p>Loading...</p>
          ) : !documents.length ? (
             <p className="text-muted-foreground">
-               {search ? 'No documents found.' : 'No documents yet.'}
+               {search
+                  ? 'No results found for your search'
+                  : 'No documents yet'}
             </p>
          ) : (
             <div className="grid grid-cols-3 gap-4">
