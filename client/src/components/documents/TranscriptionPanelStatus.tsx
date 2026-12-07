@@ -22,7 +22,7 @@ function TranscriptionPanelStatus({
                   render={
                      <button
                         type="button"
-                        className="border border-border rounded-full px-2 text-stone-600"
+                        className="border border-border rounded-full px-1.5 text-stone-600"
                      >
                         ?
                      </button>

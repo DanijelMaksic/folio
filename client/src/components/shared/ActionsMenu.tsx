@@ -19,6 +19,7 @@ interface ActionsMenuProps {
    testId?: string;
    isMyPage?: boolean;
    editor?: boolean;
+   type?: 'default' | 'note';
 }
 
 function ActionsMenu({
@@ -31,6 +32,7 @@ function ActionsMenu({
    inCollection,
    isMyPage,
    editor,
+   type,
 }: ActionsMenuProps) {
    if (!show) return null;
 
@@ -41,7 +43,7 @@ function ActionsMenu({
                <Button
                   variant="outline"
                   data-testid="actions-dropdown-btn"
-                  className="border-border"
+                  className={`${type === 'note' ? 'border-none shadow-none bg-background hover:bg-secondary dark:bg-input/1' : ''}`}
                >
                   <EllipsisVertical />
                </Button>

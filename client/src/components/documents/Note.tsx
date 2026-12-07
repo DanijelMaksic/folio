@@ -95,13 +95,15 @@ function Note({ note }: { note: NoteData }) {
          )}
 
          <div className="border dark:border-input/0 rounded-md bg-background dark:bg-input/30 flex-1 pt-3 pb-6 px-6">
-            <div className="flex items-center gap-3 text-sm mb-1">
+            <div className="flex items-center gap-1.5 text-sm mb-1">
                <Link
                   to={`/users/${name}`}
                   className="font-semibold hover:underline underline-offset-4 hover:text-primary"
                >
                   {name}
                </Link>
+
+               <span className="text-muted-foreground">•</span>
 
                <Tooltip>
                   <TooltipTrigger
@@ -121,6 +123,7 @@ function Note({ note }: { note: NoteData }) {
                   <div className="ml-auto">
                      <ActionsMenu
                         show={canEdit || canDelete}
+                        type="note"
                         onEdit={canEdit ? () => setIsEditing(true) : undefined}
                         onDelete={
                            canDelete
