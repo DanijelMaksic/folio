@@ -42,7 +42,7 @@ function TranscriptionToolbar({ onWrap, onIllegible, disabled }: Props) {
    ];
 
    return (
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap gap-1.5">
          {items.map(({ label, icon: Icon, onClick }) => (
             <Tooltip key={label}>
                <TooltipTrigger

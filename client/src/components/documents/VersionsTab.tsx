@@ -62,28 +62,40 @@ function VersionsTab() {
          <div className="flex items-center justify-between">
             <h2 className="text-lg font-medium">Version history</h2>
 
-            <DropdownMenu modal={false} disabled={!versions}>
-               <DropdownMenuTrigger
-                  render={
-                     <Button
-                        variant="outline"
-                        className="justify-between min-w-32 gap-2"
-                     >
-                        <ArrowUpDown className="size-4 text-muted-foreground" />
-                        {SORT_LABELS[sort]}
-                        <ChevronDown className="size-4 text-muted-foreground" />
-                     </Button>
-                  }
-               />
-               <DropdownMenuContent align="end">
-                  {SORTS.map((s) => (
-                     <DropdownMenuItem key={s} onClick={() => handleSetSort(s)}>
-                        {SORT_LABELS[s]}
-                        {s === sort && <Check className="ml-auto size-4" />}
-                     </DropdownMenuItem>
-                  ))}
-               </DropdownMenuContent>
-            </DropdownMenu>
+            {versions && (
+               <div className="flex items-center gap-2.5">
+                  <span className="pl-3">
+                     <ArrowUpDown className="text-stone-500" size={20} />
+                  </span>
+
+                  <DropdownMenu modal={false} disabled={!versions.length}>
+                     <DropdownMenuTrigger
+                        render={
+                           <Button
+                              variant="outline"
+                              className="justify-between min-w-26"
+                           >
+                              {SORT_LABELS[sort]}
+                              <ChevronDown className="size-4 text-muted-foreground" />
+                           </Button>
+                        }
+                     />
+                     <DropdownMenuContent align="end">
+                        {SORTS.map((s) => (
+                           <DropdownMenuItem
+                              key={s}
+                              onClick={() => handleSetSort(s)}
+                           >
+                              {SORT_LABELS[s]}
+                              {s === sort && (
+                                 <Check className="ml-auto size-4" />
+                              )}
+                           </DropdownMenuItem>
+                        ))}
+                     </DropdownMenuContent>
+                  </DropdownMenu>
+               </div>
+            )}
          </div>
 
          {isLoading ? (

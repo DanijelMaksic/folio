@@ -711,7 +711,7 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 ## Sprint 10 — Visual Design Revamp
 
-**Goal:** App has a consistent visual design and has friendly UI/UX and accessibility.
+**Goal:** App has a consistent visual design, friendly UI/UX and meets accessibility standards.
 
 **Completed:**
 
@@ -726,3 +726,5 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 - Removed sorting by: title Z-A, most pages and most documents
 
 - Removed filtering by 'not completed', and added two new filters: 'in progress' and 'not started'
+
+- Refactor the transcription creation; now transcription is created on first save/submit, not on dedicated "Start transcribing" button

@@ -52,6 +52,7 @@ function TranscribeTab() {
          {documentId && (
             <div className={panelCell}>
                <TranscriptionPanel
+                  key={page?.id}
                   transcription={transcription}
                   pageId={page?.id}
                   canTranscribe={canTranscribe}

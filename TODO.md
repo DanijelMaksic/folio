@@ -7,6 +7,7 @@
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
 - "[number] per page" button for showing more results (12 or 24)
+- Warning modal when user tries to navigate away from transcription panel
 
 ## Things to fix
 

@@ -41,7 +41,6 @@ import {
    ChevronDown,
    ChevronLeft,
    ChevronRight,
-   Fullscreen,
    Maximize2,
    Minimize2,
    PanelBottom,

@@ -52,7 +52,13 @@ export const transcriptionsRouter = router({
 
    // Creates a new transcription for a page, or returns the existing one
    create: protectedProcedure
-      .input(z.object({ pageId: z.string() }))
+      .input(
+         z.object({
+            pageId: z.string(),
+            content: z.string().optional(),
+            isBlank: z.boolean().optional(),
+         }),
+      )
       .mutation(async ({ ctx, input }) => {
          if (!isContributor(ctx.user.globalRole)) {
             throw new TRPCError({
@@ -94,16 +100,28 @@ export const transcriptionsRouter = router({
             )
             .limit(1);
 
+         const isBlank = input.isBlank ?? approved?.isBlank ?? false;
+         const content = isBlank
+            ? ''
+            : (input.content ?? approved?.content ?? '');
+
          try {
             const [created] = await db
                .insert(transcriptions)
                .values({
                   pageId: input.pageId,
                   userId: ctx.user.id,
-                  content: approved?.content ?? '',
-                  isBlank: approved?.isBlank ?? false,
+                  content,
+                  isBlank,
                })
                .returning();
+
+            if (input.content !== undefined) {
+               await db
+                  .insert(transcriptionRevisions)
+                  .values({ transcriptionId: created.id, content, isBlank });
+            }
+
             return created;
          } catch (err) {
             // Double click or two tabs: return the row that won

@@ -78,22 +78,40 @@ function TranscriptionPanel({
       transcription?.isBlank,
    ]);
 
-   function handleSave() {
-      if (!transcription) return;
+   useEffect(() => {
+      if (!transcription && approvedTranscription && !transcriptionContent) {
+         setTranscriptionContent(approvedTranscription.content);
+         setIsBlank(approvedTranscription.isBlank);
+      }
+   }, [approvedTranscription?.id, transcription?.id]);
 
-      updateMutation.mutate({
-         transcriptionId: transcription.id,
+   async function ensureRow() {
+      if (transcription) return transcription;
+      return createMutation.mutateAsync({
+         pageId: pageId!,
          content: transcriptionContent,
-         isBlank: isBlank,
+         isBlank,
       });
    }
 
-   function handleSubmit() {
-      if (!transcription) return;
+   async function handleSave() {
+      const row = await ensureRow();
+      const content = isBlank ? '' : transcriptionContent;
+      if (transcription || row.content !== content || row.isBlank !== isBlank) {
+         updateMutation.mutate({
+            transcriptionId: row.id,
+            content: transcriptionContent,
+            isBlank,
+         });
+      }
+   }
+
+   async function handleSubmit() {
+      const row = await ensureRow();
       submitMutation.mutate({
-         transcriptionId: transcription.id,
+         transcriptionId: row.id,
          content: transcriptionContent,
-         isBlank: isBlank,
+         isBlank,
       });
       setIsSubmitOpen(false);
    }
@@ -179,17 +197,30 @@ function TranscriptionPanel({
          />
       );
 
+   const status = transcription?.status ?? 'draft';
+
    return (
       <div
-         className={`border bg-background dark:bg-muted rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 ${
+         className={`bg-background dark:bg-muted rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 shadow-lg ${
             focusMode ? 'min-h-0' : ''
          }`}
       >
          <div className="flex gap-6 justify-between items-center shrink-0">
             <div className="flex items-center gap-6">
-               <h2 className="text-lg font-medium pt-1">Transcription</h2>
+               <div className="text-lg font-medium pt-1 flex items-center gap-3">
+                  <span>Transcription</span>
 
-               {transcription && !preview && (
+                  {preview && (
+                     <>
+                        <span className="text-muted-foreground">|</span>
+                        <span className="text-muted-foreground">
+                           Preview mode
+                        </span>
+                     </>
+                  )}
+               </div>
+
+               {!preview && (
                   <TranscriptionToolbar
                      disabled={isSubmitted || isBlank}
                      onWrap={(tag) => wrapSelection(`<${tag}>`, `</${tag}>`)}
@@ -197,8 +228,10 @@ function TranscriptionPanel({
                   />
                )}
 
-               {transcription?.status && !preview && !isHorizontal && (
-                  <TranscriptionPanelStatus status={transcription.status} />
+               {!preview && !isHorizontal && (
+                  <TranscriptionPanelStatus
+                     status={transcription?.status ?? status}
+                  />
                )}
             </div>
 
@@ -209,7 +242,9 @@ function TranscriptionPanel({
                   isBlank={isBlank}
                   setIsBlank={setIsBlank}
                   setPreview={setPreview}
-                  isSaving={updateMutation.isPending}
+                  isSaving={
+                     updateMutation.isPending || createMutation.isPending
+                  }
                   transcriptionContent={transcriptionContent}
                   handleSave={handleSave}
                   hasContent={hasContent}
@@ -218,78 +253,66 @@ function TranscriptionPanel({
                />
             )}
 
-            {transcription?.status && isHorizontal && (
-               <TranscriptionPanelStatus status={transcription.status} />
+            {!preview && isHorizontal && (
+               <TranscriptionPanelStatus
+                  status={transcription?.status ?? status}
+               />
             )}
          </div>
 
-         {!transcription ? (
-            <button
-               className="text-sm underline"
-               onClick={() => createMutation.mutate({ pageId: pageId! })}
-               disabled={createMutation.isPending}
-            >
-               {approvedTranscription
-                  ? 'Suggest a correction'
-                  : 'Start transcribing'}
-            </button>
+         {transcription?.status === 'rejected' &&
+            transcription.rejectionReason && (
+               <p className="text-sm text-destructive border border-destructive px-4 py-2 rounded-md shrink-0 max-h-24 overflow-y-auto">
+                  {' '}
+                  Rejection reason: {transcription.rejectionReason}
+               </p>
+            )}
+
+         {preview ? (
+            <div className="relative flex-1 min-h-90 border rounded-md bg-background/50!">
+               <div className="absolute inset-0 overflow-y-auto px-6 py-3">
+                  <TranscriptionText
+                     className="text-[1rem] leading-7 font-serif"
+                     content={transcriptionContent}
+                  />
+               </div>
+            </div>
          ) : (
-            <>
-               {transcription?.status === 'rejected' &&
-                  transcription.rejectionReason && (
-                     <p className="text-sm text-destructive border border-destructive px-4 py-2 rounded-md shrink-0 max-h-24 overflow-y-auto">
-                        {' '}
-                        Rejection reason: {transcription.rejectionReason}
-                     </p>
-                  )}
+            <Textarea
+               className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! ${
+                  focusMode
+                     ? 'min-h-0 resize-none overflow-y-auto'
+                     : 'min-h-90 resize-y'
+               }`}
+               value={transcriptionContent}
+               onKeyDown={handleKeyDown}
+               ref={textareaRef}
+               readOnly={isBlank}
+               data-testid="transcription-content"
+               onChange={(e) => setTranscriptionContent(e.target.value)}
+               disabled={isSubmitted || isBlank}
+               placeholder={
+                  isBlank
+                     ? 'This page is marked as blank. Uncheck "Mark as blank" to write a transcription.'
+                     : 'Type your transcription here...'
+               }
+            />
+         )}
 
-               {preview ? (
-                  <div className="relative flex-1 min-h-90 border rounded-md">
-                     <div className="absolute inset-0 overflow-y-auto px-6 py-3">
-                        <TranscriptionText
-                           className="text-[1rem] leading-7 font-serif"
-                           content={transcriptionContent}
-                        />
-                     </div>
-                  </div>
-               ) : (
-                  <Textarea
-                     className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! ${
-                        focusMode
-                           ? 'min-h-0 resize-none overflow-y-auto'
-                           : 'min-h-90 resize-y'
-                     }`}
-                     value={transcriptionContent}
-                     onKeyDown={handleKeyDown}
-                     ref={textareaRef}
-                     readOnly={isBlank}
-                     data-testid="transcription-content"
-                     onChange={(e) => setTranscriptionContent(e.target.value)}
-                     disabled={isSubmitted || isBlank}
-                     placeholder={
-                        isBlank
-                           ? 'This page is marked as blank. Uncheck "Mark as blank" to write a transcription.'
-                           : 'Type your transcription here...'
-                     }
-                  />
-               )}
-
-               {isHorizontal && (
-                  <TranscriptionPanelActions
-                     isSubmitted={isSubmitted}
-                     preview={preview}
-                     isBlank={isBlank}
-                     setIsBlank={setIsBlank}
-                     setPreview={setPreview}
-                     isSaving={updateMutation.isPending}
-                     transcriptionContent={transcriptionContent}
-                     handleSave={handleSave}
-                     hasContent={hasContent}
-                     setIsSubmitOpen={setIsSubmitOpen}
-                     isSubmitting={submitMutation.isPending}
-                  />
-               )}
-            </>
+         {isHorizontal && (
+            <TranscriptionPanelActions
+               isSubmitted={isSubmitted}
+               preview={preview}
+               isBlank={isBlank}
+               setIsBlank={setIsBlank}
+               isSaving={updateMutation.isPending || createMutation.isPending}
+               setPreview={setPreview}
+               transcriptionContent={transcriptionContent}
+               handleSave={handleSave}
+               hasContent={hasContent}
+               setIsSubmitOpen={setIsSubmitOpen}
+               isSubmitting={submitMutation.isPending}
+            />
          )}
 
          {isSubmitOpen && (
