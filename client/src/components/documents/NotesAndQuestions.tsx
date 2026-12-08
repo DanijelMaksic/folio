@@ -22,6 +22,7 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useSearchParams } from 'react-router-dom';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 const PAGE_SIZE = 10;
 
@@ -189,12 +190,10 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
          )}
 
          <div className="flex items-center justify-between gap-3 border-b pb-3">
-            <div className="flex items-center gap-2">
-               <h4 className="text-xl">All notes</h4>
-               <span className="dark:bg-secondary bg-background text-secondary-foreground text-lg px-2.5 rounded-md shadow-sm">
-                  {data?.notes.length}
-               </span>
-            </div>
+            <SectionHeading
+               title="All notes"
+               count={data?.notes.length}
+            ></SectionHeading>
 
             {data?.notes && (
                <div className="flex items-center gap-2.5">

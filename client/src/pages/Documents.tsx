@@ -17,6 +17,8 @@ import {
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
+import NoResultsPlaceholder from '@/components/shared/NoResultsMessage';
+import NoResultsMessage from '@/components/shared/NoResultsMessage';
 
 export type DocumentSort =
    | 'newest'
@@ -232,44 +234,14 @@ export default function Documents() {
                {isLoading ? (
                   <p>Loading...</p>
                ) : !documents.length ? (
-                  <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
-                     {search && status !== 'all-documents' ? (
-                        'No documents match your search and filter'
-                     ) : search ? (
-                        `No results found for your search`
-                     ) : status !== 'all-documents' ? (
-                        'No documents match this filter'
-                     ) : (
-                        <div className="flex flex-col items-center mt-25">
-                           <Library
-                              size={120}
-                              className="text-stone-400 dark:text-stone-700"
-                           />
-                           <span>No documents yet</span>
-                           {user ? (
-                              <span>
-                                 <button
-                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                    onClick={() => setIsUploadOpen(true)}
-                                 >
-                                    Upload a document
-                                 </button>{' '}
-                                 to start transcribing
-                              </span>
-                           ) : (
-                              <span>
-                                 <Link
-                                    to="/sign-in"
-                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                 >
-                                    Sign in
-                                 </Link>{' '}
-                                 to upload documents
-                              </span>
-                           )}
-                        </div>
-                     )}
-                  </div>
+                  <NoResultsMessage
+                     search={search}
+                     category={category}
+                     status={status}
+                     type="documents"
+                     onModalOpen={setIsUploadOpen}
+                     isSignedIn={!!user}
+                  />
                ) : (
                   <div className="mb-12">
                      <div className="grid grid-cols-4 gap-3 transition-opacity duration-150">

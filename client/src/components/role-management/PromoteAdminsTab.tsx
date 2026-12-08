@@ -10,6 +10,7 @@ import {
    DialogTitle,
 } from '@/components/ui/dialog';
 import { Link } from 'react-router-dom';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 type Editor = { id: string; username: string; name: string };
 
@@ -36,7 +37,10 @@ function PromoteAdmins() {
 
    return (
       <section className="space-y-3">
-         <h3 className="text-xl font-medium">Promote editors to admin role</h3>
+         <SectionHeading
+            title="Promote editors to admin role"
+            count={editors?.length}
+         ></SectionHeading>
 
          {!editors?.length ? (
             <p className="text-sm text-muted-foreground">No editors.</p>

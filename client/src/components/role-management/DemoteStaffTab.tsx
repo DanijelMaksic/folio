@@ -25,6 +25,7 @@ import {
    TooltipTrigger,
 } from '@/components/ui/tooltip';
 import RoleFilter from '@/components/role-management/RoleFilter';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 type Staff = {
    id: string;
@@ -89,18 +90,19 @@ function DemoteStaffTab() {
    return (
       <section className="space-y-3">
          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-               <h3 className="text-xl font-medium">Editors and admins</h3>
-               <span className="text-secondary-foreground text-lg bg-secondary px-2.5 rounded-md">
-                  {staff?.length}
-               </span>
-            </div>
+            <SectionHeading title="Editors and admins" count={staff?.length} />
 
             <RoleFilter onSetRole={handleSetRole} role={role} />
          </div>
 
          {!staff?.length ? (
-            <p className="text-sm text-muted-foreground">No staff.</p>
+            <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
+               {role !== 'admin' ? (
+                  <p className="text-sm text-muted-foreground">No editors</p>
+               ) : (
+                  <p className="text-sm text-muted-foreground">No staff</p>
+               )}
+            </div>
          ) : (
             <ul className="divide-y rounded-md border bg-background dark:bg-input/15">
                {staff.map((s) => (

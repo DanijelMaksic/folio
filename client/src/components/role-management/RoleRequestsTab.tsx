@@ -12,6 +12,7 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
    dateStyle: 'medium',
@@ -109,12 +110,10 @@ function RoleRequestsTab() {
          )}
 
          <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-3">
-               <h3 className="text-xl font-medium">Pending requests</h3>
-               <span className="dark:bg-secondary bg-background text-secondary-foreground text-lg px-2.5 rounded-md shadow-sm">
-                  {data.length}
-               </span>
-            </div>
+            <SectionHeading
+               title="Pending requests"
+               count={data?.length}
+            ></SectionHeading>
 
             {data && (
                <div

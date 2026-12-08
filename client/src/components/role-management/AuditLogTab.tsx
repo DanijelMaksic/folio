@@ -16,6 +16,7 @@ import {
    TooltipContent,
    TooltipTrigger,
 } from '@/components/ui/tooltip';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 type RoleChangesSort = 'newest' | 'oldest';
 
@@ -32,7 +33,7 @@ const VALID_ROLES: RoleChangeType[] = ['all', 'promotion', 'demotion'];
 
 function AuditLogTab() {
    const [searchParams, setSearchParams] = useSearchParams();
-   const PAGE_SIZE = 9;
+   const PAGE_SIZE = 8;
 
    const rawSort = searchParams.get('sort') as RoleChangesSort | null;
    const sort: RoleChangesSort =
@@ -46,7 +47,7 @@ function AuditLogTab() {
 
    const { data, isLoading } = trpc.admin.listRoleChanges.useQuery(
       {
-         limit: 8,
+         limit: PAGE_SIZE,
          sort,
          page,
          type,
@@ -108,7 +109,10 @@ function AuditLogTab() {
    return (
       <>
          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xl font-medium">Role changes</h3>
+            <SectionHeading
+               title="Role changes"
+               count={data?.roleChanges.length}
+            ></SectionHeading>
 
             <div className="flex items-center gap-3">
                <RoleChangeTypeFilter onSetType={handleSetType} type={type} />

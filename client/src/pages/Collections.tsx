@@ -5,7 +5,7 @@ import { isContributor } from '@shared';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
 import { CollectionCard } from '@/components/collections/CollectionCard';
-import { ArrowUpDown, Check, ChevronDown, Layers, Plus } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import SearchBar from '@/components/shared/SearchBar';
 import {
@@ -17,7 +17,7 @@ import {
 import ColTranscribedFilter from '@/components/collections/ColTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
-import { Link } from 'react-router-dom';
+import NoResultsMessage from '@/components/shared/NoResultsMessage';
 
 export type CollectionSort =
    | 'newest'
@@ -231,57 +231,14 @@ export default function Collections() {
                {isLoading ? (
                   <p>Loading...</p>
                ) : !collections.length ? (
-                  <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
-                     {search &&
-                     category !== '' &&
-                     status !== 'all-collections' ? (
-                        'No collections match your search, category and filter'
-                     ) : search && category !== '' ? (
-                        'No collections match this search and category'
-                     ) : category !== '' && status !== 'all-collections' ? (
-                        'No collections match this filter and category'
-                     ) : search && status !== 'all-collections' ? (
-                        'No collections match this search and filter'
-                     ) : search ? (
-                        `No results found for this search`
-                     ) : status !== 'all-collections' ? (
-                        'No collections match this filter'
-                     ) : category !== '' ? (
-                        'No collections in this category'
-                     ) : (
-                        <div className="flex flex-col items-center mt-25">
-                           <Layers
-                              size={120}
-                              strokeWidth={1}
-                              className="text-stone-400 dark:text-stone-600"
-                           />
-
-                           <span>No collections yet</span>
-
-                           {user ? (
-                              <span>
-                                 <button
-                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                    onClick={() => setIsCreateOpen(true)}
-                                 >
-                                    Create a collection
-                                 </button>{' '}
-                                 to get started
-                              </span>
-                           ) : (
-                              <span>
-                                 <Link
-                                    to="/sign-in"
-                                    className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
-                                 >
-                                    Sign in
-                                 </Link>{' '}
-                                 to create collections
-                              </span>
-                           )}
-                        </div>
-                     )}
-                  </div>
+                  <NoResultsMessage
+                     search={search}
+                     category={category}
+                     status={status}
+                     type="collections"
+                     onModalOpen={setIsCreateOpen}
+                     isSignedIn={!!user}
+                  />
                ) : (
                   <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">
                      {collections.map((collection) => (
