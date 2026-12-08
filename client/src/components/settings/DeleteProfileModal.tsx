@@ -110,6 +110,7 @@ function DeleteProfileModal({ open, onOpenChange }: DeleteProfileModalProps) {
                      type="submit"
                      variant="destructive"
                      disabled={isSubmitting}
+                     className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                   >
                      {isSubmitting ? 'Deleting...' : 'Delete my profile'}
                   </Button>

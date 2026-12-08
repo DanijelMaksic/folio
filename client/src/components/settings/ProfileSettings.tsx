@@ -95,7 +95,7 @@ function ProfileSettings({ name, username }: ProfileSettingsProps) {
                   <Button
                      variant="destructive"
                      onClick={() => setDeleteOpen(true)}
-                     className="text-red-600 dark:bg-red-950 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950/70 dark:text-red-400"
+                     className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                   >
                      Delete profile
                   </Button>

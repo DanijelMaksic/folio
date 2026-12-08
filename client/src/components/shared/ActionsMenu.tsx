@@ -6,7 +6,16 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { EllipsisVertical } from 'lucide-react';
+import {
+   EllipsisVertical,
+   FilePlus2,
+   FolderPen,
+   FolderPlusCorner,
+   ImageUp,
+   Pencil,
+   RefreshCcw,
+   Trash,
+} from 'lucide-react';
 
 interface ActionsMenuProps {
    show: boolean;
@@ -49,12 +58,15 @@ function ActionsMenu({
                </Button>
             }
          />
-         <DropdownMenuContent>
+         <DropdownMenuContent
+            className={(isMyPage || editor) && onReplaceImage ? 'w-36' : ''}
+         >
             {onAddPages && (
                <DropdownMenuItem
                   onClick={onAddPages}
                   data-testid="add-pages-btn"
                >
+                  <FilePlus2 className="text-muted-foreground" />
                   Add Pages
                </DropdownMenuItem>
             )}
@@ -64,6 +76,7 @@ function ActionsMenu({
                   onClick={onReplaceImage}
                   data-testid="replace-image-btn"
                >
+                  <RefreshCcw className="text-muted-foreground" />
                   Replace Image
                </DropdownMenuItem>
             )}
@@ -74,7 +87,17 @@ function ActionsMenu({
                      onClick={onSaveToCollection}
                      data-testid="save-modal-btn"
                   >
-                     {inCollection ? 'Manage' : 'Save'}
+                     {inCollection ? (
+                        <>
+                           <FolderPen className="text-muted-foreground" />
+                           <span>Manage</span>
+                        </>
+                     ) : (
+                        <>
+                           <FolderPlusCorner className="text-muted-foreground" />
+                           <span>Save</span>
+                        </>
+                     )}
                   </DropdownMenuItem>
                )}
 
@@ -83,16 +106,19 @@ function ActionsMenu({
                      onClick={onEdit}
                      data-testid="edit-modal-btn"
                   >
+                     <Pencil className="text-muted-foreground" />
                      Edit
                   </DropdownMenuItem>
                )}
 
                {onDelete && (
                   <DropdownMenuItem
-                     className="text-red-600 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-400"
                      data-testid="delete-modal-btn"
+                     variant="destructive"
+                     className="dark:text-red-400 dark:focus:bg-red-900! dark:focus:text-red-300 dark:*:[svg]:text-red-400!"
                      onClick={onDelete}
                   >
+                     <Trash />
                      Delete
                   </DropdownMenuItem>
                )}
