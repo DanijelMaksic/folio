@@ -8,7 +8,6 @@ import { AppRouter } from '@server/trpc/router';
 import DeleteModal from '@/components/shared/DeleteModal';
 import EditModal from '@/components/shared/EditModal';
 import ActionsMenu from '@/components/shared/ActionsMenu';
-import CollectionPickerModal from '@/components/documents/CollectionPickerModal';
 import { useViewerStore } from '@/store/useViewerStore';
 import { ArrowUpDown, Check, ChevronDown, Loader2 } from 'lucide-react';
 import AddPagesModal from '@/components/documents/AddPagesModal';
@@ -32,6 +31,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
+import CollectionPicker from '@/components/documents/CollectionPicker';
 
 export type SortType = 'asc' | 'desc';
 const SORTS: SortType[] = ['asc', 'desc'];
@@ -451,7 +451,7 @@ function DocumentPages() {
          )}
 
          {isCollectionOpen && (
-            <CollectionPickerModal
+            <CollectionPicker
                selectedId={selectedCollectionId}
                error={collectionError}
                addToColPending={addToCollection.isPending}

@@ -9,9 +9,9 @@ import { Button } from '@/components/ui/button';
 import {
    EllipsisVertical,
    FilePlus2,
+   FileUp,
    FolderPen,
    FolderPlusCorner,
-   ImageUp,
    Pencil,
    RefreshCcw,
    Trash,
@@ -24,6 +24,7 @@ interface ActionsMenuProps {
    onAddPages?: () => void;
    onReplaceImage?: () => void;
    onSaveToCollection?: () => void;
+   onAddDocuments?: () => void;
    inCollection?: boolean;
    testId?: string;
    isMyPage?: boolean;
@@ -38,6 +39,7 @@ function ActionsMenu({
    onAddPages,
    onReplaceImage,
    onSaveToCollection,
+   onAddDocuments,
    inCollection,
    isMyPage,
    editor,
@@ -98,6 +100,16 @@ function ActionsMenu({
                            <span>Save</span>
                         </>
                      )}
+                  </DropdownMenuItem>
+               )}
+
+               {onAddDocuments && (
+                  <DropdownMenuItem
+                     onClick={onAddDocuments}
+                     data-testid="add-documents-btn"
+                  >
+                     <FileUp className="text-muted-foreground" />
+                     Add documents
                   </DropdownMenuItem>
                )}
 

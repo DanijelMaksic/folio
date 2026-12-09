@@ -108,7 +108,7 @@ function Note({ note }: { note: NoteData }) {
                <Tooltip>
                   <TooltipTrigger
                      render={
-                        <span className="text-muted-foreground cursor-default">
+                        <span className="text-muted-foreground">
                            {timeAgo(note.createdAt)}
                            {edited && ' (edited)'}
                         </span>

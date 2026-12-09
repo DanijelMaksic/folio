@@ -9,10 +9,11 @@ import {
    DialogTitle,
 } from '@/components/ui/dialog';
 import { CollectionCardMini } from '@/components/collections/CollectionCardMini';
+import ModalPagination from '@/components/shared/ModalPagination';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 1;
 
-interface CollectionPickerModalProps {
+interface CollectionPickerProps {
    addToColPending: boolean;
    selectedId: string | null;
    error?: string;
@@ -22,7 +23,7 @@ interface CollectionPickerModalProps {
    onSave: () => void;
 }
 
-function CollectionPickerModal({
+function CollectionPicker({
    addToColPending,
    error,
    onClose,
@@ -30,7 +31,7 @@ function CollectionPickerModal({
    onSelect,
    setIsCreateOpen,
    onSave,
-}: CollectionPickerModalProps) {
+}: CollectionPickerProps) {
    const [search, setSearch] = useState('');
    const [debouncedSearch, setDebouncedSearch] = useState('');
    const [page, setPage] = useState(1);
@@ -89,8 +90,9 @@ function CollectionPickerModal({
                      }}
                      className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
                   >
-                     Create one to get started.
-                  </button>
+                     Create a collection
+                  </button>{' '}
+                  to get started.
                </span>
             ) : (
                <>
@@ -121,29 +123,11 @@ function CollectionPickerModal({
                      </ul>
                   )}
 
-                  {totalPages > 1 && (
-                     <div className="flex items-center justify-between text-sm">
-                        <Button
-                           variant="outline"
-                           size="sm"
-                           disabled={page <= 1}
-                           onClick={() => setPage((p) => p - 1)}
-                        >
-                           Previous
-                        </Button>
-                        <span className="text-muted-foreground">
-                           Page {page} of {totalPages}
-                        </span>
-                        <Button
-                           variant="outline"
-                           size="sm"
-                           disabled={page >= totalPages}
-                           onClick={() => setPage((p) => p + 1)}
-                        >
-                           Next
-                        </Button>
-                     </div>
-                  )}
+                  <ModalPagination
+                     totalPages={totalPages}
+                     page={page}
+                     setPage={setPage}
+                  />
                </>
             )}
 
@@ -169,4 +153,4 @@ function CollectionPickerModal({
    );
 }
 
-export default CollectionPickerModal;
+export default CollectionPicker;

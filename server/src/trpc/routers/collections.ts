@@ -10,12 +10,23 @@ import {
    updateCollectionSchema,
 } from '@folio/shared';
 import { TRPCError } from '@trpc/server';
-import { and, asc, count, desc, eq, ilike, or, sql } from 'drizzle-orm';
+import {
+   and,
+   asc,
+   count,
+   desc,
+   eq,
+   ilike,
+   inArray,
+   or,
+   sql,
+} from 'drizzle-orm';
 import z from 'zod';
 import { escapeLike } from '@/lib/search.js';
 import { getCollectionProgress } from '@/lib/transcription-progress.js';
 import { categories } from '@/db/schema/categories.js';
 import { assertCategoryExists } from '@/trpc/routers/documents.js';
+import { documents } from '@/db/schema/documents.js';
 
 export const collectionsRouter = router({
    create: protectedProcedure
@@ -379,5 +390,71 @@ export const collectionsRouter = router({
          }
 
          return deleted;
+      }),
+
+   addDocuments: protectedProcedure
+      .input(
+         z.object({
+            collectionId: z.string(),
+            documentIds: z.array(z.string()).min(1).max(50),
+         }),
+      )
+      .mutation(async ({ ctx, input }) => {
+         const ids = [...new Set(input.documentIds)];
+         const staff = isEditor(ctx.user.globalRole);
+
+         const [collection] = await db
+            .select({ id: collections.id, createdBy: collections.createdBy })
+            .from(collections)
+            .where(eq(collections.id, input.collectionId))
+            .limit(1);
+
+         if (!collection) {
+            throw new TRPCError({
+               code: 'NOT_FOUND',
+               message: 'Collection not found',
+            });
+         }
+         if (!staff && collection.createdBy !== ctx.user.id) {
+            throw new TRPCError({
+               code: 'FORBIDDEN',
+               message: 'You can only edit your own collections',
+            });
+         }
+
+         const found = await db
+            .select({
+               id: documents.id,
+               uploadedBy: documents.uploadedBy,
+               status: documents.status,
+            })
+            .from(documents)
+            .where(inArray(documents.id, ids));
+
+         if (found.length !== ids.length) {
+            throw new TRPCError({
+               code: 'NOT_FOUND',
+               message: 'Some documents were not found',
+            });
+         }
+         if (!staff && found.some((d) => d.uploadedBy !== ctx.user.id)) {
+            throw new TRPCError({
+               code: 'FORBIDDEN',
+               message: 'You can only add your own documents',
+            });
+         }
+         if (found.some((d) => d.status !== 'ready')) {
+            throw new TRPCError({
+               code: 'BAD_REQUEST',
+               message: 'Only ready documents can be added',
+            });
+         }
+
+         await db
+            .update(documents)
+            .set({ collectionId: input.collectionId, updatedAt: new Date() })
+            .where(inArray(documents.id, ids));
+
+         return { added: ids.length };
       }),
 });

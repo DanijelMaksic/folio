@@ -13,6 +13,7 @@ import {
 import { isEditor } from '@shared';
 import { useNavigate } from 'react-router-dom';
 import { useSession } from '@/lib/auth-client';
+import SectionHeading from '@/components/shared/SectionHeading';
 
 type Cat = {
    id: string;
@@ -95,12 +96,7 @@ export default function CategorySettings() {
 
          {error && <p className="text-sm text-destructive">{error}</p>}
 
-         <div className="flex items-center gap-3">
-            <h3 className="text-xl font-medium">Categories</h3>
-            <span className="bg-secondary text-secondary-foreground text-lg px-2.5 rounded-md">
-               {categories.length}
-            </span>
-         </div>
+         <SectionHeading title="Categories" count={categories.length} />
 
          {categories.length === 0 && (
             <p className="text-muted-foreground">No categories yet.</p>

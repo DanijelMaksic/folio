@@ -65,7 +65,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
                   <Tooltip>
                      <TooltipTrigger
                         render={
-                           <span className="font-medium text-foreground cursor-default">
+                           <span className="font-medium text-foreground">
                               {timeAgo(item.updatedAt)}
                            </span>
                         }

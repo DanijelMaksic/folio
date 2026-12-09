@@ -297,7 +297,7 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - `SearchBar` extracted into a standalone reusable component
 
-- `EditModal`, `DeleteModal`, `ActionsMenu`, and `CollectionPickerModal` extracted as shared components, replacing duplicated modal markup in `DocumentDetails` and `CollectionDetails`
+- `EditModal`, `DeleteModal`, `ActionsMenu`, and `CollectionPicker` extracted as shared components, replacing duplicated modal markup in `DocumentDetails` and `CollectionDetails`
 
 - Vitest mock-based unit tests written for `documents`, `collections`, `transcriptions`, and `admin` routers
 
@@ -321,7 +321,7 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - `SearchBar` extracted into a reusable component with an `onChange: (value: string) => void` prop rather than exposing the raw `ChangeEventHandler` — hides event plumbing inside the component and gives consumers a simpler string-based API
 
-- `EditModal`, `DeleteModal`, `ActionsMenu`, and `CollectionPickerModal` extracted as shared/reusable components — both `DocumentDetails` and `CollectionDetails` were duplicating the same modal markup; shared components fix styling and behavior in one place
+- `EditModal`, `DeleteModal`, `ActionsMenu`, and `CollectionPicker` extracted as shared/reusable components — both `DocumentDetails` and `CollectionDetails` were duplicating the same modal markup; shared components fix styling and behavior in one place
 
 - `data-testid` values on `ActionsMenu` kept generic (e.g. `edit-modal-btn`) rather than page-prefixed — avoids needing extra props per page and works since the two menus never appear on the same page simultaneously
 

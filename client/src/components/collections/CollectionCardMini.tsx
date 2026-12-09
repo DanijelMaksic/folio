@@ -22,7 +22,7 @@ export function CollectionCardMini({
          onClick={() =>
             onSelect(selectedId === collection.id ? null : collection.id)
          }
-         className={`max-h-90 relative isolate rounded-xl group transition duration-300 overflow-hidden mb-4 last:mb-0 cursor-default ${
+         className={`max-h-90 relative isolate rounded-xl group transition duration-300 overflow-hidden mb-4 last:mb-0 ${
             collection.id === selectedId
                ? 'bg-primary/30 dark:bg-primary/10'
                : 'bg-secondary dark:bg-background/50'

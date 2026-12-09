@@ -198,7 +198,7 @@ function AuditLogTab() {
                   <Tooltip>
                      <TooltipTrigger
                         render={
-                           <div className="flex items-center gap-3 cursor-default">
+                           <div className="flex items-center gap-3">
                               <span>{timeAgo(c.createdAt)}</span>
                            </div>
                         }

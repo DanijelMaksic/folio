@@ -20,6 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import { DocumentStatusType } from '@/pages/Documents';
+import DocumentPicker from '@/components/collections/DocumentPicker';
 
 type DocumentSort =
    | 'newest'
@@ -56,6 +57,10 @@ function CollectionDetails() {
    const [deleteError, setDeleteError] = useState('');
    const [isEditOpen, setIsEditOpen] = useState(false);
    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+   const [isPickerOpen, setIsPickerOpen] = useState(false);
+   const [collectionError, setCollectionError] = useState('');
+   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
    const { id: collectionId } = useParams<{ id: string }>();
    const [searchParams, setSearchParams] = useSearchParams();
@@ -124,6 +129,17 @@ function CollectionDetails() {
 
    const isMyCollection = collection?.createdBy === user?.id;
 
+   const addDocuments = trpc.collections.addDocuments.useMutation({
+      onSuccess: () => {
+         utils.documents.list.invalidate();
+         utils.collections.getStats.invalidate();
+         utils.collections.list.invalidate();
+         handleClose();
+      },
+      onError: (err: TRPCClientErrorLike<AppRouter>) =>
+         setCollectionError(err.message),
+   });
+
    const editCollection = trpc.collections.update.useMutation({
       onSuccess: () => {
          utils.collections.getById.invalidate({ id: collectionId! });
@@ -167,6 +183,17 @@ function CollectionDetails() {
       });
    };
 
+   const handleToggle = (id: string) =>
+      setSelectedIds((prev) =>
+         prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+      );
+
+   const handleClose = () => {
+      setIsPickerOpen(false);
+      setCollectionError('');
+      setSelectedIds([]);
+   };
+
    const hasActiveFilter = status !== 'all-documents' || !!debouncedSearch;
 
    if (isLoadingCollection) return <p>Loading...</p>;
@@ -187,9 +214,14 @@ function CollectionDetails() {
                displayedDocuments={displayedDocuments}
                collection={collection}
                page={page}
+               isPickerOpen={isPickerOpen}
+               collectionError={collectionError}
+               setIsPickerOpen={setIsPickerOpen}
                totalPages={totalPages}
                onPageChange={setPage}
                isMyCollection={isMyCollection}
+               selectedIds={selectedIds}
+               setSelectedIds={setSelectedIds}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
                   {showControls && (
@@ -244,6 +276,7 @@ function CollectionDetails() {
 
                   <ActionsMenu
                      show={canTranscribe && (isMyCollection || editor)}
+                     onAddDocuments={() => setIsPickerOpen(true)}
                      onEdit={() => setIsEditOpen(true)}
                      onDelete={() => setIsDeleteOpen(true)}
                   />
@@ -285,6 +318,23 @@ function CollectionDetails() {
                   setIsDeleteOpen(false);
                   setDeleteError('');
                }}
+            />
+         )}
+
+         {isPickerOpen && (
+            <DocumentPicker
+               selectedIds={selectedIds}
+               onToggle={handleToggle}
+               error={collectionError}
+               addToColPending={addDocuments.isPending}
+               onSave={() =>
+                  addDocuments.mutate({
+                     collectionId: collectionId!,
+                     documentIds: selectedIds,
+                  })
+               }
+               setIsUploadOpen={() => {}}
+               onClose={handleClose}
             />
          )}
       </div>

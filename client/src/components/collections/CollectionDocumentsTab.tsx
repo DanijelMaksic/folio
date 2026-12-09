@@ -1,9 +1,9 @@
 import { CollectionTabsProps } from '@/components/collections/CollectionTabs';
+import DocumentPicker from '@/components/collections/DocumentPicker';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
-import UploadDocumentModal from '@/pages/UploadDocumentModal';
 import { Layers } from 'lucide-react';
-import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 function CollectionDocumentsTab({
    isLoadingDocs,
@@ -13,9 +13,18 @@ function CollectionDocumentsTab({
    page,
    totalPages,
    onPageChange,
+   selectedIds,
    isMyCollection,
+   setIsPickerOpen,
+   collectionError,
+   isPickerOpen,
 }: CollectionTabsProps) {
-   const [isUploadOpen, setIsUploadOpen] = useState(false);
+   const { id: collectionId } = useParams<{ id: string }>();
+
+   // const handlePickerOpen = () => {
+   //    setSelectedDocumentId(document?.collectionId ?? null);
+   //    setIsPickerOpen(true);
+   // };
 
    return (
       <div className="space-y-4">
@@ -44,12 +53,12 @@ function CollectionDocumentsTab({
                               {' '}
                               <button
                                  type="button"
-                                 onClick={() => setIsUploadOpen(true)}
+                                 onClick={() => setIsPickerOpen(true)}
                                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
                               >
-                                 Upload a document
+                                 Save a document
                               </button>
-                              <span> and save it to see it here</span>
+                              <span> to see it here</span>
                            </div>
                         )}
                      </div>
@@ -72,10 +81,20 @@ function CollectionDocumentsTab({
             />
          )}
 
-         {isUploadOpen && (
-            <UploadDocumentModal
-               onClose={() => setIsUploadOpen(false)}
-               isLoading={isLoadingDocs}
+         {isPickerOpen && (
+            <DocumentPicker
+               selectedIds={selectedIds}
+               onToggle={handleToggle}
+               error={collectionError}
+               addToColPending={addDocuments.isPending}
+               onSave={() =>
+                  addDocuments.mutate({
+                     collectionId: collectionId!,
+                     documentIds: selectedIds,
+                  })
+               }
+               onClose={handleClose}
+               setIsUploadOpen={setIsUploadOpen}
             />
          )}
       </div>

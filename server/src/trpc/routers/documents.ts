@@ -467,4 +467,59 @@ export const documentsRouter = router({
 
          return deleted;
       }),
+
+   getCurrentUserDocuments: protectedProcedure
+      .input(listDocumentsSchema)
+      .query(async ({ ctx, input }) => {
+         const offset = (input.page - 1) * input.limit;
+
+         const term = input.search?.trim();
+         const pattern = term ? `%${escapeLike(term)}%` : undefined;
+
+         const searchFilter = pattern
+            ? or(
+                 ilike(documents.title, pattern),
+                 ilike(documents.description, pattern),
+              )
+            : undefined;
+
+         const where = and(eq(documents.uploadedBy, ctx.user.id), searchFilter);
+
+         const [results, [{ total }]] = await Promise.all([
+            db
+               .select({
+                  id: documents.id,
+                  title: documents.title,
+                  description: documents.description,
+                  uploadedBy: documents.uploadedBy,
+                  createdBy: documents.uploadedBy,
+                  createdAt: documents.createdAt,
+                  updatedAt: documents.updatedAt,
+                  status: documents.status,
+                  coverImageUrl: sql<string | null>`(
+                     SELECT p.image_url FROM document_pages p
+                     WHERE p.document_id = "documents"."id"
+                     ORDER BY p.page_number ASC
+                     LIMIT 1
+                  )`,
+                  pageCount: sql<number>`(
+                     SELECT COUNT(*) FROM document_pages p
+                     WHERE p.document_id = "documents"."id"
+                  )`.mapWith(Number),
+               })
+               .from(documents)
+               .where(where)
+               .limit(input.limit)
+               .offset(offset)
+               .orderBy(desc(documents.createdAt)),
+
+            db.select({ total: count() }).from(documents).where(where),
+         ]);
+
+         return {
+            documents: results,
+            totalCount: Number(total),
+            totalPages: Math.ceil(Number(total) / input.limit),
+         };
+      }),
 });

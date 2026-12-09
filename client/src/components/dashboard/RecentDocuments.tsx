@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { DashboardOverview } from '@folio/shared';
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
+import { Files } from 'lucide-react';
 
 type Props = {
    documents: DashboardOverview['recentDocuments'];
@@ -40,14 +41,27 @@ export function RecentDocuments({ documents, isLoading }: Props) {
                data-testid="dashboard-document"
                className="overflow-hidden rounded-lg border transition hover:bg-muted hover:border-primary group"
             >
-               <div className="relative aspect-[3/4] bg-muted">
+               <div className="relative aspect-[3/4] bg-muted shadow-sm">
                   {doc.coverImageUrl ? (
                      <img
                         src={detail(doc.coverImageUrl, 200)}
                         alt=""
                         className="h-full w-full object-cover"
                      />
-                  ) : null}
+                  ) : (
+                     <div className="absolute inset-0 bg-stone-50 dark:bg-stone-900 flex flex-col justify-center">
+                        <div className="flex flex-col items-center gap-1">
+                           <Files
+                              size={60}
+                              strokeWidth={1.2}
+                              className="text-stone-400/50 dark:text-stone-700"
+                           />
+                           <span className="font-bold text-sm uppercase text-stone-500/50 dark:text-stone-600">
+                              No pages
+                           </span>
+                        </div>
+                     </div>
+                  )}
                   <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/15 dark:group-hover:bg-black/30" />
                </div>
                <div className="p-2">
