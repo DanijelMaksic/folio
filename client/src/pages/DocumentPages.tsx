@@ -440,6 +440,7 @@ function DocumentPages() {
          {isDeleteOpen && (
             <DeleteModal
                heading="Delete Document"
+               description="Are you sure you want to delete this document? This action cannot be undone."
                error={deleteError}
                isPending={deleteDocument.isPending}
                onDelete={handleDelete}

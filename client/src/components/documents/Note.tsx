@@ -198,7 +198,8 @@ function Note({ note }: { note: NoteData }) {
 
          {isDeleteOpen && (
             <DeleteModal
-               heading="Delete Note?"
+               heading="Delete Note"
+               description="Are you sure you want to delete this note? This action cannot be undone."
                error={deleteError}
                isPending={remove.isPending}
                onDelete={handleDelete}

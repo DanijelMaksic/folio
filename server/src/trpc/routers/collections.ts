@@ -257,20 +257,7 @@ export const collectionsRouter = router({
       .query(async ({ ctx, input }) => {
          const offset = (input.page - 1) * input.limit;
 
-         const term = input.search?.trim();
-         const pattern = term ? `%${escapeLike(term)}%` : undefined;
-
-         const searchFilter = pattern
-            ? or(
-                 ilike(collections.title, pattern),
-                 ilike(collections.description, pattern),
-              )
-            : undefined;
-
-         const where = and(
-            eq(collections.createdBy, ctx.user.id),
-            searchFilter,
-         );
+         const where = eq(collections.createdBy, ctx.user.id);
 
          const [results, [{ total }]] = await Promise.all([
             db

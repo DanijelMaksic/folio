@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import {
    Dialog,
    DialogContent,
+   DialogDescription,
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
@@ -12,6 +13,7 @@ interface DeleteModalProps {
    isPending: boolean;
    onDelete: () => void;
    onClose: () => void;
+   description?: string;
 }
 
 function DeleteModal({
@@ -20,6 +22,7 @@ function DeleteModal({
    isPending,
    onDelete,
    onClose,
+   description,
 }: DeleteModalProps) {
    return (
       <Dialog
@@ -34,6 +37,8 @@ function DeleteModal({
                   {heading}
                </DialogTitle>
             </DialogHeader>
+
+            <DialogDescription>{description}</DialogDescription>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
 

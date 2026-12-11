@@ -16,7 +16,6 @@ function ModalPagination({ totalPages, page, setPage }: Props) {
                   size="sm"
                   disabled={page <= 1}
                   onClick={() => setPage(page - 1)}
-                  className="hover:border-primary!"
                >
                   Previous
                </Button>
@@ -28,7 +27,6 @@ function ModalPagination({ totalPages, page, setPage }: Props) {
                   size="sm"
                   disabled={page >= totalPages}
                   onClick={() => setPage(page + 1)}
-                  className="hover:border-primary!"
                >
                   Next
                </Button>

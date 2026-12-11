@@ -24,3 +24,4 @@
 - Move from rawSort and handleSetSort to using `sort` from `useListParams`
 - Refactor sorting into separate component
 - Potentially refactor "No data" placeholder inte separate component (like in `RecentDocuments.tsx`)
+- Move all PAGE_SIZE vars to a central separate file

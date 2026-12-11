@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import SearchBar from '@/components/shared/SearchBar';
 import { trpc } from '@/lib/trpc';
 import {
    Dialog,
@@ -11,7 +10,7 @@ import {
 import { CollectionCardMini } from '@/components/collections/CollectionCardMini';
 import ModalPagination from '@/components/shared/ModalPagination';
 
-const PAGE_SIZE = 1;
+const PAGE_SIZE = 9;
 
 interface CollectionPickerProps {
    addToColPending: boolean;
@@ -32,22 +31,11 @@ function CollectionPicker({
    setIsCreateOpen,
    onSave,
 }: CollectionPickerProps) {
-   const [search, setSearch] = useState('');
-   const [debouncedSearch, setDebouncedSearch] = useState('');
    const [page, setPage] = useState(1);
-
-   useEffect(() => {
-      const t = setTimeout(() => {
-         setDebouncedSearch(search);
-         setPage(1); // a new search always starts at page 1
-      }, 300);
-      return () => clearTimeout(t);
-   }, [search]);
 
    const { data, isLoading } =
       trpc.collections.getCurrentUserCollections.useQuery(
          {
-            search: debouncedSearch || undefined,
             page,
             limit: PAGE_SIZE,
          },
@@ -56,14 +44,8 @@ function CollectionPicker({
 
    const collections = data?.collections;
    const totalPages = data?.totalPages ?? 1;
-   const isSearching = debouncedSearch.length > 0;
 
-   // "No collections at all" must not be confused with "no search results"
-   const noCollections = !isLoading && data?.totalCount === 0 && !isSearching;
-   const noResults = !isLoading && collections?.length === 0 && isSearching;
-
-   // Show the search bar only when it's useful, and never hide it mid-search
-   const showSearch = search.length > 0 || totalPages > 1;
+   const noCollections = !isLoading && data?.totalCount === 0;
 
    return (
       <Dialog
@@ -96,20 +78,8 @@ function CollectionPicker({
                </span>
             ) : (
                <>
-                  {showSearch && (
-                     <SearchBar
-                        placeholder="Search your collections..."
-                        value={search}
-                        onChange={setSearch}
-                     />
-                  )}
-
                   {isLoading ? (
                      <p>Loading...</p>
-                  ) : noResults ? (
-                     <p className="text-muted-foreground">
-                        No collections found
-                     </p>
                   ) : (
                      <ul className="flex-wrap max-h-100 overflow-y-auto pr-1">
                         {collections?.map((collection) => (

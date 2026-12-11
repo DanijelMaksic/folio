@@ -323,6 +323,7 @@ function CollectionDetails() {
          {isDeleteOpen && (
             <DeleteModal
                heading="Delete Collection"
+               description="Are you sure you want to delete this collection? This action cannot be undone."
                error={deleteError}
                isPending={deleteCollection.isPending}
                onDelete={handleDelete}

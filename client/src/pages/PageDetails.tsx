@@ -477,6 +477,7 @@ function PageDetails() {
          {isDeleteOpen && (
             <DeleteModal
                heading="Delete Page"
+               description="Are you sure you want to delete this page? This action cannot be undone."
                error={deleteError}
                isPending={deletePage.isPending}
                onDelete={() => deletePage.mutate({ pageId: page.id })}
