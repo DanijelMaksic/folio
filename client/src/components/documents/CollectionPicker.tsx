@@ -144,7 +144,7 @@ function CollectionPicker({
                      disabled={addToColPending}
                      className="dark:font-semibold"
                   >
-                     {addToColPending ? 'Saving...' : 'Save'}
+                     {addToColPending ? 'Saving...' : 'Save changes'}
                   </Button>
                )}
             </div>

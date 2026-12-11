@@ -11,7 +11,7 @@ function CollectionDocumentsTab({
    page,
    totalPages,
    onPageChange,
-   isMyCollection,
+   isEditorOrMe,
    onAddDocuments,
 }: CollectionTabsProps) {
    return (
@@ -36,7 +36,7 @@ function CollectionDocumentsTab({
 
                      <div className="flex flex-col items-center text-[1rem] dark:text-stone-500">
                         <span>This collection is empty</span>
-                        {isMyCollection && (
+                        {isEditorOrMe && (
                            <div>
                               {' '}
                               <button

@@ -719,6 +719,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Filtering by 'in progress' and 'not started'
 
+- "Manage documents" feature on collection details page, where user can add or remove multiple documents from a collection
+
 **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

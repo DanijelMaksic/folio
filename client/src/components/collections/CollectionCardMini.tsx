@@ -88,7 +88,7 @@ export function CollectionCardMini({
                      className={cn(
                         'pointer-events-none absolute inset-0 bg-primary/40 transition-opacity',
                         collection.id === selectedId
-                           ? 'opacity-70'
+                           ? 'opacity-100 dark:opacity-70'
                            : 'opacity-0',
                      )}
                   />

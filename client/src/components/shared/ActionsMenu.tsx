@@ -109,7 +109,7 @@ function ActionsMenu({
                      data-testid="add-documents-btn"
                   >
                      <FileUp className="text-muted-foreground" />
-                     Add documents
+                     Manage
                   </DropdownMenuItem>
                )}
 

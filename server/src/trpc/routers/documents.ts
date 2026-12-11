@@ -494,6 +494,7 @@ export const documentsRouter = router({
                   uploadedBy: documents.uploadedBy,
                   createdBy: documents.uploadedBy,
                   createdAt: documents.createdAt,
+                  collectionId: documents.collectionId,
                   updatedAt: documents.updatedAt,
                   status: documents.status,
                   coverImageUrl: sql<string | null>`(

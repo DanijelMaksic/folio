@@ -61,6 +61,7 @@ function CollectionDetails() {
    const [isPickerOpen, setIsPickerOpen] = useState(false);
    const [collectionError, setCollectionError] = useState('');
    const [isUploadOpen, setIsUploadOpen] = useState(false);
+   const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
    const { id: collectionId } = useParams<{ id: string }>();
    const [searchParams, setSearchParams] = useSearchParams();
@@ -128,23 +129,29 @@ function CollectionDetails() {
    const totalPages = data?.totalPages ?? 1;
 
    const isMyCollection = collection?.createdBy === user?.id;
+   const isEditorOrMe = canTranscribe && (isMyCollection || editor);
 
-   const handleToggle = (id: string) =>
-      setSelectedIds((prev) =>
-         prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-      );
+   const handleToggle = (id: string, wasIn: boolean) =>
+      setToggled((prev) => {
+         if (id in prev) {
+            const { [id]: _removed, ...rest } = prev;
+            return rest;
+         }
+         return { ...prev, [id]: wasIn };
+      });
 
    const handleClose = () => {
       setIsPickerOpen(false);
       setCollectionError('');
-      setSelectedIds([]);
+      setToggled({});
    };
 
-   const addDocuments = trpc.collections.addDocuments.useMutation({
+   const updateDocuments = trpc.collections.updateDocuments.useMutation({
       onSuccess: () => {
          utils.documents.list.invalidate();
          utils.collections.getStats.invalidate();
          utils.collections.list.invalidate();
+         utils.documents.getCurrentUserDocuments.invalidate();
          handleClose();
       },
       onError: (err: TRPCClientErrorLike<AppRouter>) =>
@@ -194,6 +201,15 @@ function CollectionDetails() {
       });
    };
 
+   const handleSave = () => {
+      const ids = Object.keys(toggled);
+      updateDocuments.mutate({
+         collectionId: collectionId!,
+         addIds: ids.filter((id) => !toggled[id]),
+         removeIds: ids.filter((id) => toggled[id]),
+      });
+   };
+
    const hasActiveFilter = status !== 'all-documents' || !!debouncedSearch;
 
    if (isLoadingCollection) return <p>Loading...</p>;
@@ -206,7 +222,7 @@ function CollectionDetails() {
       <div className="max-w-full pt-3 pb-12 px-20 mb-6 mt-2">
          <h1 className="text-2xl font-semibold">{collection.title}</h1>
 
-         {collection.id && (
+         {collectionId && (
             <CollectionTabs
                isLoadingDocs={isLoadingDocs}
                search={debouncedSearch}
@@ -216,7 +232,7 @@ function CollectionDetails() {
                page={page}
                totalPages={totalPages}
                onPageChange={setPage}
-               isMyCollection={isMyCollection}
+               isEditorOrMe={isEditorOrMe}
                onAddDocuments={() => setIsPickerOpen(true)}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
@@ -322,15 +338,12 @@ function CollectionDetails() {
                selectedIds={selectedIds}
                onToggle={handleToggle}
                error={collectionError}
-               addToColPending={addDocuments.isPending}
-               onSave={() =>
-                  addDocuments.mutate({
-                     collectionId: collectionId!,
-                     documentIds: selectedIds,
-                  })
-               }
+               addToColPending={updateDocuments.isPending}
+               onSave={handleSave}
                setIsUploadOpen={() => setIsUploadOpen(true)}
                onClose={handleClose}
+               collectionId={collectionId}
+               toggled={toggled}
             />
          )}
       </div>

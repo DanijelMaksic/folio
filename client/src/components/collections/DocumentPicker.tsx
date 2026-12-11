@@ -15,12 +15,14 @@ const PAGE_SIZE = 10;
 
 interface DocumentPickerProps {
    selectedIds: string[];
-   onToggle: (id: string) => void;
+   onToggle: (id: string, wasIn: boolean) => void;
    setIsUploadOpen: () => void;
    addToColPending: boolean;
    error: string | undefined;
    onSave: () => void;
    onClose: () => void;
+   toggled: Record<string, boolean>;
+   collectionId: string | undefined;
 }
 
 function DocumentPicker({
@@ -31,6 +33,8 @@ function DocumentPicker({
    addToColPending,
    onSave,
    onClose,
+   toggled,
+   collectionId,
 }: DocumentPickerProps) {
    const [search, setSearch] = useState('');
    const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -74,7 +78,7 @@ function DocumentPicker({
          <DialogContent className="min-w-160 max-h-160 sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
-                  Add documents to this collection
+                  Manage collection documents
                </DialogTitle>
             </DialogHeader>
 
@@ -113,7 +117,10 @@ function DocumentPicker({
                            <DocumentCardMini
                               key={document.id}
                               document={document}
-                              isSelected={selectedIds.includes(document.id)}
+                              isInCollection={
+                                 document.collectionId === collectionId
+                              }
+                              isToggled={document.id in toggled}
                               onToggle={onToggle}
                            />
                         ))}
@@ -138,14 +145,12 @@ function DocumentPicker({
                {noDocuments ? null : (
                   <Button
                      onClick={onSave}
-                     disabled={addToColPending || selectedIds.length === 0}
+                     disabled={
+                        addToColPending || Object.keys(toggled).length === 0
+                     }
                      className="dark:font-semibold"
                   >
-                     {addToColPending
-                        ? 'Saving...'
-                        : selectedIds.length > 0
-                          ? `Save ${selectedIds.length} ${selectedIds.length === 1 ? 'document' : 'documents'}`
-                          : 'Save'}
+                     {addToColPending ? 'Saving...' : 'Save changes'}
                   </Button>
                )}
             </div>

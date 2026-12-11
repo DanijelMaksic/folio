@@ -392,15 +392,25 @@ export const collectionsRouter = router({
          return deleted;
       }),
 
-   addDocuments: protectedProcedure
+   updateDocuments: protectedProcedure
       .input(
-         z.object({
-            collectionId: z.string(),
-            documentIds: z.array(z.string()).min(1).max(50),
-         }),
+         z
+            .object({
+               collectionId: z.string(),
+               addIds: z.array(z.string()).max(50).default([]),
+               removeIds: z.array(z.string()).max(50).default([]),
+            })
+            .refine((v) => v.addIds.length + v.removeIds.length > 0, {
+               message: 'Nothing to update',
+            })
+            .refine((v) => !v.addIds.some((id) => v.removeIds.includes(id)), {
+               message: 'A document cannot be added and removed at once',
+            }),
       )
       .mutation(async ({ ctx, input }) => {
-         const ids = [...new Set(input.documentIds)];
+         const addIds = [...new Set(input.addIds)];
+         const removeIds = [...new Set(input.removeIds)];
+         const ids = [...addIds, ...removeIds];
          const staff = isEditor(ctx.user.globalRole);
 
          const [collection] = await db
@@ -440,21 +450,38 @@ export const collectionsRouter = router({
          if (!staff && found.some((d) => d.uploadedBy !== ctx.user.id)) {
             throw new TRPCError({
                code: 'FORBIDDEN',
-               message: 'You can only add your own documents',
+               message: 'You can only cha your own documents',
             });
          }
-         if (found.some((d) => d.status !== 'ready')) {
+         if (found.some((d) => addIds.includes(d.id) && d.status !== 'ready')) {
             throw new TRPCError({
                code: 'BAD_REQUEST',
                message: 'Only ready documents can be added',
             });
          }
 
-         await db
-            .update(documents)
-            .set({ collectionId: input.collectionId, updatedAt: new Date() })
-            .where(inArray(documents.id, ids));
+         await db.transaction(async (tx) => {
+            if (addIds.length)
+               await tx
+                  .update(documents)
+                  .set({
+                     collectionId: input.collectionId,
+                     updatedAt: new Date(),
+                  })
+                  .where(inArray(documents.id, addIds));
 
-         return { added: ids.length };
+            if (removeIds.length)
+               await tx
+                  .update(documents)
+                  .set({ collectionId: null, updatedAt: new Date() })
+                  .where(
+                     and(
+                        inArray(documents.id, removeIds),
+                        eq(documents.collectionId, input.collectionId),
+                     ),
+                  );
+         });
+
+         return { added: addIds.length, removed: removeIds.length };
       }),
 });
