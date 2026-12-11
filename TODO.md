@@ -3,7 +3,6 @@
 - Home page (general info, FAQ)
 - Contributor being able to suggest a category
 - New E2E and unit tests
-- Modal for deleting notes
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
 - "[number] per page" button for showing more results (12 or 24)

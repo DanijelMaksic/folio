@@ -22,14 +22,18 @@ import {
    TooltipContent,
    TooltipTrigger,
 } from '@/components/ui/tooltip';
+import DeleteModal from '@/components/shared/DeleteModal';
 
 type NoteData =
    inferRouterOutputs<AppRouter>['notes']['listByPage']['notes'][number];
 
 function Note({ note }: { note: NoteData }) {
    const { data: session } = useSession();
-   const utils = trpc.useUtils();
    const [isEditing, setIsEditing] = useState(false);
+   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+   const [deleteError, setDeleteError] = useState('');
+
+   const utils = trpc.useUtils();
 
    const {
       register,
@@ -71,6 +75,10 @@ function Note({ note }: { note: NoteData }) {
    function cancelEdit() {
       reset({ content: note.content });
       setIsEditing(false);
+   }
+
+   function handleDelete() {
+      remove.mutate({ id: note.id });
    }
 
    return (
@@ -125,11 +133,7 @@ function Note({ note }: { note: NoteData }) {
                         show={canEdit || canDelete}
                         type="note"
                         onEdit={canEdit ? () => setIsEditing(true) : undefined}
-                        onDelete={
-                           canDelete
-                              ? () => remove.mutate({ id: note.id })
-                              : undefined
-                        }
+                        onDelete={() => setIsDeleteOpen(true)}
                      />
                   </div>
                )}
@@ -191,6 +195,19 @@ function Note({ note }: { note: NoteData }) {
                </p>
             )}
          </div>
+
+         {isDeleteOpen && (
+            <DeleteModal
+               heading="Delete Note?"
+               error={deleteError}
+               isPending={remove.isPending}
+               onDelete={handleDelete}
+               onClose={() => {
+                  setIsDeleteOpen(false);
+                  setDeleteError('');
+               }}
+            />
+         )}
       </div>
    );
 }

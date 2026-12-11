@@ -97,7 +97,7 @@ export function CollectionCardMini({
                <div
                   className={`h-50 flex flex-col items-center justify-center gap-1 ${
                      collection.id === selectedId
-                        ? ' bg-teal-300/70 dark:bg-teal-900 text-teal-500 dark:text-teal-600/75'
+                        ? ' bg-teal-600/30 dark:bg-teal-900/80 text-teal-600/60 dark:text-teal-600/75'
                         : 'bg-stone-300 dark:bg-stone-800 text-stone-400 dark:text-stone-700'
                   }`}
                >
@@ -105,7 +105,7 @@ export function CollectionCardMini({
                   <span
                      className={`font-bold text-sm uppercase ${
                         collection.id === selectedId
-                           ? 'text-teal-500 dark:text-teal-600'
+                           ? 'text-teal-600/70 dark:text-teal-600'
                            : 'text-stone-500/70 dark:text-stone-600'
                      }`}
                   >
