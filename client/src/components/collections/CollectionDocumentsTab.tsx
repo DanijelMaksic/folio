@@ -1,9 +1,7 @@
 import { CollectionTabsProps } from '@/components/collections/CollectionTabs';
-import DocumentPicker from '@/components/collections/DocumentPicker';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
 import { Layers } from 'lucide-react';
-import { useParams } from 'react-router-dom';
 
 function CollectionDocumentsTab({
    isLoadingDocs,
@@ -13,19 +11,9 @@ function CollectionDocumentsTab({
    page,
    totalPages,
    onPageChange,
-   selectedIds,
    isMyCollection,
-   setIsPickerOpen,
-   collectionError,
-   isPickerOpen,
+   onAddDocuments,
 }: CollectionTabsProps) {
-   const { id: collectionId } = useParams<{ id: string }>();
-
-   // const handlePickerOpen = () => {
-   //    setSelectedDocumentId(document?.collectionId ?? null);
-   //    setIsPickerOpen(true);
-   // };
-
    return (
       <div className="space-y-4">
          {isLoadingDocs ? (
@@ -53,7 +41,7 @@ function CollectionDocumentsTab({
                               {' '}
                               <button
                                  type="button"
-                                 onClick={() => setIsPickerOpen(true)}
+                                 onClick={onAddDocuments}
                                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
                               >
                                  Save a document
@@ -78,23 +66,6 @@ function CollectionDocumentsTab({
                currentPage={page}
                totalPages={totalPages}
                onPageChange={onPageChange}
-            />
-         )}
-
-         {isPickerOpen && (
-            <DocumentPicker
-               selectedIds={selectedIds}
-               onToggle={handleToggle}
-               error={collectionError}
-               addToColPending={addDocuments.isPending}
-               onSave={() =>
-                  addDocuments.mutate({
-                     collectionId: collectionId!,
-                     documentIds: selectedIds,
-                  })
-               }
-               onClose={handleClose}
-               setIsUploadOpen={setIsUploadOpen}
             />
          )}
       </div>

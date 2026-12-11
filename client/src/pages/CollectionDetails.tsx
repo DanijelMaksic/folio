@@ -129,6 +129,17 @@ function CollectionDetails() {
 
    const isMyCollection = collection?.createdBy === user?.id;
 
+   const handleToggle = (id: string) =>
+      setSelectedIds((prev) =>
+         prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+      );
+
+   const handleClose = () => {
+      setIsPickerOpen(false);
+      setCollectionError('');
+      setSelectedIds([]);
+   };
+
    const addDocuments = trpc.collections.addDocuments.useMutation({
       onSuccess: () => {
          utils.documents.list.invalidate();
@@ -183,17 +194,6 @@ function CollectionDetails() {
       });
    };
 
-   const handleToggle = (id: string) =>
-      setSelectedIds((prev) =>
-         prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-      );
-
-   const handleClose = () => {
-      setIsPickerOpen(false);
-      setCollectionError('');
-      setSelectedIds([]);
-   };
-
    const hasActiveFilter = status !== 'all-documents' || !!debouncedSearch;
 
    if (isLoadingCollection) return <p>Loading...</p>;
@@ -214,14 +214,10 @@ function CollectionDetails() {
                displayedDocuments={displayedDocuments}
                collection={collection}
                page={page}
-               isPickerOpen={isPickerOpen}
-               collectionError={collectionError}
-               setIsPickerOpen={setIsPickerOpen}
                totalPages={totalPages}
                onPageChange={setPage}
                isMyCollection={isMyCollection}
-               selectedIds={selectedIds}
-               setSelectedIds={setSelectedIds}
+               onAddDocuments={() => setIsPickerOpen(true)}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
                   {showControls && (
@@ -333,7 +329,7 @@ function CollectionDetails() {
                      documentIds: selectedIds,
                   })
                }
-               setIsUploadOpen={() => {}}
+               setIsUploadOpen={() => setIsUploadOpen(true)}
                onClose={handleClose}
             />
          )}

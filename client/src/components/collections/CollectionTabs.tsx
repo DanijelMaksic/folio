@@ -2,7 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import AboutTab from '@/components/collections/AboutTab';
 import StatisticsTab from '@/components/collections/StatisticsTab';
 import CollectionDocumentsTab from '@/components/collections/CollectionDocumentsTab';
-import { Dispatch, ReactElement, SetStateAction } from 'react';
+import { ReactElement } from 'react';
 import { Collection } from '@shared';
 import { DocumentStatusType } from '@/pages/Documents';
 
@@ -31,12 +31,9 @@ export interface CollectionTabsProps {
    collection: Collection;
    totalPages: number;
    onPageChange: (page: number) => void;
-   children: ReactElement;
-   isPickerOpen: boolean;
-   setIsPickerOpen: Dispatch<SetStateAction<boolean>>;
-   collectionError?: string;
+   children?: ReactElement;
    isMyCollection: boolean;
-   selectedIds: string[];
+   onAddDocuments: () => void;
 }
 
 function CollectionTabs({
@@ -47,13 +44,10 @@ function CollectionTabs({
    collection,
    page,
    totalPages,
-   isPickerOpen,
    onPageChange,
    children,
-   collectionError,
    isMyCollection,
-   selectedIds,
-   setIsPickerOpen,
+   onAddDocuments,
 }: CollectionTabsProps) {
    return (
       <Tabs defaultValue="documents">
@@ -73,16 +67,12 @@ function CollectionTabs({
                displayedDocuments={displayedDocuments}
                search={search}
                status={status}
-               collectionError={collectionError}
-               isPickerOpen={isPickerOpen}
-               setIsPickerOpen={setIsPickerOpen}
                page={page}
                totalPages={totalPages}
                onPageChange={onPageChange}
-               children={children}
                collection={collection}
                isMyCollection={isMyCollection}
-               selectedIds={selectedIds}
+               onAddDocuments={onAddDocuments}
             />
          </TabsContent>
          <TabsContent value="about">
