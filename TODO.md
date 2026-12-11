@@ -19,7 +19,6 @@
 ## Things to refactor
 
 - Make empty space smaller beneath heading in approved transcription (and preview)
-- User widget in role management
 - In `CategorySettings.tsx`, use `DeleteModal.tsx` instead of custom dialog, also add DialogDescription to `DeleteModal.tsx`
 - Refactor filters (by date) in separate component
 - Move from rawSort and handleSetSort to using `sort` from `useListParams`

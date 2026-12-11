@@ -22,7 +22,6 @@ import {
    LogOut,
    Settings,
    Tag,
-   Tags,
    User,
 } from 'lucide-react';
 import { isEditor } from '@shared';

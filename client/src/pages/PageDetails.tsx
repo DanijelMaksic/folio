@@ -51,6 +51,46 @@ import {
 import NotesAndQuestions from '@/components/documents/NotesAndQuestions';
 import { Button } from '@/components/ui/button';
 
+const imageLeft = (
+   <div className="flex items-center gap-2">
+      <span className="relative inline-flex size-4">
+         <span className="absolute left-[2px] top-[2px] bottom-[2.5px] w-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+         <PanelLeft className="relative size-4" />
+      </span>
+      Image at the left
+   </div>
+);
+
+const imageRight = (
+   <div className="flex items-center gap-2">
+      <span className="relative inline-flex size-4">
+         <span className="absolute right-[2px] top-[2px] bottom-[2.5px] w-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+         <PanelRight className="relative size-4" />
+      </span>
+      Image at the right
+   </div>
+);
+
+const imageTop = (
+   <div className="flex items-center gap-2">
+      <span className="relative inline-flex size-4">
+         <span className="absolute top-[2px] left-[2.5px] right-[2.5px] h-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+         <PanelTop className="relative size-4" />
+      </span>
+      Image at the top
+   </div>
+);
+
+const imageBottom = (
+   <div className="flex items-center gap-2">
+      <span className="relative inline-flex size-4">
+         <span className="absolute bottom-[2px] left-[2.5px] right-[2.5px] h-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+         <PanelBottom className="relative size-4" />
+      </span>
+      Image at the bottom
+   </div>
+);
+
 const TABS = [
    'overview',
    'versions',
@@ -277,31 +317,17 @@ function PageDetails() {
                               render={
                                  <Button
                                     variant="outline"
-                                    className="justify-between min-w-40"
+                                    className="justify-between min-w-50"
                                  >
                                     {imagePosition === 'left' && (
-                                       <div className="flex items-center gap-2">
-                                          <PanelLeft />
-                                          Image at the left
-                                       </div>
+                                       <>{imageLeft}</>
                                     )}
                                     {imagePosition === 'right' && (
-                                       <div className="flex items-center gap-2">
-                                          <PanelRight />
-                                          Image at the right
-                                       </div>
+                                       <>{imageRight}</>
                                     )}
-                                    {imagePosition === 'top' && (
-                                       <div className="flex items-center gap-2">
-                                          <PanelTop />
-                                          Image at the top
-                                       </div>
-                                    )}
+                                    {imagePosition === 'top' && <>{imageTop}</>}
                                     {imagePosition === 'bottom' && (
-                                       <div className="flex items-center gap-2">
-                                          <PanelBottom />
-                                          Image at the bottom
-                                       </div>
+                                       <>{imageBottom}</>
                                     )}
                                     <ChevronDown className="size-4 text-muted-foreground" />
                                  </Button>
@@ -313,31 +339,35 @@ function PageDetails() {
                                  <DropdownMenuItem
                                     onClick={() => setImagePosition('left')}
                                  >
-                                    Image at the left
+                                    {imageLeft}
+
                                     {imagePosition === 'left' && (
                                        <Check className="ml-auto size-4" />
                                     )}
                                  </DropdownMenuItem>
                                  <DropdownMenuItem
                                     onClick={() => setImagePosition('right')}
+                                    className="flex items-center"
                                  >
-                                    Image at the right
+                                    {imageRight}
                                     {imagePosition === 'right' && (
                                        <Check className="ml-auto size-4" />
                                     )}
                                  </DropdownMenuItem>
                                  <DropdownMenuItem
                                     onClick={() => setImagePosition('top')}
+                                    className="flex items-center"
                                  >
-                                    Image at the top
+                                    {imageTop}
                                     {imagePosition === 'top' && (
                                        <Check className="ml-auto size-4" />
                                     )}
                                  </DropdownMenuItem>
                                  <DropdownMenuItem
                                     onClick={() => setImagePosition('bottom')}
+                                    className="flex items-center"
                                  >
-                                    Image at the bottom
+                                    {imageBottom}
                                     {imagePosition === 'bottom' && (
                                        <Check className="ml-auto size-4" />
                                     )}
@@ -364,7 +394,7 @@ function PageDetails() {
                         </Button>
                      )}
 
-                     <Pagination className="border rounded-md border-border py-1 px-1">
+                     <Pagination className="border rounded-md border-border py-1 px-1 dark:bg-input/30 bg-white">
                         <PaginationContent>
                            <PaginationItem className="flex items-center border-r border-border pr-1">
                               <button
@@ -379,7 +409,7 @@ function PageDetails() {
                                  className={
                                     page.pageNumber === 1
                                        ? 'pointer-events-none opacity-30 px-1 py-0.5'
-                                       : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] rounded-sm px-1 py-0.5 '
+                                       : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_1%)] rounded-sm px-1 py-0.5 '
                                  }
                               >
                                  <ChevronLeft size={22} />
@@ -403,7 +433,7 @@ function PageDetails() {
                                  className={
                                     page.pageNumber === pageCount
                                        ? 'pointer-events-none opacity-30 px-1 py-0.5'
-                                       : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] rounded-sm px-1 py-0.5'
+                                       : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_1%)] rounded-sm px-1 py-0.5'
                                  }
                               >
                                  <ChevronRight size={22} />
