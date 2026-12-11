@@ -734,3 +734,5 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 **Issues resolved:**
 
 - Signed out user can upload a document through empty placeholder
+
+- Tooltip styles being inverted (dark mode styles are active in light mode)

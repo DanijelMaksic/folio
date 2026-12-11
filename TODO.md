@@ -5,7 +5,6 @@
 - New E2E and unit tests
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
-- "[number] per page" button for showing more results (12 or 24)
 - Warning modal when user tries to navigate away from transcription panel
 - Sorting categories by most docs and most cols (in `CategorySettings.tsx`)
 
@@ -14,8 +13,6 @@
 - Fix E2E tests
 - When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page
 - When navigating, scroll position is saved
-- Remove border from modals in dark mode
-- Tooltip styles are inverted (dark mode styles are in light mode)
 - Error message styles in dark mode
 - When adding category that already exists, unfriendly UX error appears
 
