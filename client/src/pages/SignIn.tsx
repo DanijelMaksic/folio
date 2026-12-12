@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@/lib/zod-resolver';
 import { SignInInput, signInSchema } from '@shared';
+import { Link } from 'react-router-dom';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export default function SignIn() {
    const [error, setError] = useState<string | null>(null);
@@ -48,60 +50,103 @@ export default function SignIn() {
 
    return (
       <div className="min-h-screen flex items-center justify-center">
-         <Card className="w-full max-w-sm shadow-2xl">
-            <CardHeader>
-               <CardTitle className="text-2xl">Sign in</CardTitle>
-            </CardHeader>
-            <CardContent>
-               <form
-                  noValidate
-                  onSubmit={handleSubmit(onSignIn)}
-                  className={`space-y-4 ${loading ? 'pointer-events-none opacity-65' : ''}`}
-               >
-                  <div className="space-y-2">
-                     <Label htmlFor="email">Email</Label>
-                     <Input
-                        id="email"
-                        type="email"
-                        aria-invalid={!!errors.email}
-                        {...register('email')}
-                        placeholder="you@example.com"
-                        required
-                     />
-                     {errors.email && (
+         <div className="flex flex-col items-center gap-8 mb-26">
+            <Link to="/" className="text-3xl font-semibold">
+               FOLIO
+            </Link>
+
+            <Card className="min-w-lg shadow-2xl p-10">
+               <CardHeader>
+                  <CardTitle className="text-2xl">
+                     Sign in to your account
+                  </CardTitle>
+               </CardHeader>
+               <CardContent>
+                  <form
+                     noValidate
+                     onSubmit={handleSubmit(onSignIn)}
+                     className={`space-y-4 ${loading ? 'pointer-events-none opacity-65' : ''}`}
+                  >
+                     <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                           id="email"
+                           type="email"
+                           aria-invalid={!!errors.email}
+                           {...register('email')}
+                           placeholder="you@example.com"
+                           required
+                        />
+                        {errors.email && (
+                           <p className="text-sm text-destructive">
+                              {errors.email.message}
+                           </p>
+                        )}
+                     </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <Input
+                           id="password"
+                           aria-invalid={!!errors.password}
+                           type="password"
+                           {...register('password')}
+                           placeholder="••••••••"
+                           required
+                        />
+                     </div>
+                     {errors.password && (
                         <p className="text-sm text-destructive">
-                           {errors.email.message}
+                           {errors.password.message}
                         </p>
                      )}
-                  </div>
-                  <div className="space-y-2">
-                     <Label htmlFor="password">Password</Label>
-                     <Input
-                        id="password"
-                        aria-invalid={!!errors.password}
-                        type="password"
-                        {...register('password')}
-                        placeholder="••••••••"
-                        required
-                     />
-                  </div>
-                  {errors.password && (
-                     <p className="text-sm text-destructive">
-                        {errors.password.message}
-                     </p>
-                  )}
-                  {error && <p className="text-sm text-destructive">{error}</p>}
+                     {error && (
+                        <p className="text-sm text-destructive">{error}</p>
+                     )}
 
-                  <Button
-                     type="submit"
-                     className="w-full dark:font-semibold"
-                     disabled={loading}
-                  >
-                     {loading ? 'Signing in...' : 'Sign in'}
-                  </Button>
-               </form>
-            </CardContent>
-         </Card>
+                     <div className="flex items-center justify-between gap-3 mb-6 text-muted-foreground">
+                        <div className="flex items-center gap-2 mr-4">
+                           <Checkbox
+                              // onCheckedChange={}
+                              className="border-border"
+                              id="remember-checkbox"
+                              name="remember-checkbox"
+                              checked={true}
+                           />
+
+                           <label htmlFor="remember-checkbox">
+                              Remember me
+                           </label>
+                        </div>
+
+                        <Link
+                           to="/"
+                           className="hover:text-primary hover:underline underline-offset-4"
+                        >
+                           Forgot password?
+                        </Link>
+                     </div>
+
+                     <Button
+                        type="submit"
+                        className="w-full dark:font-semibold text-[1rem]"
+                        disabled={loading}
+                     >
+                        {loading ? 'Signing in...' : 'Sign in'}
+                     </Button>
+
+                     <div className="flex justify-center gap-1">
+                        <span>Are you new?</span>
+                        <Link
+                           to="/sign-up"
+                           className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
+                        >
+                           Create an account
+                        </Link>
+                     </div>
+                  </form>
+               </CardContent>
+            </Card>
+         </div>
       </div>
    );
 }

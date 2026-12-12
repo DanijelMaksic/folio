@@ -7,6 +7,9 @@
 - Border color follows the cursor (cursor has primary color radius on hover)
 - Warning modal when user tries to navigate away from transcription panel
 - Sorting categories by most docs and most cols (in `CategorySettings.tsx`)
+- Eye button on password field disappears when clicking away
+- OAuth (Google)
+- Preselect (focus) the first field in a form (modal)
 
 ## Things to fix
 
@@ -25,3 +28,4 @@
 - Refactor sorting into separate component
 - Potentially refactor "No data" placeholder inte separate component (like in `RecentDocuments.tsx`)
 - Move all PAGE_SIZE vars to a central separate file
+- Tailwind utility for `text-[1rem]`

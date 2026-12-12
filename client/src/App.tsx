@@ -30,10 +30,12 @@ export default function App() {
    return (
       <BrowserRouter>
          <Routes>
+            <Route path="/sign-up" element={<SignUp />} />
+            <Route path="/sign-in" element={<SignIn />} />
+
             <Route element={<Layout />}>
                <Route path="/" element={<Home />} />
-               <Route path="/sign-up" element={<SignUp />} />
-               <Route path="/sign-in" element={<SignIn />} />
+
                <Route path="/verify-otp" element={<VerifyOtp />} />
 
                <Route path="/documents" element={<Documents />} />
