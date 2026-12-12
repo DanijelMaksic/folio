@@ -14,6 +14,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 export default function SignIn() {
    const [error, setError] = useState<string | null>(null);
    const [loading, setLoading] = useState(false);
+   const [rememberMe, setRememberMe] = useState(true);
    const navigate = useNavigate();
 
    const {
@@ -33,6 +34,7 @@ export default function SignIn() {
       const { data, error } = await signIn.email({
          email: values.email,
          password: values.password,
+         rememberMe,
       });
 
       setLoading(false);
@@ -106,11 +108,11 @@ export default function SignIn() {
                      <div className="flex items-center justify-between gap-3 mb-6 text-muted-foreground">
                         <div className="flex items-center gap-2 mr-4">
                            <Checkbox
-                              // onCheckedChange={}
+                              onCheckedChange={() => setRememberMe(!rememberMe)}
                               className="border-border"
                               id="remember-checkbox"
                               name="remember-checkbox"
-                              checked={true}
+                              checked={rememberMe}
                            />
 
                            <label htmlFor="remember-checkbox">

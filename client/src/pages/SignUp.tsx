@@ -46,13 +46,19 @@ export default function SignUp() {
    if (success) {
       return (
          <div className="min-h-screen flex items-center justify-center">
-            <Card className="w-full max-w-sm">
-               <CardContent className="pt-6">
-                  <p className="text-center text-muted-foreground">
-                     Check your email (spam folder) to verify your account.
-                  </p>
-               </CardContent>
-            </Card>
+            <div className="flex flex-col items-center gap-8">
+               <Link to="/" className="text-3xl font-semibold">
+                  FOLIO
+               </Link>
+
+               <Card className="min-w-lg shadow-2xl p-10">
+                  <CardContent className="pt-6">
+                     <p className="text-center text-muted-foreground">
+                        Check your email (spam folder) to verify your account.
+                     </p>
+                  </CardContent>
+               </Card>
+            </div>
          </div>
       );
    }
