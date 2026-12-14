@@ -134,24 +134,40 @@ export default function Documents() {
       });
    };
 
+   const handleClearAll = () => {
+      setInputValue('');
+      setSearchParams(
+         (prev) => {
+            const next = new URLSearchParams(prev);
+            next.delete('cat');
+            next.delete('status');
+            next.delete('search');
+            next.set('page', '1');
+            return next;
+         },
+         { replace: true },
+      );
+   };
+
+   // Debounce writes to URL
    useEffect(() => {
+      if (inputValue === search) return;
+
       const t = setTimeout(() => {
          setSearchParams(
             (prev) => {
                const next = new URLSearchParams(prev);
-               if (inputValue) {
-                  next.set('search', inputValue);
-               } else {
-                  next.delete('search');
-               }
+               if (inputValue) next.set('search', inputValue);
+               else next.delete('search');
                next.set('page', '1');
                return next;
             },
             { replace: true },
          );
       }, 300);
+
       return () => clearTimeout(t);
-   }, [inputValue]);
+   }, [inputValue, search]);
 
    const documents = data?.documents ?? [];
    const totalPages = data?.totalPages ?? 1;
@@ -240,6 +256,7 @@ export default function Documents() {
                      type="documents"
                      onModalOpen={setIsUploadOpen}
                      isSignedIn={!!user}
+                     onClearAll={handleClearAll}
                   />
                ) : (
                   <div className="mb-12">

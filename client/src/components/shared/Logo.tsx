@@ -7,7 +7,10 @@ function Logo({ type }: { type: 'large' | 'small' }) {
          to="/"
          className={`${type === 'large' ? 'text-4xl' : 'text-xl'} font-bold font-logo tracking-wide text-primary flex items-center gap-1`}
       >
-         <PenTool size={type === 'large' ? 32 : 20} />
+         <PenTool
+            size={type === 'large' ? 32 : 20}
+            strokeWidth={type === 'large' ? 1.7 : 1.9}
+         />
          FOLIO
       </Link>
    );

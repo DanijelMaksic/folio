@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { CollectionCardMini } from '@/components/collections/CollectionCardMini';
 import ModalPagination from '@/components/shared/ModalPagination';
+import NoCollections from '@/components/shared/NoCollections';
 
 const PAGE_SIZE = 9;
 
@@ -62,22 +63,11 @@ function CollectionPicker({
             </DialogHeader>
 
             {noCollections ? (
-               <span className="text-muted-foreground">
-                  You don't have any collections.{' '}
-                  <button
-                     type="button"
-                     onClick={() => {
-                        setIsCreateOpen();
-                        setTimeout(onClose, 50);
-                     }}
-                     className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
-                  >
-                     Create a collection
-                  </button>{' '}
-                  to get started.
-               </span>
+               <div className="mt-4 mb-6">
+                  <NoCollections />
+               </div>
             ) : (
-               <>
+               <div className="my-2">
                   {isLoading ? (
                      <p>Loading...</p>
                   ) : (
@@ -93,12 +83,14 @@ function CollectionPicker({
                      </ul>
                   )}
 
-                  <ModalPagination
-                     totalPages={totalPages}
-                     page={page}
-                     setPage={setPage}
-                  />
-               </>
+                  <div className="mt-4">
+                     <ModalPagination
+                        totalPages={totalPages}
+                        page={page}
+                        setPage={setPage}
+                     />
+                  </div>
+               </div>
             )}
 
             {error && <p className="text-sm text-destructive">{error}</p>}

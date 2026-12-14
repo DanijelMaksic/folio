@@ -3,6 +3,9 @@ import { useListParams } from '@/hooks/useListParams';
 import ListControls from '@/components/users/ListControls';
 import AppPagination from '@/components/shared/AppPagination';
 import { CollectionCard } from '@/components/collections/CollectionCard';
+import NoCollections from '@/components/shared/NoCollections';
+import { SearchX } from 'lucide-react';
+import NoSearchResults from '@/components/shared/NoSearchResults';
 
 const SORTS = [
    'newest',
@@ -59,11 +62,19 @@ function UserCollectionsTab({
          {isLoading ? (
             <p>Loading...</p>
          ) : !collections.length ? (
-            <p className="text-muted-foreground">
-               {search
-                  ? 'No results found for your search'
-                  : 'No collections yet'}
-            </p>
+            <div className="text-muted-foreground mt-10">
+               {search ? (
+                  <NoSearchResults>
+                     <SearchX
+                        size={90}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700 mb-1"
+                     />
+                  </NoSearchResults>
+               ) : (
+                  <NoCollections />
+               )}
+            </div>
          ) : (
             <div className="grid grid-cols-1 gap-4">
                {collections.map((collection) => (

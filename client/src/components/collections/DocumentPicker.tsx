@@ -10,8 +10,10 @@ import {
 } from '@/components/ui/dialog';
 import { DocumentCardMini } from '@/components/documents/DocumentCardMini';
 import ModalPagination from '@/components/shared/ModalPagination';
+import NoDocuments from '@/components/shared/NoDocuments';
+import { SearchX } from 'lucide-react';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 1;
 
 interface Props {
    onToggle: (id: string, wasIn: boolean) => void;
@@ -81,35 +83,30 @@ function DocumentPicker({
             </DialogHeader>
 
             {noDocuments ? (
-               <span className="text-muted-foreground">
-                  You don't have any documents.{' '}
-                  <button
-                     type="button"
-                     onClick={() => {
-                        setIsUploadOpen();
-                        setTimeout(onClose, 50);
-                     }}
-                     className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
-                  >
-                     Upload a document
-                  </button>{' '}
-                  to get started.
-               </span>
+               <div className="mt-4 mb-6">
+                  <NoDocuments />
+               </div>
             ) : (
                <>
-                  {showSearch && (
-                     <SearchBar
-                        placeholder="Search your documents..."
-                        value={search}
-                        onChange={setSearch}
-                        type="doc-picker"
-                     />
-                  )}
+                  <SearchBar
+                     placeholder="Search your documents..."
+                     value={search}
+                     onChange={setSearch}
+                     type="doc-picker"
+                  />
 
                   {isLoading ? (
                      <p>Loading...</p>
                   ) : noResults ? (
-                     <p className="text-muted-foreground">No documents found</p>
+                     <div className="flex flex-col items-center text-stone-500 mb-18 mt-8.5">
+                        {' '}
+                        <SearchX
+                           size={90}
+                           strokeWidth={1.2}
+                           className="text-stone-400 dark:text-stone-700"
+                        />
+                        <span>No results found for your search</span>
+                     </div>
                   ) : (
                      <ul className="grid grid-cols-4 gap-3 overflow-y-auto pr-1 max-h-90">
                         {documents?.map((document) => (

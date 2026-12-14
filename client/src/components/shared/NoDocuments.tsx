@@ -2,8 +2,11 @@ import { Library } from 'lucide-react';
 
 function NoDocuments() {
    return (
-      <div className="dark:text-stone-500 flex flex-col items-center">
-         <Library size={90} className="text-stone-400 dark:text-stone-700" />
+      <div className="text-stone-500 flex flex-col items-center">
+         <Library
+            size={90}
+            className="text-stone-400 dark:text-stone-700 mb-1"
+         />
 
          <span>You don't have any documents yet</span>
          <div>

@@ -91,7 +91,10 @@ function DocumentPages() {
    const search = searchParams.get('search') ?? '';
    const [inputValue, setInputValue] = useState(search);
 
+   // Debounce writes to URL
    useEffect(() => {
+      if (inputValue === search) return;
+
       const t = setTimeout(() => {
          setSearchParams(
             (prev) => {
@@ -108,7 +111,7 @@ function DocumentPages() {
          );
       }, 300);
       return () => clearTimeout(t);
-   }, [inputValue]);
+   }, [inputValue, search]);
 
    const { data: document, isLoading: isLoadingDocument } =
       trpc.documents.getById.useQuery(
@@ -255,6 +258,20 @@ function DocumentPages() {
       });
    };
 
+   const handleClearAll = () => {
+      setInputValue('');
+      setSearchParams(
+         (prev) => {
+            const next = new URLSearchParams(prev);
+            next.delete('status');
+            next.delete('search');
+            next.set('page', '1');
+            return next;
+         },
+         { replace: true },
+      );
+   };
+
    const hasActiveFilter = status !== 'all-pages' || !!search;
 
    if (isLoadingDocument) return <p>Loading...</p>;
@@ -331,6 +348,7 @@ function DocumentPages() {
                   onPageChange={handlePageChange}
                   currentPage={page}
                   onAddPages={() => setIsAddPagesOpen(true)}
+                  onClearAll={handleClearAll}
                >
                   <div className="flex items-center justify-center gap-3">
                      {showControls && (

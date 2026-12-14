@@ -5,6 +5,9 @@ import { useListParams } from '@/hooks/useListParams';
 import TranscriptionText from '@/components/documents/TranscriptionText';
 import { formatDate } from '@/lib/helpers';
 import ListControls from '@/components/users/ListControls';
+import NoTranscriptions from '@/components/shared/NoTranscriptions';
+import NoSearchResults from '@/components/shared/NoSearchResults';
+import { SearchX } from 'lucide-react';
 
 const SORTS = ['newest', 'oldest'] as const;
 
@@ -57,11 +60,20 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
          {isLoading ? (
             <p>Loading...</p>
          ) : !data?.versions.length ? (
-            <p className="text-muted-foreground">
-               {search
-                  ? 'No results found for your search'
-                  : 'No transcriptions yet'}
-            </p>
+            <div className="text-muted-foreground mt-10">
+               {search ? (
+                  <NoSearchResults>
+                     {' '}
+                     <SearchX
+                        size={90}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700 mb-1"
+                     />
+                  </NoSearchResults>
+               ) : (
+                  <NoTranscriptions />
+               )}
+            </div>
          ) : (
             <div className="flex flex-col gap-3">
                {data?.versions.map((t) => (

@@ -31,6 +31,7 @@ export interface DocumentTabsProps {
    onTabChange: (tab: string) => void;
    onAddPages: () => void;
    isMyDocument: boolean;
+   onClearAll: () => void;
 }
 
 function DocumentTabs({
@@ -49,6 +50,7 @@ function DocumentTabs({
    children,
    onAddPages,
    isMyDocument,
+   onClearAll,
 }: DocumentTabsProps) {
    return (
       <div className="">
@@ -89,6 +91,7 @@ function DocumentTabs({
                   onPageChange={onPageChange}
                   onAddPages={onAddPages}
                   isMyDocument={isMyDocument}
+                  onClearAll={onClearAll}
                />
             </TabsContent>
             <TabsContent value="about">

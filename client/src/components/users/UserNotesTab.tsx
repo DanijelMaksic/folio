@@ -3,6 +3,9 @@ import { trpc } from '@/lib/trpc';
 import { useListParams } from '@/hooks/useListParams';
 import ListControls from '@/components/users/ListControls';
 import AppPagination from '@/components/shared/AppPagination';
+import NoNotes from '@/components/shared/NoNotes';
+import { MessageSquareText, SearchX } from 'lucide-react';
+import NoSearchResults from '@/components/shared/NoSearchResults';
 
 const SORTS = ['newest', 'oldest'] as const;
 
@@ -44,9 +47,19 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
          {isLoading ? (
             <p>Loading...</p>
          ) : !notes.length ? (
-            <p className="text-muted-foreground">
-               {search ? 'No results found for your search' : 'No notes yet'}
-            </p>
+            <div className="text-muted-foreground mt-10">
+               {search ? (
+                  <NoSearchResults>
+                     <SearchX
+                        size={90}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700 mb-1"
+                     />
+                  </NoSearchResults>
+               ) : (
+                  <NoNotes />
+               )}
+            </div>
          ) : (
             <div className="flex flex-col gap-3">
                {notes.map((n) => (

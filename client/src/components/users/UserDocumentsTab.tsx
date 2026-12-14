@@ -4,6 +4,8 @@ import ListControls from '@/components/users/ListControls';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
 import NoDocuments from '@/components/shared/NoDocuments';
+import NoSearchResults from '@/components/shared/NoSearchResults';
+import { SearchX } from 'lucide-react';
 
 type DocumentSort =
    | 'newest'
@@ -63,7 +65,17 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
             <p>Loading...</p>
          ) : !documents.length ? (
             <div className="mt-10">
-               {search ? 'No results found for your search' : <NoDocuments />}
+               {search ? (
+                  <NoSearchResults>
+                     <SearchX
+                        size={90}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700 mb-1"
+                     />
+                  </NoSearchResults>
+               ) : (
+                  <NoDocuments />
+               )}
             </div>
          ) : (
             <div className="grid grid-cols-4 gap-4">

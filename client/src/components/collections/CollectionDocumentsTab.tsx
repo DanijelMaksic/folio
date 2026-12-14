@@ -1,7 +1,8 @@
 import { CollectionTabsProps } from '@/components/collections/CollectionTabs';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
-import { Layers } from 'lucide-react';
+import { ClearFilters } from '@/components/shared/ClearFilters';
+import { FunnelX, Layers, SearchX } from 'lucide-react';
 
 function CollectionDocumentsTab({
    isLoadingDocs,
@@ -13,6 +14,7 @@ function CollectionDocumentsTab({
    onPageChange,
    isEditorOrMe,
    onAddDocuments,
+   onClearAll,
 }: CollectionTabsProps) {
    return (
       <div className="space-y-4">
@@ -21,11 +23,38 @@ function CollectionDocumentsTab({
          ) : !displayedDocuments?.length ? (
             <div className="text-muted-foreground">
                {search && status !== 'all-documents' ? (
-                  'No documents match your search and filter'
+                  <div className="flex flex-col items-center mt-25 gap-2">
+                     {' '}
+                     <SearchX
+                        size={120}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700"
+                     />
+                     <div className="flex flex-col items-center">
+                        <span>No collections match this search and filter</span>
+                        <ClearFilters onClear={onClearAll} />
+                     </div>
+                  </div>
                ) : search ? (
-                  `No results found for your search`
+                  <div className="flex flex-col items-center mt-25 gap-2">
+                     {' '}
+                     <SearchX
+                        size={120}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700"
+                     />
+                     <span>No results found for your search</span>
+                  </div>
                ) : status !== 'all-documents' ? (
-                  'No documents match this filter'
+                  <div className="flex flex-col items-center mt-25 gap-2">
+                     {' '}
+                     <FunnelX
+                        size={120}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700"
+                     />
+                     <span>No collections match this filter</span>
+                  </div>
                ) : (
                   <div className="flex flex-col items-center justify-center mt-25 gap-3">
                      <Layers

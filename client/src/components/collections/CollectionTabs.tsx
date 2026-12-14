@@ -34,6 +34,7 @@ export interface CollectionTabsProps {
    children?: ReactElement;
    isEditorOrMe: boolean;
    onAddDocuments: () => void;
+   onClearAll: () => void;
 }
 
 function CollectionTabs({
@@ -48,6 +49,7 @@ function CollectionTabs({
    children,
    isEditorOrMe,
    onAddDocuments,
+   onClearAll,
 }: CollectionTabsProps) {
    return (
       <Tabs defaultValue="documents">
@@ -73,6 +75,7 @@ function CollectionTabs({
                collection={collection}
                isEditorOrMe={isEditorOrMe}
                onAddDocuments={onAddDocuments}
+               onClearAll={onClearAll}
             />
          </TabsContent>
          <TabsContent value="about">

@@ -121,6 +121,8 @@ export default function Collections() {
 
    // Debounce writes to URL
    useEffect(() => {
+      if (inputValue === search) return;
+
       const t = setTimeout(() => {
          setSearchParams(
             (prev) => {
@@ -137,7 +139,7 @@ export default function Collections() {
          );
       }, 300);
       return () => clearTimeout(t);
-   }, [inputValue]);
+   }, [inputValue, search]);
 
    const { data, isLoading } = trpc.collections.list.useQuery(
       {
@@ -153,6 +155,21 @@ export default function Collections() {
          staleTime: 1000,
       },
    );
+
+   const handleClearAll = () => {
+      setInputValue('');
+      setSearchParams(
+         (prev) => {
+            const next = new URLSearchParams(prev);
+            next.delete('cat');
+            next.delete('status');
+            next.delete('search');
+            next.set('page', '1');
+            return next;
+         },
+         { replace: true },
+      );
+   };
 
    const collections = data?.collections ?? [];
    const totalPages = data?.totalPages ?? 1;
@@ -238,6 +255,7 @@ export default function Collections() {
                      type="collections"
                      onModalOpen={setIsCreateOpen}
                      isSignedIn={!!user}
+                     onClearAll={handleClearAll}
                   />
                ) : (
                   <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">

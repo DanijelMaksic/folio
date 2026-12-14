@@ -11,7 +11,13 @@ import {
    DropdownMenuItem,
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
+import {
+   ArrowUpDown,
+   Check,
+   ChevronDown,
+   UserCheckIcon,
+   UserRoundCheck,
+} from 'lucide-react';
 import SectionHeading from '@/components/shared/SectionHeading';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
@@ -154,11 +160,14 @@ function RoleRequestsTab() {
          </div>
 
          {data.length === 0 ? (
-            <div className="rounded-lg p-10 text-center">
+            <div className="rounded-lg p-10 text-center text-stone-500 flex flex-col items-center">
+               <UserRoundCheck
+                  size={90}
+                  strokeWidth={1.4}
+                  className="text-stone-400 dark:text-stone-700 mb-1"
+               />
                <p className="font-medium">No pending requests</p>
-               <p className="mt-1 text-sm text-muted-foreground">
-                  New role requests will show up here.
-               </p>
+               <p className="">New role requests will show up here.</p>
             </div>
          ) : (
             <ul className="space-y-4 dark:bg-input/30 rounded-lg bg-background">

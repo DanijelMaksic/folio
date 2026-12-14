@@ -57,7 +57,6 @@ function CollectionDetails() {
    const [deleteError, setDeleteError] = useState('');
    const [isEditOpen, setIsEditOpen] = useState(false);
    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-   const [selectedIds, setSelectedIds] = useState<string[]>([]);
    const [isPickerOpen, setIsPickerOpen] = useState(false);
    const [collectionError, setCollectionError] = useState('');
    const [isUploadOpen, setIsUploadOpen] = useState(false);
@@ -111,6 +110,20 @@ function CollectionDetails() {
          next.set('page', '1');
          return next;
       });
+   };
+
+   const handleClearAll = () => {
+      setSearch('');
+      setSearchParams(
+         (prev) => {
+            const next = new URLSearchParams(prev);
+            next.delete('status');
+            next.delete('search');
+            next.set('page', '1');
+            return next;
+         },
+         { replace: true },
+      );
    };
 
    const { data, isLoading: isLoadingDocs } = trpc.documents.list.useQuery(
@@ -234,6 +247,7 @@ function CollectionDetails() {
                onPageChange={setPage}
                isEditorOrMe={isEditorOrMe}
                onAddDocuments={() => setIsPickerOpen(true)}
+               onClearAll={handleClearAll}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
                   {showControls && (

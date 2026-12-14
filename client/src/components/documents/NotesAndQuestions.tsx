@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useSearchParams } from 'react-router-dom';
 import SectionHeading from '@/components/shared/SectionHeading';
+import NoNotes from '@/components/shared/NoNotes';
 
 const PAGE_SIZE = 10;
 
@@ -237,9 +238,9 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
             ) : data?.notes.length ? (
                data.notes.map((n) => <Note key={n.id} note={n} />)
             ) : (
-               <p className="text-center text-muted-foreground">
-                  Nobody has written a note for this page yet
-               </p>
+               <div className="text-center text-muted-foreground">
+                  <NoNotes type="doc-page" />
+               </div>
             )}
          </div>
 

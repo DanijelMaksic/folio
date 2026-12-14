@@ -10,6 +10,7 @@
 - Eye button on password field disappears when clicking away
 - OAuth (Google)
 - Preselect (focus) the first field in a form (modal)
+- Add edit and delete to notes in `UserNotes.tsx`
 
 ## Things to fix
 
@@ -18,6 +19,7 @@
 - When navigating, scroll position is saved
 - Error message styles in dark mode
 - When adding category that already exists, unfriendly UX error appears
+- Reject role request button style in dark mode
 
 ## Things to refactor
 

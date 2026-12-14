@@ -1,6 +1,7 @@
+import { ClearFilters } from '@/components/shared/ClearFilters';
 import { CollectionStatusType } from '@/pages/Collections';
 import { DocumentStatusType } from '@/pages/Documents';
-import { Layers, Library } from 'lucide-react';
+import { FunnelX, Layers, Library, SearchX, Tags } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
    onModalOpen: (arg: boolean) => void;
    isSignedIn: boolean;
    type: 'documents' | 'collections';
+   onClearAll: () => void;
 }
 
 function NoResultsMessage({
@@ -19,38 +21,91 @@ function NoResultsMessage({
    onModalOpen,
    isSignedIn,
    type,
+   onClearAll,
 }: Props) {
    return (
       <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
          {search && category !== '' && status !== `all-${type}` ? (
-            <NoResults
-               message={`No ${type} match your search, category and filter`}
-               type={type}
-            />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               <SearchX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <div className="flex flex-col items-center">
+                  <span>No {type} match your search, category and filter</span>
+                  <ClearFilters onClear={onClearAll} />
+               </div>
+            </div>
          ) : search && category !== '' ? (
-            <NoResults
-               message={`No ${type} match this search and category`}
-               type={type}
-            />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               {' '}
+               <SearchX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <div className="flex flex-col items-center">
+                  <span>No {type} match this search and category</span>
+                  <ClearFilters onClear={onClearAll} />
+               </div>
+            </div>
          ) : category !== '' && status !== `all-${type}` ? (
-            <NoResults
-               message={`No ${type} match this filter and category`}
-               type={type}
-            />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               {' '}
+               <FunnelX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <div className="flex flex-col items-center">
+                  <span>No {type} match this filter and category</span>
+                  <ClearFilters onClear={onClearAll} />
+               </div>
+            </div>
          ) : search && status !== `all-${type}` ? (
-            <NoResults
-               message={`No ${type} match this search and filter`}
-               type={type}
-            />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               {' '}
+               <SearchX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <div className="flex flex-col items-center">
+                  <span>No {type} match this search and filter</span>
+                  <ClearFilters onClear={onClearAll} />
+               </div>
+            </div>
          ) : search ? (
-            <NoResults
-               message={`No results found for your search`}
-               type={type}
-            />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               {' '}
+               <SearchX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <span>No results found for your search</span>
+            </div>
          ) : status !== `all-${type}` ? (
-            <NoResults message={`No ${type} match this filter`} type={type} />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               {' '}
+               <FunnelX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <span>No {type} match this filter</span>
+            </div>
          ) : category !== '' ? (
-            <NoResults message={`No ${type} in this category`} type={type} />
+            <div className="flex flex-col items-center mt-25 gap-2">
+               {' '}
+               <Tags
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <span>No {type} in this category</span>
+            </div>
          ) : (
             <div className="flex flex-col items-center mt-25">
                {type === 'documents' && (
@@ -94,35 +149,6 @@ function NoResultsMessage({
                )}
             </div>
          )}
-      </div>
-   );
-}
-
-function NoResults({
-   message,
-   type,
-}: {
-   message: string;
-   type: 'documents' | 'collections';
-}) {
-   return (
-      <div className="flex flex-col items-center mt-25 gap-2">
-         {type === 'documents' && (
-            <Library
-               size={120}
-               className="text-stone-400 dark:text-stone-700"
-            />
-         )}
-
-         {type === 'collections' && (
-            <Layers
-               size={120}
-               strokeWidth={1}
-               className="text-stone-400 dark:text-stone-600"
-            />
-         )}
-
-         <span>{message}</span>
       </div>
    );
 }
