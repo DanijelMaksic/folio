@@ -11,7 +11,7 @@ export default function VerifyOtp() {
    const [code, setCode] = useState('');
    const [error, setError] = useState<string | null>(null);
    const [cooldown, setCooldown] = useState(0);
-   const [sending, setSending] = useState(false);
+   const [isSending, setIsSending] = useState(false);
    const navigate = useNavigate();
    const { data: session, isPending, refetch } = useSession();
 
@@ -20,9 +20,9 @@ export default function VerifyOtp() {
    }, [session, isPending]);
 
    const sendOtp = async () => {
-      setSending(true);
+      setIsSending(true);
       const { error } = await authClient.twoFactor.sendOtp();
-      setSending(false);
+      setIsSending(false);
       if (error) {
          setError(error.message ?? 'Failed to send code');
       } else {
@@ -80,7 +80,7 @@ export default function VerifyOtp() {
                      variant="outline"
                      className="w-full"
                      onClick={sendOtp}
-                     disabled={cooldown > 0 || sending}
+                     disabled={cooldown > 0 || isSending}
                   >
                      {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
                   </Button>

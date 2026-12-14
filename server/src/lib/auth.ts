@@ -1,7 +1,11 @@
 import { db } from '@/db/index.js'; // drizzle instance
 import * as schema from '@/db/schema/index.js';
 import { betterAuth } from 'better-auth/minimal';
-import { sendVerificationEmail, sendOtpEmail } from './email.js';
+import {
+   sendVerificationEmail,
+   sendOtpEmail,
+   sendPasswordResetEmail,
+} from './email.js';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { twoFactor } from 'better-auth/plugins';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
@@ -24,6 +28,18 @@ export const auth = betterAuth({
    emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, url, token }, request) => {
+         void sendPasswordResetEmail({
+            to: user.email,
+            subject: 'Reset your password',
+            url,
+         });
+      },
+      onPasswordReset: async ({ user }, request) => {
+         // your logic here
+         console.log(`Password for user ${user.email} has been reset.`);
+      },
    },
    emailVerification: {
       sendVerificationEmail: async ({ user, url }) => {

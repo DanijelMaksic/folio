@@ -11,10 +11,9 @@ import {
 import { DocumentCardMini } from '@/components/documents/DocumentCardMini';
 import ModalPagination from '@/components/shared/ModalPagination';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 8;
 
-interface DocumentPickerProps {
-   selectedIds: string[];
+interface Props {
    onToggle: (id: string, wasIn: boolean) => void;
    setIsUploadOpen: () => void;
    addToColPending: boolean;
@@ -27,7 +26,6 @@ interface DocumentPickerProps {
 
 function DocumentPicker({
    onToggle,
-   selectedIds,
    setIsUploadOpen,
    error,
    addToColPending,
@@ -35,7 +33,7 @@ function DocumentPicker({
    onClose,
    toggled,
    collectionId,
-}: DocumentPickerProps) {
+}: Props) {
    const [search, setSearch] = useState('');
    const [debouncedSearch, setDebouncedSearch] = useState('');
    const [page, setPage] = useState(1);
@@ -66,7 +64,7 @@ function DocumentPicker({
    const noResults = !isLoading && documents?.length === 0 && isSearching;
 
    // Show the search bar only when it's useful, and never hide it mid-search
-   const showSearch = search.length > 0 || totalPages > 1;
+   const showSearch = totalPages;
 
    return (
       <Dialog
@@ -75,7 +73,7 @@ function DocumentPicker({
             if (!open) onClose();
          }}
       >
-         <DialogContent className="min-w-160 max-h-160 sm:max-w-md">
+         <DialogContent className="min-w-160 max-h-160 sm:max-w-md gap-4">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
                   Manage collection documents
@@ -104,6 +102,7 @@ function DocumentPicker({
                         placeholder="Search your documents..."
                         value={search}
                         onChange={setSearch}
+                        type="doc-picker"
                      />
                   )}
 
@@ -112,7 +111,7 @@ function DocumentPicker({
                   ) : noResults ? (
                      <p className="text-muted-foreground">No documents found</p>
                   ) : (
-                     <ul className="grid grid-cols-4 gap-3 max-h-100 overflow-y-auto pr-1">
+                     <ul className="grid grid-cols-4 gap-3 overflow-y-auto pr-1 max-h-90">
                         {documents?.map((document) => (
                            <DocumentCardMini
                               key={document.id}

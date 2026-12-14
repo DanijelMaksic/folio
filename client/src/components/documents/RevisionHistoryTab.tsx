@@ -2,6 +2,7 @@ import TranscriptionText from '@/components/documents/TranscriptionText';
 import { useSession } from '@/lib/auth-client';
 import { trpc } from '@/lib/trpc';
 import { isContributor } from '@shared';
+import { FileClock, History } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
 function RevisionHistoryTab() {
@@ -49,7 +50,14 @@ function RevisionHistoryTab() {
    return (
       <ul className="mt-2 mb-12.5 space-y-2 max-h-96 overflow-y-auto">
          {!revisions?.length && (
-            <li className="text-md text-muted-foreground">No revisions yet.</li>
+            <li className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 bg-muted py-10 text-center text-[1rem] border rounded-md bg-background/50">
+               <FileClock
+                  size={90}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <span>No revisions yet</span>
+            </li>
          )}
          {revisions?.map((rev) => (
             <li

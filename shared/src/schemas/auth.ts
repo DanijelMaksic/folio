@@ -21,6 +21,13 @@ const RESERVED_USERNAMES = [
    'support',
 ];
 
+export const passwordSchema = z
+   .string()
+   .min(8, 'Password must be at least 8 characters')
+   .max(128, 'Password must be 128 characters or less')
+   .regex(/[a-zA-Z]/, 'Password must contain at least one letter')
+   .regex(/[0-9]/, 'Password must contain at least one number');
+
 // 'as const' is a const assertion that forces the compiler to infer the narrowest, most specific literal type possible for an expression rather than widening it to a general type like string or number
 export const CONTRIBUTOR_ROLES = ['contributor', 'editor', 'admin'] as const;
 
@@ -83,6 +90,17 @@ export const signInSchema = z.object({
    password: z.string().min(1, 'Password is required'),
 });
 
+export const sendResetPasswordEmailSchema = z.object({
+   email: z
+      .string('Email is required')
+      .min(1)
+      .pipe(z.email('Enter a valid email address')),
+});
+
+export const resetPasswordSchema = z.object({
+   newPassword: passwordSchema,
+});
+
 export const verifyOtpSchema = z.object({
    code: z.string().length(6, 'OTP must be 6 digits'),
 });
@@ -116,13 +134,6 @@ export const updateProfileSchema = z.object({
          'Only letters, numbers, underscores and periods',
       ),
 });
-
-export const passwordSchema = z
-   .string()
-   .min(8, 'Password must be at least 8 characters')
-   .max(128, 'Password must be 128 characters or less')
-   .regex(/[a-zA-Z]/, 'Password must contain at least one letter')
-   .regex(/[0-9]/, 'Password must contain at least one number');
 
 export const changePasswordSchema = z
    .object({
@@ -221,6 +232,10 @@ export const reviewRoleRequestSchema = z.object({
 
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type SignInInput = z.infer<typeof signInSchema>;
+export type SendResetPasswordInput = z.infer<
+   typeof sendResetPasswordEmailSchema
+>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 export type VerifyOtpInput = z.infer<typeof verifyOtpSchema>;
 export type User = z.infer<typeof userSchema>;
 export type UserRoleInput = z.infer<typeof userRoleSchema>;

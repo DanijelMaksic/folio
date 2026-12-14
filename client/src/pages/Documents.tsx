@@ -17,7 +17,6 @@ import {
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import CategorySidebar from '@/components/categories/CategorySidebar';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
-import NoResultsPlaceholder from '@/components/shared/NoResultsMessage';
 import NoResultsMessage from '@/components/shared/NoResultsMessage';
 
 export type DocumentSort =

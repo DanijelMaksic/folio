@@ -108,6 +108,7 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                      id="current-password"
                      type="password"
                      autoComplete="current-password"
+                     placeholder="••••••••"
                      aria-invalid={!!errors.currentPassword}
                      aria-describedby={
                         errors.currentPassword
@@ -132,6 +133,7 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                      id="new-password"
                      type="password"
                      autoComplete="new-password"
+                     placeholder="••••••••"
                      aria-invalid={!!errors.newPassword}
                      aria-describedby="new-password-hint"
                      {...register('newPassword')}
@@ -158,6 +160,7 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                      id="confirm-password"
                      type="password"
                      autoComplete="new-password"
+                     placeholder="••••••••"
                      aria-invalid={!!errors.confirmPassword}
                      aria-describedby={
                         errors.confirmPassword

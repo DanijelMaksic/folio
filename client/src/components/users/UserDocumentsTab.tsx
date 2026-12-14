@@ -3,6 +3,7 @@ import { useListParams } from '@/hooks/useListParams';
 import ListControls from '@/components/users/ListControls';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
+import NoDocuments from '@/components/shared/NoDocuments';
 
 type DocumentSort =
    | 'newest'
@@ -61,15 +62,13 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
          {isLoading ? (
             <p>Loading...</p>
          ) : !documents.length ? (
-            <p className="text-muted-foreground">
-               {search
-                  ? 'No results found for your search'
-                  : 'No documents yet'}
-            </p>
+            <div className="mt-10">
+               {search ? 'No results found for your search' : <NoDocuments />}
+            </div>
          ) : (
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-4 gap-4">
                {documents.map((d) => (
-                  <DocumentCard key={d.id} document={d} />
+                  <DocumentCard key={d.id} document={d} type="user-page" />
                ))}
             </div>
          )}

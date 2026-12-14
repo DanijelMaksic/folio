@@ -144,9 +144,7 @@ function AddPagesModal({ documentId, onSuccess, onClose }: AddPagesModalProps) {
                </DialogTitle>
             </DialogHeader>
 
-            <div className="space-y-2">
-               <Label>Images</Label>
-
+            <div className="mt-4">
                <input
                   ref={fileInputRef}
                   type="file"
@@ -157,7 +155,7 @@ function AddPagesModal({ documentId, onSuccess, onClose }: AddPagesModalProps) {
                />
 
                {selectedFiles.length > 0 && (
-                  <AttachmentGroup className="flex-wrap max-h-100 overflow-y-auto pr-1">
+                  <AttachmentGroup className="flex-wrap max-h-100 overflow-y-auto pr-1 mb-2 mt-[-0.7rem]">
                      {selectedFiles.map((sf, i) => (
                         <Attachment
                            key={`${sf.file.name}-${i}`}

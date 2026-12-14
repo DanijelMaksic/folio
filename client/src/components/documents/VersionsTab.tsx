@@ -1,6 +1,6 @@
 import { trpc } from '@/lib/trpc';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import {
@@ -103,9 +103,14 @@ function VersionsTab() {
                Loading...
             </p>
          ) : !versions?.length ? (
-            <p className="text-muted-foreground py-10 text-center text-[1rem] border rounded-md bg-background/50">
-               No approved versions yet.
-            </p>
+            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 py-10 text-center text-[1rem] border rounded-md bg-background/50">
+               <FileText
+                  size={90}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <span>No approved transcriptions yet</span>
+            </div>
          ) : (
             <ul className="space-y-3">
                {versions.map((v) => (

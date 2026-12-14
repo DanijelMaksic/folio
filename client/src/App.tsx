@@ -1,7 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useSession } from './lib/auth-client';
-import SignUp from './pages/SignUp';
-import SignIn from './pages/SignIn';
 import VerifyOtp from '@/pages/VerifyOtp';
 import Documents from '@/pages/Documents';
 import DocumentPages from '@/pages/DocumentPages';
@@ -17,7 +15,9 @@ import Dashboard from '@/pages/Dashboard';
 import UserPage from '@/pages/UserPage';
 import Settings from '@/pages/Settings';
 import RoleManagementPage from '@/pages/RoleManagementPage';
-import CategorySettings from './components/categories/CategorySettings';
+import CategorySettings from '@/components/categories/CategorySettings';
+import { AuthenticationPage } from '@/pages/AuthenticatonPage';
+import { ResetPassword } from '@/components/ResetPassword';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
    const { data: session, isPending } = useSession();
@@ -30,8 +30,8 @@ export default function App() {
    return (
       <BrowserRouter>
          <Routes>
-            <Route path="/sign-up" element={<SignUp />} />
-            <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/sign-in" element={<AuthenticationPage />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             <Route element={<Layout />}>
                <Route path="/" element={<Home />} />

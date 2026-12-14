@@ -4,7 +4,13 @@ import { Document } from '@shared';
 import { Check, Files } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export function DocumentCard({ document }: { document: Document }) {
+export function DocumentCard({
+   document,
+   type,
+}: {
+   document: Document;
+   type?: string;
+}) {
    const { id, title, uploaderName, coverImageUrl, pageCount, categoryName } =
       document;
 
@@ -21,7 +27,7 @@ export function DocumentCard({ document }: { document: Document }) {
       <Link
          to={`/documents/${id}`}
          data-testid="document-card"
-         className="relative flex flex-col justify-between h-90 rounded-xl px-5 py-9 group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary"
+         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5' : 'h-90 px-5 py-9'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
       >
          <span className="absolute inset-0 m-0 bg-linear-to-t from-stone-800 group-hover:from-stone-900 z-10 pointer-events-none transition duration-300 group-hover:saturate-120" />
          {coverImageUrl ? (
@@ -35,11 +41,13 @@ export function DocumentCard({ document }: { document: Document }) {
                {' '}
                <div className="flex flex-col items-center self-start ml-5 mt-3">
                   <Files
-                     size={70}
+                     size={type === 'user-page' ? 50 : 70}
                      strokeWidth={1.2}
                      className="text-stone-400 dark:text-stone-700"
                   />
-                  <span className="font-bold text-sm uppercase text-stone-500/70 dark:text-stone-600">
+                  <span
+                     className={`font-bold uppercase text-stone-500/70 dark:text-stone-600 ${type === 'user-page' ? 'text-xs' : 'text-sm'}`}
+                  >
                      No pages
                   </span>
                </div>
@@ -48,10 +56,14 @@ export function DocumentCard({ document }: { document: Document }) {
          <span />
 
          <div className="z-20 space-y-0.5">
-            <div className="space-x-1 text-sm text-stone-300/70">
+            <div
+               className={`space-x-1 text-stone-300/70 ${type === 'user-page' ? 'text-xs' : 'text-sm'}`}
+            >
                <span>{uploaderName ?? 'Deleted user'}</span>
                <span>•</span>
-               <span className="space-x-2 text-sm text-stone-300/70">
+               <span
+                  className={`space-x-2 text-stone-300/70 ${type === 'user-page' ? 'text-xs' : 'text-sm'}`}
+               >
                   {pageCount} {Number(pageCount) === 1 ? 'Page' : 'Pages'}
                </span>
                {categoryName && (
@@ -63,7 +75,7 @@ export function DocumentCard({ document }: { document: Document }) {
             </div>
 
             <h2
-               className="text-stone-50 text-xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-7 md:leading-10 mb-1"
+               className={`text-stone-50 ${type === 'user-page' ? 'text-lg leading-9.5 2xl:leading-9 lg:leading-5.5 md:leading-10' : 'text-xl leading-9.5 2xl:leading-9 lg:leading-6.5 md:leading-10'} font-medium font-title mb-1`}
                style={{ textShadow: '2px 2px 12px rgba(0, 0, 0, 1)' }}
             >
                {title.length > 40 ? `${title.slice(0, 40)}...` : title}
@@ -76,28 +88,34 @@ export function DocumentCard({ document }: { document: Document }) {
                aria-valuenow={percentComplete}
                aria-valuemin={0}
                aria-valuemax={100}
-               className="absolute bottom-0 left-0 backdrop-blur-xs right-0 h-7 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10"
+               className={`absolute bottom-0 left-0 right-0 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10 ${type === 'user-page' ? ' h-6' : ' h-7'}`}
             >
                {percentComplete === 0 ? (
-                  <p className="absolute bottom-0 left-0 right-0 py-1.5 uppercase text-stone-400 font-semibold tracking-widest text-xs ml-5">
+                  <p
+                     className={`absolute bottom-0 left-0 right-0 uppercase text-stone-400 font-semibold tracking-widest ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 py-1.5 text-xs'}`}
+                  >
                      Not started
                   </p>
                ) : (
-                  <p className="absolute bottom-0 left-0 right-0 py-1.5 uppercase text-teal-300 font-semibold tracking-widest text-xs ml-5">
+                  <p
+                     className={`absolute bottom-0 left-0 right-0 uppercase text-teal-300 font-semibold tracking-widest  ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 py-1.5  text-xs'}`}
+                  >
                      {percentComplete}% Complete
                   </p>
                )}
 
                <div
-                  className="h-full dark:bg-primary/40 bg-primary transition-all"
+                  className="h-7 dark:bg-primary/40 bg-primary transition-all"
                   style={{ width: `${percentComplete}%` }}
                />
             </div>
          ) : (
             <div
-               className={`absolute bottom-0 left-0 backdrop-blur-xs right-0 dark:bg-primary/40 bg-primary z-10 ${isComplete ? 'py-1.5' : 'py-3'} flex items-center justify-between gap-2`}
+               className={`absolute bottom-0 left-0 backdrop-blur-xs right-0 dark:bg-primary/40 bg-primary z-10 ${isComplete ? 'py-1.5' : 'py-3'} ${type === 'user-page' ? ' h-6' : ' h-7'} flex items-center justify-between gap-2`}
             >
-               <div className="flex items-center gap-2 uppercase text-teal-300 font-semibold tracking-widest text-xs ml-5">
+               <div
+                  className={`flex items-center gap-2 uppercase text-teal-300 font-semibold tracking-widest ${type === 'user-page' ? 'ml-4 text-[0.68rem]' : 'ml-5 text-xs'}`}
+               >
                   <Check size={16} />
                   Completed
                </div>

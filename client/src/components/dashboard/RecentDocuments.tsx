@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import type { DashboardOverview } from '@folio/shared';
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
-import { Files } from 'lucide-react';
+import { Files, Library } from 'lucide-react';
+import NoDocuments from '@/components/shared/NoDocuments';
 
 type Props = {
    documents: DashboardOverview['recentDocuments'];
@@ -25,11 +26,7 @@ export function RecentDocuments({ documents, isLoading }: Props) {
    }
 
    if (documents.length === 0) {
-      return (
-         <p className="rounded-lg border border-dashed p-6 text-sm text-muted-foreground">
-            You haven't uploaded any documents yet.
-         </p>
-      );
+      return <NoDocuments />;
    }
 
    return (

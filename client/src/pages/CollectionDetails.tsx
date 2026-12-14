@@ -336,7 +336,6 @@ function CollectionDetails() {
 
          {isPickerOpen && (
             <DocumentPicker
-               selectedIds={selectedIds}
                onToggle={handleToggle}
                error={collectionError}
                addToColPending={updateDocuments.isPending}

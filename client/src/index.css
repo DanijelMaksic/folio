@@ -4,6 +4,7 @@
 @import '@fontsource-variable/source-serif-4';
 @import '@fontsource-variable/source-serif-4/wght-italic.css';
 @import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/cormorant-garamond';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -52,6 +53,7 @@
    --font-heading: var(--font-sans);
    --font-sans: 'Hanken Grotesk Variable', sans-serif;
    --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+   --font-logo: 'Cormorant Garamond Variable', Georgia, serif;
 }
 
 @theme {

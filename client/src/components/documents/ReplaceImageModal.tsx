@@ -102,9 +102,7 @@ function ReplaceImageModal({
                </DialogTitle>
             </DialogHeader>
 
-            <div className="space-y-2">
-               <Label>New image</Label>
-
+            <div className="space-y-2 mt-4">
                <input
                   ref={fileInputRef}
                   type="file"
@@ -114,7 +112,10 @@ function ReplaceImageModal({
                />
 
                {selectedFile ? (
-                  <Attachment orientation="vertical">
+                  <Attachment
+                     orientation="vertical"
+                     className="flex-wrap max-h-100 overflow-y-auto pr-1 mb-2 mt-[-0.7rem]"
+                  >
                      <AttachmentMedia variant="image">
                         <img
                            src={selectedFile.previewUrl}

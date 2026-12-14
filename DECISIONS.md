@@ -721,6 +721,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - "Manage documents" feature on collection details page, where user can add or remove multiple documents from a collection
 
+- Added 'forgot password' to sign in card
+
 **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

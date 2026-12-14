@@ -99,7 +99,7 @@ export default function CategorySettings() {
          <SectionHeading title="Categories" count={categories.length} />
 
          {categories.length === 0 && (
-            <p className="text-muted-foreground">No categories yet.</p>
+            <p className="text-muted-foreground">No categories yet</p>
          )}
 
          <ul className="divide-y border rounded-md bg-background dark:bg-input/20">

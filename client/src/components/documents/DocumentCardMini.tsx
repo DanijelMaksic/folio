@@ -27,7 +27,7 @@ export function DocumentCardMini({
          type="button"
          aria-pressed={checked}
          onClick={() => onToggle(id, isInCollection)}
-         className={`relative overflow-hidden rounded-lg border transition  group text-start  ${
+         className={`relative h-54 overflow-hidden rounded-lg border transition  group text-start  ${
             checked
                ? 'bg-primary/20 dark:bg-primary/10'
                : 'dark:bg-stone-950/30'

@@ -1,6 +1,4 @@
-import { ButtonGroup } from '@/components/ui/button-group';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { SearchIcon } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 
@@ -8,16 +6,20 @@ function SearchBar({
    placeholder,
    onChange,
    value,
+   type,
 }: {
    placeholder: string;
    onChange: (value: string) => void;
    value: string;
+   type?: string;
 }) {
    return (
       <>
-         <Label htmlFor="search" className="text-stone-500">
-            <SearchIcon size={20} />
-         </Label>
+         {type === 'doc-picker' ? null : (
+            <Label htmlFor="search" className="text-stone-500">
+               <SearchIcon size={20} />
+            </Label>
+         )}
 
          <Input
             placeholder={placeholder}

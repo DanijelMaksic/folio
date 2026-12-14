@@ -121,6 +121,21 @@ export const sendRejectionEmail = ({
       <p><a href="${process.env.CLIENT_URL}/documents/${documentId}">View it here</a></p>`,
    });
 
+export const sendPasswordResetEmail = ({
+   to,
+   subject,
+   url,
+}: {
+   to: string;
+   subject: string;
+   url: string;
+}) =>
+   sendQuietly({
+      to,
+      subject,
+      html: `Click the link to reset your password: ${url}`,
+   });
+
 export const sendRoleRequestApprovedEmail = (to: string, role: string) =>
    sendQuietly({
       to,

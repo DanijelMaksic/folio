@@ -74,28 +74,16 @@ function Nav() {
             </NavigationMenuItem>
 
             {!user ? (
-               <>
-                  <NavigationMenuItem>
-                     <NavigationMenuLink
-                        className={linkStyle}
-                        render={
-                           <NavLink to="/sign-in" end={false}>
-                              Sign in
-                           </NavLink>
-                        }
-                     />
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                     <NavigationMenuLink
-                        className={linkStyle}
-                        render={
-                           <NavLink to="/sign-up" end={false}>
-                              Sign up
-                           </NavLink>
-                        }
-                     />
-                  </NavigationMenuItem>{' '}
-               </>
+               <NavigationMenuItem>
+                  <NavigationMenuLink
+                     className={linkStyle}
+                     render={
+                        <NavLink to="/sign-in" end={false}>
+                           Sign in
+                        </NavLink>
+                     }
+                  />
+               </NavigationMenuItem>
             ) : (
                <>
                   <NavigationMenuItem>

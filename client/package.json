@@ -9,6 +9,8 @@
    "dependencies": {
       "@base-ui/react": "^1.6.0",
       "@folio/shared": "*",
+      "@fontsource-variable/cormorant-garamond": "^5.3.1",
+      "@fontsource-variable/fraunces": "^5.3.2",
       "@fontsource-variable/hanken-grotesk": "^5.3.0",
       "@fontsource-variable/source-serif-4": "^5.3.1",
       "@hookform/resolvers": "^3.10.0",

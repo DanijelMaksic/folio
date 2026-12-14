@@ -44,7 +44,7 @@ function NoResultsMessage({
             />
          ) : search ? (
             <NoResults
-               message={`No results found for this search`}
+               message={`No results found for your search`}
                type={type}
             />
          ) : status !== `all-${type}` ? (
