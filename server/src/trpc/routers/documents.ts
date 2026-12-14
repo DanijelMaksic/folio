@@ -192,12 +192,12 @@ export const documentsRouter = router({
                asc(documents.id),
             ],
             'most-completed': [
-               desc(completionSql),
+               sql`${completionSql} DESC NULLS LAST`,
                desc(documents.createdAt),
                desc(documents.id),
             ],
             'least-completed': [
-               asc(completionSql),
+               sql`${completionSql} ASC NULLS LAST`,
                desc(documents.createdAt),
                desc(documents.id),
             ],
@@ -224,9 +224,19 @@ export const documentsRouter = router({
                  contentMatch, // or() ignores undefined
               )
             : undefined;
-         // processing/failed ones (so they can follow progress or delete)
 
          const ready = eq(documents.status, 'ready');
+
+         const inProgressFilter =
+            input.status === 'all-documents' &&
+            (input.sort === 'most-completed' ||
+               input.sort === 'least-completed')
+               ? and(
+                    ready,
+                    sql`${transcribedCountSql} > 0`,
+                    sql`${transcribedCountSql} < ${pageCountSql}`,
+                 )
+               : undefined;
 
          const transcribedFilter =
             input.status === 'completed'
@@ -244,20 +254,11 @@ export const documentsRouter = router({
                    ? and(ready, sql`${transcribedCountSql} = 0`)
                    : undefined;
 
-         const inProgressFilter =
-            input.sort === 'most-completed' || input.sort === 'least-completed'
-               ? and(
-                    eq(documents.status, 'ready'),
-                    sql`${transcribedCountSql} > 0`,
-                    sql`${transcribedCountSql} < ${pageCountSql}`,
-                 )
-               : undefined;
-
          const where = and(
             documentVisibility(ctx.user),
             searchFilter,
-            transcribedFilter,
             inProgressFilter,
+            transcribedFilter,
             input.categoryId
                ? eq(documents.categoryId, input.categoryId)
                : undefined,

@@ -35,6 +35,7 @@ export interface CollectionTabsProps {
    isEditorOrMe: boolean;
    onAddDocuments: () => void;
    onClearAll: () => void;
+   isProgressSort: boolean;
 }
 
 function CollectionTabs({
@@ -50,6 +51,7 @@ function CollectionTabs({
    isEditorOrMe,
    onAddDocuments,
    onClearAll,
+   isProgressSort,
 }: CollectionTabsProps) {
    return (
       <Tabs defaultValue="documents">
@@ -76,6 +78,7 @@ function CollectionTabs({
                isEditorOrMe={isEditorOrMe}
                onAddDocuments={onAddDocuments}
                onClearAll={onClearAll}
+               isProgressSort={isProgressSort}
             />
          </TabsContent>
          <TabsContent value="about">

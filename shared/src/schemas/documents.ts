@@ -36,8 +36,8 @@ export const listDocumentsSchema = z.object({
    limit: z.number().int().min(1).max(100).default(20),
    search: z.string().optional(),
    status: z
-      .enum(['all-documents', 'completed', 'in-progress', 'not-started'])
-      .optional(),
+      .enum(['all-documents', 'not-started', 'in-progress', 'completed'])
+      .default('all-documents'),
    sort: z
       .enum([
          'newest',

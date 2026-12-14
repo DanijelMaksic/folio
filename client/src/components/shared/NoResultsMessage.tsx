@@ -12,6 +12,7 @@ interface Props {
    isSignedIn: boolean;
    type: 'documents' | 'collections';
    onClearAll: () => void;
+   isProgressSort: boolean;
 }
 
 function NoResultsMessage({
@@ -22,6 +23,7 @@ function NoResultsMessage({
    isSignedIn,
    type,
    onClearAll,
+   isProgressSort,
 }: Props) {
    return (
       <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
@@ -105,6 +107,15 @@ function NoResultsMessage({
                   className="text-stone-400 dark:text-stone-700"
                />
                <span>No {type} in this category</span>
+            </div>
+         ) : isProgressSort ? (
+            <div className="flex flex-col items-center mt-25 gap-2">
+               <FunnelX
+                  size={120}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <span>No {type} in progress</span>
             </div>
          ) : (
             <div className="flex flex-col items-center mt-25">

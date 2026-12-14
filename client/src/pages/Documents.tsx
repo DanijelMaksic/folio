@@ -171,6 +171,8 @@ export default function Documents() {
 
    const documents = data?.documents ?? [];
    const totalPages = data?.totalPages ?? 1;
+   const isProgressSort =
+      sort === 'most-completed' || sort === 'least-completed';
 
    return (
       <div className="py-6 px-20">
@@ -257,6 +259,7 @@ export default function Documents() {
                      onModalOpen={setIsUploadOpen}
                      isSignedIn={!!user}
                      onClearAll={handleClearAll}
+                     isProgressSort={isProgressSort}
                   />
                ) : (
                   <div className="mb-12">

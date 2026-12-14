@@ -173,6 +173,8 @@ export default function Collections() {
 
    const collections = data?.collections ?? [];
    const totalPages = data?.totalPages ?? 1;
+   const isProgressSort =
+      sort === 'most-completed' || sort === 'least-completed';
 
    return (
       <div className="py-6 px-20 mb-12.5">
@@ -256,6 +258,7 @@ export default function Collections() {
                      onModalOpen={setIsCreateOpen}
                      isSignedIn={!!user}
                      onClearAll={handleClearAll}
+                     isProgressSort={isProgressSort}
                   />
                ) : (
                   <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">

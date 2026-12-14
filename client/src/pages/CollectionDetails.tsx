@@ -114,6 +114,7 @@ function CollectionDetails() {
 
    const handleClearAll = () => {
       setSearch('');
+      setDebouncedSearch('');
       setSearchParams(
          (prev) => {
             const next = new URLSearchParams(prev);
@@ -223,7 +224,11 @@ function CollectionDetails() {
       });
    };
 
-   const hasActiveFilter = status !== 'all-documents' || !!debouncedSearch;
+   const hasActiveFilter =
+      status !== 'all-documents' || !!debouncedSearch || sort !== 'newest';
+
+   const isProgressSort =
+      sort === 'most-completed' || sort === 'least-completed';
 
    if (isLoadingCollection) return <p>Loading...</p>;
 
@@ -248,56 +253,58 @@ function CollectionDetails() {
                isEditorOrMe={isEditorOrMe}
                onAddDocuments={() => setIsPickerOpen(true)}
                onClearAll={handleClearAll}
+               isProgressSort={isProgressSort}
             >
                <div className="flex items-center justify-end gap-3 mt-1 mb-4">
                   {showControls && (
-                     <SearchBar
-                        placeholder="Search documents..."
-                        value={search}
-                        onChange={setSearch}
-                     />
-                  )}
+                     <>
+                        <SearchBar
+                           placeholder="Search documents..."
+                           value={search}
+                           onChange={setSearch}
+                        />
 
-                  {showControls && (
-                     <DocTranscribedFilter
-                        onSetStatus={handleSetStatus}
-                        status={status}
-                     />
-                  )}
+                        <DocTranscribedFilter
+                           onSetStatus={handleSetStatus}
+                           status={status}
+                        />
 
-                  {showControls && (
-                     <div className="flex items-center gap-2.5">
-                        <span className="pl-3">
-                           <ArrowUpDown className="text-stone-500" size={20} />
-                        </span>
+                        <div className="flex items-center gap-2.5">
+                           <span className="pl-3">
+                              <ArrowUpDown
+                                 className="text-stone-500"
+                                 size={20}
+                              />
+                           </span>
 
-                        <DropdownMenu modal={false}>
-                           <DropdownMenuTrigger
-                              render={
-                                 <Button
-                                    variant="outline"
-                                    className="justify-between min-w-41"
-                                 >
-                                    {SORT_LABELS[sort]}
-                                    <ChevronDown className="size-4 text-muted-foreground" />
-                                 </Button>
-                              }
-                           />
-                           <DropdownMenuContent align="end">
-                              {SORTS.map((s) => (
-                                 <DropdownMenuItem
-                                    key={s}
-                                    onClick={() => handleSetSort(s)}
-                                 >
-                                    {SORT_LABELS[s]}
-                                    {s === sort && (
-                                       <Check className="ml-auto size-4" />
-                                    )}
-                                 </DropdownMenuItem>
-                              ))}
-                           </DropdownMenuContent>
-                        </DropdownMenu>
-                     </div>
+                           <DropdownMenu modal={false}>
+                              <DropdownMenuTrigger
+                                 render={
+                                    <Button
+                                       variant="outline"
+                                       className="justify-between min-w-41"
+                                    >
+                                       {SORT_LABELS[sort]}
+                                       <ChevronDown className="size-4 text-muted-foreground" />
+                                    </Button>
+                                 }
+                              />
+                              <DropdownMenuContent align="end">
+                                 {SORTS.map((s) => (
+                                    <DropdownMenuItem
+                                       key={s}
+                                       onClick={() => handleSetSort(s)}
+                                    >
+                                       {SORT_LABELS[s]}
+                                       {s === sort && (
+                                          <Check className="ml-auto size-4" />
+                                       )}
+                                    </DropdownMenuItem>
+                                 ))}
+                              </DropdownMenuContent>
+                           </DropdownMenu>
+                        </div>
+                     </>
                   )}
 
                   <ActionsMenu

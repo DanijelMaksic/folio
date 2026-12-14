@@ -15,6 +15,7 @@ function CollectionDocumentsTab({
    isEditorOrMe,
    onAddDocuments,
    onClearAll,
+   isProgressSort,
 }: CollectionTabsProps) {
    return (
       <div className="space-y-4">
@@ -31,7 +32,7 @@ function CollectionDocumentsTab({
                         className="text-stone-400 dark:text-stone-700"
                      />
                      <div className="flex flex-col items-center">
-                        <span>No collections match this search and filter</span>
+                        <span>No documents match this search and filter</span>
                         <ClearFilters onClear={onClearAll} />
                      </div>
                   </div>
@@ -45,15 +46,14 @@ function CollectionDocumentsTab({
                      />
                      <span>No results found for your search</span>
                   </div>
-               ) : status !== 'all-documents' ? (
+               ) : isProgressSort ? (
                   <div className="flex flex-col items-center mt-25 gap-2">
-                     {' '}
                      <FunnelX
                         size={120}
                         strokeWidth={1.2}
                         className="text-stone-400 dark:text-stone-700"
                      />
-                     <span>No collections match this filter</span>
+                     <span>No documents in progress</span>
                   </div>
                ) : (
                   <div className="flex flex-col items-center justify-center mt-25 gap-3">
@@ -73,7 +73,7 @@ function CollectionDocumentsTab({
                                  onClick={onAddDocuments}
                                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
                               >
-                                 Save a document
+                                 Add a document
                               </button>
                               <span> to see it here</span>
                            </div>
