@@ -269,7 +269,7 @@ function TranscriptionPanel({
             )}
 
          {preview ? (
-            <div className="relative flex-1 min-h-90 border rounded-md bg-background/50!">
+            <div className="relative flex-1 min-h-90 border border-stone-200 dark:border-stone-600/50 rounded-md bg-background/50!">
                <div className="absolute inset-0 overflow-y-auto px-6 py-3">
                   <TranscriptionText
                      className="text-[1rem] leading-7 font-serif"

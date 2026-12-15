@@ -10,7 +10,6 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { rejectRoleRequestFormSchema, RejectRoleRequestInput } from '@shared';
 
@@ -74,9 +73,8 @@ function RejectRoleRequestModal({
                noValidate
             >
                <div className="space-y-2">
-                  <Label htmlFor="reject-reason">Reason (optional)</Label>
                   <Textarea
-                     id="reject-reason"
+                     placeholder="Rejection reason..."
                      rows={4}
                      aria-invalid={!!errors.reason}
                      {...register('reason')}
@@ -111,6 +109,7 @@ function RejectRoleRequestModal({
                      type="submit"
                      variant="destructive"
                      disabled={isPending}
+                     className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                   >
                      {isPending ? 'Rejecting...' : 'Reject request'}
                   </Button>

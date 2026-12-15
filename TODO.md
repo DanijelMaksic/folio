@@ -11,6 +11,7 @@
 - OAuth (Google)
 - Preselect (focus) the first field in a form (modal)
 - Add edit and delete to notes in `UserNotes.tsx`
+- Add confirmation modal for approving role requests
 
 ## Things to fix
 

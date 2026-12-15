@@ -88,7 +88,7 @@ export function DocumentCard({
                aria-valuenow={percentComplete}
                aria-valuemin={0}
                aria-valuemax={100}
-               className={`absolute bottom-0 left-0 right-0 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10 ${type === 'user-page' ? ' h-6' : ' h-7'}`}
+               className={`absolute bottom-0 left-0 backdrop-blur-lg right-0 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10 ${type === 'user-page' ? ' h-6' : ' h-7'}`}
             >
                {percentComplete === 0 ? (
                   <p

@@ -36,7 +36,7 @@ function ReviewPage() {
    if (isLoading) return <div>Loading...</div>;
 
    return (
-      <div className="max-w-full mx-auto py-6 px-12 space-y-3">
+      <div className="max-w-full mx-auto py-6 px-12 space-y-3 mb-12.5">
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">{page?.title}</h1>
 
@@ -44,10 +44,10 @@ function ReviewPage() {
                Submitted by{' '}
                {submittedTranscription ? (
                   <Link
-                     className="font-medium text-foreground hover:underline"
+                     className="font-medium text-foreground hover:underline underline-offset-4 hover:text-primary"
                      to={`/users/${submittedTranscription.user?.username}`}
                   >
-                     {submittedTranscription.user?.username}
+                     {submittedTranscription.user?.name}
                   </Link>
                ) : (
                   <span>Deleted user</span>

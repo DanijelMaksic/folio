@@ -50,7 +50,7 @@ function RevisionHistoryTab() {
    return (
       <ul className="mt-2 mb-12.5 space-y-2 max-h-96 overflow-y-auto">
          {!revisions?.length && (
-            <li className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 bg-muted py-10 text-center text-[1rem] border rounded-md bg-background/50">
+            <li className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 bg-muted py-10 text-center text-[1rem] border rounded-md">
                <FileClock
                   size={90}
                   strokeWidth={1.2}

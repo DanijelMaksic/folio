@@ -167,7 +167,7 @@ function RoleRequestsTab() {
                   className="text-stone-400 dark:text-stone-700 mb-1"
                />
                <p className="font-medium">No pending requests</p>
-               <p className="">New role requests will show up here.</p>
+               <p className="">New role requests will show up here</p>
             </div>
          ) : (
             <ul className="space-y-4 dark:bg-input/30 rounded-lg bg-background">
@@ -235,12 +235,13 @@ function RoleRequestsTab() {
 
                         <div className="flex justify-end gap-2">
                            <Button
-                              variant="outline"
+                              variant="destructive"
                               disabled={busy}
                               onClick={() => {
                                  setRejectError('');
                                  setRejectingId(request.id);
                               }}
+                              className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                            >
                               Reject
                            </Button>

@@ -3,8 +3,7 @@ import { trpc } from '../lib/trpc';
 import { useSession } from '../lib/auth-client';
 import { isEditor } from '@folio/shared';
 import QueueItem from '@/pages/QueueItem';
-import { useState } from 'react';
-import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, ClipboardCheck } from 'lucide-react';
 import {
    DropdownMenu,
    DropdownMenuContent,
@@ -59,9 +58,15 @@ export default function ReviewQueue() {
       return (
          <div className="max-w-3xl mx-auto py-8 px-2">
             <h1 className="text-2xl font-semibold mb-4">Review Queue</h1>
-            <p className="text-muted-foreground">
-               No transcriptions pending review.
-            </p>
+
+            <div className="text-stone-500 flex flex-col items-center border rounded-md py-10 bg-muted dark:border-none">
+               <ClipboardCheck
+                  size={90}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700 mb-1"
+               />
+               <span>No transcriptions awaiting review</span>
+            </div>
          </div>
       );
    }

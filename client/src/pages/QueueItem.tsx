@@ -50,7 +50,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
             </CardTitle>
          </CardHeader>
          <CardContent className="flex items-center justify-between">
-            <div className="flex items-center flex-col gap-0.5 text-sm text-muted-foreground">
+            <div className="flex flex-col gap-0.5 text-sm text-muted-foreground">
                <p>
                   Contributor:{' '}
                   <Link

@@ -10,17 +10,20 @@ import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import TranscriptionText from '@/components/documents/TranscriptionText';
+import { useState } from 'react';
+import ApproveModal from '@/components/documents/ApproveModal';
+import RejectTranscriptionModal from '@/components/documents/RejectTranscriptionModal';
 
 function ReviewPanel({
    submittedTranscription,
 }: {
    submittedTranscription: SubmittedTranscription;
 }) {
+   const [isApproveOpen, setIsApproveOpen] = useState(false);
+   const [isRejectOpen, setIsRejectOpen] = useState(false);
    const navigate = useNavigate();
 
    const {
-      register,
-      handleSubmit,
       setError,
       watch,
       formState: { errors },
@@ -28,8 +31,6 @@ function ReviewPanel({
       resolver: zodResolver(rejectFormSchema),
       defaultValues: { reason: '' },
    });
-
-   const reasonLength = watch('reason').length;
 
    const approveMutation = trpc.transcriptions.approve.useMutation({
       onSuccess: () => navigate('/review'),
@@ -47,20 +48,47 @@ function ReviewPanel({
       approveMutation.mutate({
          transcriptionId: submittedTranscription.id,
       });
+      setIsApproveOpen(false);
    }
 
-   function onReject({ reason }: RejectFormInput) {
+   function handleReject({ reason }: RejectFormInput) {
       rejectMutation.mutate({
          transcriptionId: submittedTranscription.id,
          reason,
       });
+      // setIsRejectOpen(false);
    }
 
    return (
-      <div className="border rounded-lg p-4 space-y-4">
-         <h2 className="font-semibold">Review Transcription</h2>
+      <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto rounded-md shadow-lg bg-background dark:bg-input/30 px-6 py-4">
+         <div className="flex shrink-0 items-center justify-between gap-6 border-b pb-3">
+            <h2 className="font-semibold text-lg ">Review Transcription</h2>
 
-         <div className="rounded bg-muted p-3 text-[1rem] whitespace-pre-wrap">
+            <div className="flex items-center gap-3">
+               <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => setIsRejectOpen(true)}
+                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
+               >
+                  Reject
+               </Button>
+
+               <Button
+                  onClick={() => setIsApproveOpen(true)}
+                  type="button"
+                  className="dark:font-semibold"
+               >
+                  Approve
+               </Button>
+            </div>
+
+            {errors.root && (
+               <p className="text-sm text-destructive">{errors.root.message}</p>
+            )}
+         </div>
+
+         <div className="rounded text-[1rem] whitespace-pre-wrap">
             {submittedTranscription.content === '' ? (
                <span className="text-muted-foreground">This page is blank</span>
             ) : (
@@ -71,44 +99,23 @@ function ReviewPanel({
             )}
          </div>
 
-         <Button
-            onClick={handleApprove}
-            disabled={busy}
-            className="dark:font-semibold"
-         >
-            {approveMutation.isPending ? 'Approving...' : 'Approve'}
-         </Button>
-         {errors.root && (
-            <p className="text-sm text-destructive">{errors.root.message}</p>
+         {isApproveOpen && (
+            <ApproveModal
+               onApprove={handleApprove}
+               busy={busy}
+               onClose={() => setIsApproveOpen(false)}
+               isPending={approveMutation.isPending}
+            />
          )}
 
-         <form
-            onSubmit={handleSubmit(onReject)}
-            className={`space-y-4 ${rejectMutation.isPending ? 'pointer-events-none opacity-65' : ''}`}
-            noValidate
-         >
-            <Textarea
-               placeholder="Rejection reason..."
-               rows={4}
-               aria-invalid={!!errors.reason}
-               {...register('reason')}
-               className="max-h-66 overflow-y-auto wrap-anywhere"
+         {isRejectOpen && (
+            <RejectTranscriptionModal
+               onReject={handleReject}
+               busy={busy}
+               onClose={() => setIsRejectOpen(false)}
+               isPending={rejectMutation.isPending}
             />
-            <div className="flex justify-between text-sm">
-               <p className="text-destructive">{errors?.reason?.message}</p>
-
-               {reasonLength > 900 && (
-                  <span
-                     className={`${reasonLength! <= 1000 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
-                  >
-                     {reasonLength}/1000
-                  </span>
-               )}
-            </div>
-            <Button type="submit" variant="destructive" disabled={busy}>
-               {rejectMutation.isPending ? 'Rejecting...' : 'Reject'}
-            </Button>
-         </form>
+         )}
       </div>
    );
 }
