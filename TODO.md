@@ -20,6 +20,7 @@
 - Error message styles in dark mode
 - When adding category that already exists, unfriendly UX error appears
 - Reject role request button style in dark mode
+- Disable filters when there is just one doc/col
 
 ## Things to refactor
 

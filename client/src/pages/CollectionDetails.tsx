@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import { DocumentStatusType } from '@/pages/Documents';
 import DocumentPicker from '@/components/collections/DocumentPicker';
+import UploadDocumentModal from '@/pages/UploadDocumentModal';
 
 type DocumentSort =
    | 'newest'
@@ -224,6 +225,10 @@ function CollectionDetails() {
       });
    };
 
+   const handleClosePicker = () => {
+      setIsPickerOpen(false);
+   };
+
    const hasActiveFilter =
       status !== 'all-documents' || !!debouncedSearch || sort !== 'newest';
 
@@ -361,10 +366,20 @@ function CollectionDetails() {
                error={collectionError}
                addToColPending={updateDocuments.isPending}
                onSave={handleSave}
-               setIsUploadOpen={() => setIsUploadOpen(true)}
+               onOpenUploadModal={() => {
+                  setIsUploadOpen(true);
+                  setTimeout(handleClosePicker, 50);
+               }}
                onClose={handleClose}
                collectionId={collectionId}
                toggled={toggled}
+            />
+         )}
+
+         {isUploadOpen && (
+            <UploadDocumentModal
+               onClose={() => setIsUploadOpen(false)}
+               isLoading={isLoadingDocs}
             />
          )}
       </div>

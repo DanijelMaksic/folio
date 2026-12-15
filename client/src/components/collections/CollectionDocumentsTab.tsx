@@ -46,6 +46,16 @@ function CollectionDocumentsTab({
                      />
                      <span>No results found for your search</span>
                   </div>
+               ) : status !== `all-documents` ? (
+                  <div className="flex flex-col items-center mt-25 gap-2">
+                     {' '}
+                     <FunnelX
+                        size={120}
+                        strokeWidth={1.2}
+                        className="text-stone-400 dark:text-stone-700"
+                     />
+                     <span>No documents match this filter</span>
+                  </div>
                ) : isProgressSort ? (
                   <div className="flex flex-col items-center mt-25 gap-2">
                      <FunnelX

@@ -12,7 +12,7 @@ function NoNotes({ type }: { type?: string }) {
          <span>
             {type === 'doc-page'
                ? 'Nobody has written a note for this page yet'
-               : "You haven't wrote any notes yet"}
+               : "You haven't written any notes yet"}
          </span>
       </div>
    );

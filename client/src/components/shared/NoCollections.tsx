@@ -1,6 +1,10 @@
 import { Layers } from 'lucide-react';
 
-function NoCollections() {
+function NoCollections({
+   onOpenCreateCollection,
+}: {
+   onOpenCreateCollection: () => void;
+}) {
    return (
       <div className="text-stone-500 flex flex-col items-center">
          <Layers
@@ -13,10 +17,7 @@ function NoCollections() {
          <div>
             <button
                type="button"
-               onClick={() => {
-                  // setIsUploadOpen();
-                  // setTimeout(onClose, 50);
-               }}
+               onClick={onOpenCreateCollection}
                className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
             >
                Create a collection

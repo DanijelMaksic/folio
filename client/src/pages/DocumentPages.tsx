@@ -57,7 +57,7 @@ function DocumentPages() {
    const [isEditOpen, setIsEditOpen] = useState(false);
    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
    const [isAddPagesOpen, setIsAddPagesOpen] = useState(false);
-   const [isCollectionOpen, setIsCollectionOpen] = useState(false);
+   const [isPickerOpen, setIsPickerOpen] = useState(false);
    const [isCreateOpen, setIsCreateOpen] = useState(false);
 
    const [deleteError, setDeleteError] = useState('');
@@ -189,7 +189,7 @@ function DocumentPages() {
          utils.documents.list.invalidate({
             collectionId: document?.collectionId!,
          });
-         setIsCollectionOpen(false);
+         setIsPickerOpen(false);
       },
       onError: (err: TRPCClientErrorLike<AppRouter>) => {
          setCollectionError(err.message);
@@ -198,7 +198,7 @@ function DocumentPages() {
 
    const handleCollectionOpen = () => {
       setSelectedCollectionId(document?.collectionId ?? null);
-      setIsCollectionOpen(true);
+      setIsPickerOpen(true);
    };
 
    const handleDelete = () => {
@@ -270,6 +270,10 @@ function DocumentPages() {
          },
          { replace: true },
       );
+   };
+
+   const handleClosePicker = () => {
+      setIsPickerOpen(false);
    };
 
    const hasActiveFilter = status !== 'all-pages' || !!search;
@@ -469,16 +473,19 @@ function DocumentPages() {
             />
          )}
 
-         {isCollectionOpen && (
+         {isPickerOpen && (
             <CollectionPicker
                selectedId={selectedCollectionId}
                error={collectionError}
                addToColPending={addToCollection.isPending}
                onSelect={setSelectedCollectionId}
                onSave={handleAddToCollection}
-               setIsCreateOpen={() => setIsCreateOpen(true)}
+               onOpenCreateCollection={() => {
+                  setIsCreateOpen(true);
+                  setTimeout(handleClosePicker, 50);
+               }}
                onClose={() => {
-                  setIsCollectionOpen(false);
+                  setIsPickerOpen(false);
                   setCollectionError('');
                }}
             />

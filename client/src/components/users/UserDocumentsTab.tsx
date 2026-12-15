@@ -6,6 +6,8 @@ import AppPagination from '@/components/shared/AppPagination';
 import NoDocuments from '@/components/shared/NoDocuments';
 import NoSearchResults from '@/components/shared/NoSearchResults';
 import { SearchX } from 'lucide-react';
+import UploadDocumentModal from '@/pages/UploadDocumentModal';
+import { useState } from 'react';
 
 type DocumentSort =
    | 'newest'
@@ -35,6 +37,8 @@ const OPTIONS = [
 function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
    const { page, search, sort, input, setInput, setPage, setSort } =
       useListParams<Sort>(SORTS, 'newest');
+
+   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
    const { data, isLoading } = trpc.documents.list.useQuery(
       { userId, page, limit: 12, search: search || undefined, sort },
@@ -74,7 +78,9 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
                      />
                   </NoSearchResults>
                ) : (
-                  <NoDocuments />
+                  <NoDocuments
+                     onOpenUploadModal={() => setIsUploadOpen(true)}
+                  />
                )}
             </div>
          ) : (
@@ -90,6 +96,13 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
             totalPages={data?.totalPages ?? 1}
             onPageChange={setPage}
          />
+
+         {isUploadOpen && (
+            <UploadDocumentModal
+               onClose={() => setIsUploadOpen(false)}
+               isLoading={isLoading}
+            />
+         )}
       </>
    );
 }

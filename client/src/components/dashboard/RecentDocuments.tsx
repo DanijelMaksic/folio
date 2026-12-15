@@ -3,6 +3,8 @@ import type { DashboardOverview } from '@folio/shared';
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
 import { Files, Library } from 'lucide-react';
 import NoDocuments from '@/components/shared/NoDocuments';
+import UploadDocumentModal from '@/pages/UploadDocumentModal';
+import { useState } from 'react';
 
 type Props = {
    documents: DashboardOverview['recentDocuments'];
@@ -11,6 +13,8 @@ type Props = {
 
 export function RecentDocuments({ documents, isLoading }: Props) {
    const { detail } = useCloudinaryUrl();
+
+   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
    if (isLoading) {
       return (
@@ -26,7 +30,17 @@ export function RecentDocuments({ documents, isLoading }: Props) {
    }
 
    if (documents.length === 0) {
-      return <NoDocuments />;
+      return (
+         <>
+            <NoDocuments onOpenUploadModal={() => setIsUploadOpen(true)} />
+            {isUploadOpen && (
+               <UploadDocumentModal
+                  onClose={() => setIsUploadOpen(false)}
+                  isLoading={isLoading}
+               />
+            )}
+         </>
+      );
    }
 
    return (

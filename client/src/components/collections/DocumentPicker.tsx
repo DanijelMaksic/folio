@@ -13,11 +13,11 @@ import ModalPagination from '@/components/shared/ModalPagination';
 import NoDocuments from '@/components/shared/NoDocuments';
 import { SearchX } from 'lucide-react';
 
-const PAGE_SIZE = 1;
+const PAGE_SIZE = 8;
 
 interface Props {
    onToggle: (id: string, wasIn: boolean) => void;
-   setIsUploadOpen: () => void;
+   onOpenUploadModal: () => void;
    addToColPending: boolean;
    error: string | undefined;
    onSave: () => void;
@@ -28,7 +28,7 @@ interface Props {
 
 function DocumentPicker({
    onToggle,
-   setIsUploadOpen,
+   onOpenUploadModal,
    error,
    addToColPending,
    onSave,
@@ -65,9 +65,6 @@ function DocumentPicker({
    const noDocuments = !isLoading && data?.totalCount === 0 && !isSearching;
    const noResults = !isLoading && documents?.length === 0 && isSearching;
 
-   // Show the search bar only when it's useful, and never hide it mid-search
-   const showSearch = totalPages;
-
    return (
       <Dialog
          open
@@ -84,7 +81,7 @@ function DocumentPicker({
 
             {noDocuments ? (
                <div className="mt-4 mb-6">
-                  <NoDocuments />
+                  <NoDocuments onOpenUploadModal={onOpenUploadModal} />
                </div>
             ) : (
                <>

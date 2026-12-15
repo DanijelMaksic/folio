@@ -1,6 +1,6 @@
 import { Library } from 'lucide-react';
 
-function NoDocuments() {
+function NoDocuments({ onOpenUploadModal }: { onOpenUploadModal: () => void }) {
    return (
       <div className="text-stone-500 flex flex-col items-center">
          <Library
@@ -12,10 +12,7 @@ function NoDocuments() {
          <div>
             <button
                type="button"
-               onClick={() => {
-                  // setIsUploadOpen();
-                  // setTimeout(onClose, 50);
-               }}
+               onClick={onOpenUploadModal}
                className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
             >
                Upload a document

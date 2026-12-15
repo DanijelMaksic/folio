@@ -6,6 +6,8 @@ import { CollectionCard } from '@/components/collections/CollectionCard';
 import NoCollections from '@/components/shared/NoCollections';
 import { SearchX } from 'lucide-react';
 import NoSearchResults from '@/components/shared/NoSearchResults';
+import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
+import { useState } from 'react';
 
 const SORTS = [
    'newest',
@@ -33,6 +35,8 @@ function UserCollectionsTab({
 }) {
    const { page, search, sort, input, setInput, setPage, setSort } =
       useListParams<Sort>(SORTS, 'newest');
+
+   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
    const { data, isLoading } = trpc.collections.list.useQuery(
       { userId, page, limit: 10, search: search || undefined, sort },
@@ -72,7 +76,9 @@ function UserCollectionsTab({
                      />
                   </NoSearchResults>
                ) : (
-                  <NoCollections />
+                  <NoCollections
+                     onOpenCreateCollection={() => setIsCreateOpen(true)}
+                  />
                )}
             </div>
          ) : (
@@ -92,6 +98,13 @@ function UserCollectionsTab({
             totalPages={data?.totalPages ?? 1}
             onPageChange={setPage}
          />
+
+         {isCreateOpen && (
+            <CreateCollectionModal
+               onClose={() => setIsCreateOpen(false)}
+               isLoading={isLoading}
+            />
+         )}
       </>
    );
 }

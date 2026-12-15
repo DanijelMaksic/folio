@@ -18,7 +18,7 @@ interface CollectionPickerProps {
    selectedId: string | null;
    error?: string;
    onClose: () => void;
-   setIsCreateOpen: () => void;
+   onOpenCreateCollection: () => void;
    onSelect: (id: string | null) => void;
    onSave: () => void;
 }
@@ -29,7 +29,7 @@ function CollectionPicker({
    onClose,
    selectedId,
    onSelect,
-   setIsCreateOpen,
+   onOpenCreateCollection,
    onSave,
 }: CollectionPickerProps) {
    const [page, setPage] = useState(1);
@@ -64,7 +64,9 @@ function CollectionPicker({
 
             {noCollections ? (
                <div className="mt-4 mb-6">
-                  <NoCollections />
+                  <NoCollections
+                     onOpenCreateCollection={onOpenCreateCollection}
+                  />
                </div>
             ) : (
                <div className="my-2">
