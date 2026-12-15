@@ -15,7 +15,7 @@ interface Props {
    busy: boolean;
 }
 
-function ApproveModal({ onClose, onApprove, isPending, busy }: Props) {
+function ApproveRequestModal({ onClose, onApprove, isPending, busy }: Props) {
    return (
       <Dialog
          open
@@ -26,11 +26,11 @@ function ApproveModal({ onClose, onApprove, isPending, busy }: Props) {
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
-                  Are you sure you want to approve this transcription?
+                  Are you sure you want to approve this request?
                </DialogTitle>
 
                <DialogDescription>
-                  Approving this transcription will ...
+                  Approving this request will ...
                </DialogDescription>
             </DialogHeader>
 
@@ -52,4 +52,4 @@ function ApproveModal({ onClose, onApprove, isPending, busy }: Props) {
    );
 }
 
-export default ApproveModal;
+export default ApproveRequestModal;

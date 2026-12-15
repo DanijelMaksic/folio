@@ -40,13 +40,23 @@ function QueueItem({ item }: { item: QueueItemProps }) {
       <Card key={item.id} className="dark:ring-0">
          <CardHeader>
             <CardTitle className="text-lg">
-               {item.documentTitle.length > 40
-                  ? `${item.documentTitle.slice(0, 40)}...`
-                  : item.documentTitle}{' '}
+               <Link
+                  to={`/documents/${item.documentId}`}
+                  className="hover:text-primary hover:underline underline-offset-4 transition"
+               >
+                  {item.documentTitle.length > 40
+                     ? `${item.documentTitle.slice(0, 40)}...`
+                     : item.documentTitle}{' '}
+               </Link>
                -{' '}
-               {page?.title.length! > 40
-                  ? `${page?.title.slice(0, 40)}...`
-                  : page?.title}
+               <Link
+                  to={`/documents/${item.documentId}/pages/${item.pageNumber}`}
+                  className="hover:text-primary hover:underline underline-offset-4 transition"
+               >
+                  {page?.title.length! > 40
+                     ? `${page?.title.slice(0, 40)}...`
+                     : page?.title}
+               </Link>
             </CardTitle>
          </CardHeader>
          <CardContent className="flex items-center justify-between">

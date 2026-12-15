@@ -100,7 +100,7 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number];
 
-const truncate = (s: string | undefined, n = 50) =>
+export const truncate = (s: string | undefined, n = 50) =>
    s && s.length > n ? `${s.slice(0, n)}...` : s;
 
 function PageDetails() {
@@ -154,7 +154,9 @@ function PageDetails() {
       return () => window.removeEventListener('keydown', onKey);
    }, [focusMode, setFocusMode]);
 
-   const { data: doc } = trpc.documents.getById.useQuery({ id: documentId! });
+   const { data: document } = trpc.documents.getById.useQuery({
+      id: documentId!,
+   });
 
    const { data: page, isLoading } = trpc.pages.getByPageNumber.useQuery({
       documentId: documentId!,
@@ -162,8 +164,8 @@ function PageDetails() {
    });
 
    const { data: collection } = trpc.collections.getById.useQuery(
-      { id: doc?.collectionId! },
-      { enabled: !!doc?.collectionId },
+      { id: document?.collectionId! },
+      { enabled: !!document?.collectionId },
    );
 
    const { data: transcription } = trpc.transcriptions.getByPage.useQuery(
@@ -171,8 +173,8 @@ function PageDetails() {
       { enabled: canTranscribe && !!page?.id },
    );
 
-   const isMyPage = doc?.uploadedBy === user?.id;
-   const pageCount = Number(doc?.pageCount ?? 0);
+   const isMyPage = document?.uploadedBy === user?.id;
+   const pageCount = Number(document?.pageCount ?? 0);
 
    const editPage = trpc.pages.update.useMutation({
       onSuccess: () => {
@@ -259,7 +261,7 @@ function PageDetails() {
                                  <BreadcrumbLink
                                     render={
                                        <Link
-                                          to={`/collections/${doc?.collectionId}`}
+                                          to={`/collections/${document?.collectionId}`}
                                        >
                                           {truncate(collection.title)}
                                        </Link>
@@ -272,8 +274,8 @@ function PageDetails() {
                         <BreadcrumbItem>
                            <BreadcrumbLink
                               render={
-                                 <Link to={`/documents/${doc?.id}`}>
-                                    {truncate(doc?.title)}
+                                 <Link to={`/documents/${document?.id}`}>
+                                    {truncate(document?.title)}
                                  </Link>
                               }
                            />

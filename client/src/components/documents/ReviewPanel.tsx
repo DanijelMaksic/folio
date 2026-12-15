@@ -8,11 +8,10 @@ import {
 import { zodResolver } from '@/lib/zod-resolver';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import TranscriptionText from '@/components/documents/TranscriptionText';
 import { useState } from 'react';
-import ApproveModal from '@/components/documents/ApproveModal';
 import RejectTranscriptionModal from '@/components/documents/RejectTranscriptionModal';
+import ApproveTranscriptionModal from '@/components/documents/ApproveTranscriptionModal';
 
 function ReviewPanel({
    submittedTranscription,
@@ -25,7 +24,6 @@ function ReviewPanel({
 
    const {
       setError,
-      watch,
       formState: { errors },
    } = useForm<RejectFormInput>({
       resolver: zodResolver(rejectFormSchema),
@@ -56,7 +54,6 @@ function ReviewPanel({
          transcriptionId: submittedTranscription.id,
          reason,
       });
-      // setIsRejectOpen(false);
    }
 
    return (
@@ -100,7 +97,7 @@ function ReviewPanel({
          </div>
 
          {isApproveOpen && (
-            <ApproveModal
+            <ApproveTranscriptionModal
                onApprove={handleApprove}
                busy={busy}
                onClose={() => setIsApproveOpen(false)}

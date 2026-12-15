@@ -19,6 +19,7 @@ import {
    UserRoundCheck,
 } from 'lucide-react';
 import SectionHeading from '@/components/shared/SectionHeading';
+import ApproveTranscriptionModal from '@/components/documents/ApproveTranscriptionModal';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
    dateStyle: 'medium',
@@ -35,7 +36,7 @@ const SORT_LABELS: Record<RequestSort, string> = {
 };
 
 function RoleRequestsTab() {
-   const [approvingId, setApprovingId] = useState<string | null>(null);
+   const [approveId, setApproveId] = useState<string | null>(null);
    const [listError, setListError] = useState('');
    const [rejectingId, setRejectingId] = useState<string | null>(null);
    const [rejectError, setRejectError] = useState('');
@@ -58,10 +59,9 @@ function RoleRequestsTab() {
       onSuccess: () => utils.admin.listRoleRequests.invalidate(),
       onError: (err: TRPCClientErrorLike<AppRouter>) => {
          setListError(err.message);
-         // e.g. already reviewed by another admin: refresh the list
          utils.admin.listRoleRequests.invalidate();
       },
-      onSettled: () => setApprovingId(null),
+      onSettled: () => setApproveId(null),
    });
 
    const reject = trpc.admin.rejectRoleRequest.useMutation({
@@ -83,6 +83,14 @@ function RoleRequestsTab() {
          return next;
       });
    };
+
+   const handleApprove = () => {
+      if (!approveId) return;
+      setListError('');
+      approve.mutate({ id: approveId });
+   };
+
+   const busy = approve.isPending || reject.isPending;
 
    if (isLoading) {
       return (
@@ -172,8 +180,6 @@ function RoleRequestsTab() {
          ) : (
             <ul className="space-y-4 dark:bg-input/30 rounded-lg bg-background">
                {data.map((request) => {
-                  const busy = approvingId === request.id;
-
                   return (
                      <li
                         key={request.id}
@@ -246,15 +252,11 @@ function RoleRequestsTab() {
                               Reject
                            </Button>
                            <Button
-                              disabled={busy}
-                              onClick={() => {
-                                 setListError('');
-                                 setApprovingId(request.id);
-                                 approve.mutate({ id: request.id });
-                              }}
+                              disabled={approve.isPending}
+                              onClick={() => setApproveId(request.id)}
                               className="dark:font-semibold"
                            >
-                              {busy ? 'Approving...' : 'Approve'}
+                              Approve
                            </Button>
                         </div>
                      </li>
@@ -276,6 +278,15 @@ function RoleRequestsTab() {
                setRejectError('');
             }}
          />
+
+         {approveId && (
+            <ApproveTranscriptionModal
+               onApprove={handleApprove}
+               busy={busy}
+               isPending={approve.isPending}
+               onClose={() => setApproveId(null)}
+            />
+         )}
       </>
    );
 }

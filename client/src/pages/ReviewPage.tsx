@@ -5,6 +5,15 @@ import { trpc } from '@/lib/trpc';
 import { isEditor } from '@shared';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
+import {
+   Breadcrumb,
+   BreadcrumbItem,
+   BreadcrumbLink,
+   BreadcrumbList,
+   BreadcrumbPage,
+   BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { truncate } from '@/pages/PageDetails';
 
 function ReviewPage() {
    const { id: documentId, pageNumber } = useParams<{
@@ -21,6 +30,15 @@ function ReviewPage() {
       pageNumber: Number(pageNumber),
    });
 
+   const { data: document } = trpc.documents.getById.useQuery({
+      id: documentId!,
+   });
+
+   const { data: collection } = trpc.collections.getById.useQuery(
+      { id: document?.collectionId! },
+      { enabled: !!document?.collectionId },
+   );
+
    const { data: submittedTranscription } =
       trpc.transcriptions.getSubmittedByPageAndUser.useQuery(
          {
@@ -36,7 +54,41 @@ function ReviewPage() {
    if (isLoading) return <div>Loading...</div>;
 
    return (
-      <div className="max-w-full mx-auto py-6 px-12 space-y-3 mb-12.5">
+      <div className="max-w-full mx-auto py-6 px-20 space-y-3 mb-12.5">
+         <Breadcrumb>
+            <BreadcrumbList>
+               {collection && (
+                  <>
+                     <BreadcrumbItem>
+                        <BreadcrumbLink
+                           render={
+                              <Link
+                                 to={`/collections/${document?.collectionId}`}
+                              >
+                                 {truncate(collection.title)}
+                              </Link>
+                           }
+                        />
+                     </BreadcrumbItem>
+                     <BreadcrumbSeparator />
+                  </>
+               )}
+               <BreadcrumbItem>
+                  <BreadcrumbLink
+                     render={
+                        <Link to={`/documents/${document?.id}`}>
+                           {truncate(document?.title)}
+                        </Link>
+                     }
+                  />
+               </BreadcrumbItem>
+               <BreadcrumbSeparator />
+               <BreadcrumbItem>
+                  <BreadcrumbPage>{truncate(page?.title)}</BreadcrumbPage>
+               </BreadcrumbItem>
+            </BreadcrumbList>
+         </Breadcrumb>
+
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">{page?.title}</h1>
 

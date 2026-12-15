@@ -49,7 +49,10 @@ function RejectTranscriptionModal({
                <DialogTitle className="text-lg">
                   Are you sure you want to reject this transcription?
                </DialogTitle>
-               <DialogDescription>This will ... </DialogDescription>
+               <DialogDescription>
+                  This will send the transcription back to its author, who can
+                  edit and resubmit it.
+               </DialogDescription>
             </DialogHeader>
 
             <form

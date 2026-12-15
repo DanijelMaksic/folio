@@ -72,10 +72,8 @@ function RequestRoleModal({
                   Request {targetRole} access
                </DialogTitle>
                <DialogDescription>
-                  {targetRole === 'contributor'
-                     ? 'Contributors can upload documents and submit transcriptions.'
-                     : 'Editors can review transcriptions and manage any document or collection.'}{' '}
-                  Tell us why you'd like this role.
+                  Editors can review transcriptions and manage any document or
+                  collection. Tell us why you'd like this role.
                </DialogDescription>
             </DialogHeader>
 
