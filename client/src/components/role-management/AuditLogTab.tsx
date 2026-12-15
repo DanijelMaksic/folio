@@ -8,7 +8,13 @@ import {
    DropdownMenuItem,
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
+import {
+   ArrowUpDown,
+   Check,
+   ChevronDown,
+   ClipboardList,
+   ScrollText,
+} from 'lucide-react';
 import AppPagination from '@/components/shared/AppPagination';
 import RoleChangeTypeFilter from '@/components/role-management/RoleChangeTypeFilter';
 import {
@@ -98,14 +104,6 @@ function AuditLogTab() {
       );
    }
 
-   if (!data?.roleChanges) {
-      return (
-         <p className="text-sm text-destructive">
-            Could not load role changes.
-         </p>
-      );
-   }
-
    return (
       <>
          <div className="flex items-center justify-between gap-3">
@@ -154,69 +152,84 @@ function AuditLogTab() {
             </div>
          </div>
 
-         <ul className="mt-4">
-            {data.roleChanges.map((c) => (
-               <li
-                  key={c.id}
-                  className="border-t py-3 last:border-b flex items-center gap-3 justify-between"
-               >
-                  <div className="flex items-center gap-1.5">
-                     <Link
-                        to={`/users/${c.actorUsername}`}
-                        className="font-medium hover:underline underline-offset-4 text-primary"
+         {!data?.roleChanges.length ? (
+            <div className="rounded-lg p-10 text-center text-stone-500 flex flex-col items-center">
+               <ClipboardList
+                  size={90}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700 mb-1"
+               />
+               <p className="font-medium">No role changes yet</p>
+               <p className="">Promotions and demotions will appear here</p>
+            </div>
+         ) : (
+            <>
+               <ul className="mt-4">
+                  {data.roleChanges.map((c) => (
+                     <li
+                        key={c.id}
+                        className="border-t py-3 last:border-b flex items-center gap-3 justify-between"
                      >
-                        {c.actorUsername ?? 'Deleted user'}
-                     </Link>
-                     {(c.oldRole === 'contributor' && c.newRole === 'editor') ||
-                     (c.oldRole === 'editor' && c.newRole === 'admin') ? (
-                        <span>promoted</span>
-                     ) : (
-                        <span>demoted</span>
-                     )}
-                     <Link
-                        to={`/users/${c.targetUsername}`}
-                        className="font-medium hover:underline underline-offset-4 text-primary"
-                     >
-                        {c.targetUsername ?? 'Deleted user'}
-                     </Link>
-                     <span>from</span>
-                     <span className="border border-border rounded-full px-2.5">
-                        {c.oldRole}
-                     </span>
-                     <span>to </span>
-                     <span className="border border-border rounded-full px-2.5">
-                        {c.newRole}
-                     </span>
+                        <div className="flex items-center gap-1.5">
+                           <Link
+                              to={`/users/${c.actorUsername}`}
+                              className="font-medium hover:underline underline-offset-4 text-primary"
+                           >
+                              {c.actorUsername ?? 'Deleted user'}
+                           </Link>
+                           {(c.oldRole === 'contributor' &&
+                              c.newRole === 'editor') ||
+                           (c.oldRole === 'editor' && c.newRole === 'admin') ? (
+                              <span>promoted</span>
+                           ) : (
+                              <span>demoted</span>
+                           )}
+                           <Link
+                              to={`/users/${c.targetUsername}`}
+                              className="font-medium hover:underline underline-offset-4 text-primary"
+                           >
+                              {c.targetUsername ?? 'Deleted user'}
+                           </Link>
+                           <span>from</span>
+                           <span className="border border-border rounded-full px-2.5">
+                              {c.oldRole}
+                           </span>
+                           <span>to </span>
+                           <span className="border border-border rounded-full px-2.5">
+                              {c.newRole}
+                           </span>
 
-                     {c.source === 'request' && (
-                        <span className="text-sm text-muted-foreground">
-                           (via request)
-                        </span>
-                     )}
-                  </div>
+                           {c.source === 'request' && (
+                              <span className="text-sm text-muted-foreground">
+                                 (via request)
+                              </span>
+                           )}
+                        </div>
 
-                  <Tooltip>
-                     <TooltipTrigger
-                        render={
-                           <div className="flex items-center gap-3">
-                              <span>{timeAgo(c.createdAt)}</span>
-                           </div>
-                        }
-                     />
-                     <TooltipContent>
-                        <span>{formatDate(c.createdAt)}</span>
-                     </TooltipContent>
-                  </Tooltip>
-               </li>
-            ))}
-         </ul>
+                        <Tooltip>
+                           <TooltipTrigger
+                              render={
+                                 <div className="flex items-center gap-3">
+                                    <span>{timeAgo(c.createdAt)}</span>
+                                 </div>
+                              }
+                           />
+                           <TooltipContent>
+                              <span>{formatDate(c.createdAt)}</span>
+                           </TooltipContent>
+                        </Tooltip>
+                     </li>
+                  ))}
+               </ul>
 
-         {!!data.roleChanges?.length && (
-            <AppPagination
-               currentPage={page}
-               totalPages={data.totalPages ?? 1}
-               onPageChange={handlePageChange}
-            />
+               {!!data.roleChanges?.length && (
+                  <AppPagination
+                     currentPage={page}
+                     totalPages={data.totalPages ?? 1}
+                     onPageChange={handlePageChange}
+                  />
+               )}
+            </>
          )}
       </>
    );

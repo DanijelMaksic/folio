@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Link } from 'react-router-dom';
 import SectionHeading from '@/components/shared/SectionHeading';
+import { UserRoundX } from 'lucide-react';
 
 type Editor = { id: string; username: string; name: string };
 
@@ -43,7 +44,17 @@ function PromoteAdmins() {
          ></SectionHeading>
 
          {!editors?.length ? (
-            <p className="text-sm text-muted-foreground">No editors.</p>
+            <div className="rounded-lg p-10 text-center text-stone-500 flex flex-col items-center">
+               <UserRoundX
+                  size={90}
+                  strokeWidth={1.4}
+                  className="text-stone-400 dark:text-stone-700 mb-1"
+               />
+               <p className="font-medium">No editors to promote</p>
+               <p className="">
+                  Editors will appear here once they are assigned the role
+               </p>
+            </div>
          ) : (
             <ul className="divide-y rounded-md border bg-background dark:bg-input/15">
                {editors.map((e) => (
