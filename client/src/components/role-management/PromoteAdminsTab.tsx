@@ -120,9 +120,7 @@ function PromoteAdmins() {
                </DialogHeader>
 
                {promote.error && (
-                  <p className="text-sm text-destructive">
-                     {promote.error.message}
-                  </p>
+                  <p className="text-sm text-error">{promote.error.message}</p>
                )}
 
                <DialogFooter>

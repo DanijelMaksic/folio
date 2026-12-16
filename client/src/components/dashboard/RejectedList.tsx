@@ -17,9 +17,7 @@ export function RejectedList({ items }: Props) {
                      <span>
                         {item.documentTitle} · Page {item.pageNumber}
                      </span>
-                     <span className="text-destructive">
-                        Transcription rejected
-                     </span>
+                     <span className="text-error">Transcription rejected</span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">
                      {item.rejectionReason ? (

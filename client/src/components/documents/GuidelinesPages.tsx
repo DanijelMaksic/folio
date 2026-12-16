@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 
 interface Section {
    id: string;
@@ -13,28 +14,87 @@ interface GuidePage {
    sections: Section[];
 }
 
+function GuideLink({
+   guide,
+   children,
+}: {
+   guide: string;
+   children: ReactNode;
+}) {
+   const [, setSearchParams] = useSearchParams();
+
+   const handleClick = () => {
+      setSearchParams((prev) => {
+         const next = new URLSearchParams(prev);
+         next.set('guide', guide);
+         return next;
+      });
+   };
+
+   return (
+      <button
+         type="button"
+         onClick={handleClick}
+         className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
+      >
+         {children}
+      </button>
+   );
+}
+
 export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'getting-started',
       title: 'Getting started',
       sections: [
          {
-            id: 'signing-up',
-            title: 'Signing up',
+            id: 'why-transcribe',
+            title: 'Why we transcribe',
             content: (
-               <p>
-                  Once you sign up, a Transcribe tab appears above each page.
-               </p>
+               <>
+                  <p>
+                     Transcribing is making a written copy of something, such as
+                     documents like letters, journals and ledgers. The goal of
+                     transcribing is to make documents easily accessible and
+                     full-text searchable. A document having a digital
+                     transcription also means it won't get lost if something
+                     happened to the physical copy.
+                  </p>
+                  <p className="pt-3">
+                     Documents are transcribed by contributors and reviewd by
+                     editors. It takes at least one contributor to transcribe a
+                     page and at least one other editor to review and mark
+                     approve it. Review process ensures transcriptions follow
+                     the conventions and are accurate.
+                  </p>
+               </>
             ),
          },
          {
             id: 'first-transcription',
             title: 'Your first transcription',
             content: (
-               <p>
-                  Type into the text field and save your work. Every saved
-                  version is kept in the Revision history tab.
-               </p>
+               <>
+                  <p>
+                     In order to transcribe, you first need to sign up. Once you
+                     create an account a 'Transcribe' tab will appear above each
+                     page, where a transcription panel will be displayed. Type
+                     into the text field and save your work. Every saved version
+                     is kept in the 'My Revisions' tab.
+                  </p>
+                  <p className="pt-3">
+                     After you transcribe the page, you can submit it. An editor
+                     will then approve your transcription if it meets the
+                     standards (to learn more about those rules, visit the{' '}
+                     <GuideLink guide="conventions">
+                        Transcription conventions
+                     </GuideLink>{' '}
+                     page). If the transcription doesn't meet the standards, it
+                     will be rejected. You will be notified about the outcome by
+                     email and in the dashboard page. You can then revise the
+                     transcription and submit the corrected version.
+                  </p>
+               </>
             ),
          },
       ],

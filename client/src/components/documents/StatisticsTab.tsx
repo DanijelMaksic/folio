@@ -13,7 +13,7 @@ function StatisticsTab({ documentId }: { documentId: string }) {
 
    if (isPending) return <p className="text-muted-foreground">Loading...</p>;
    if (error || !stats)
-      return <p className="text-destructive">Could not load statistics.</p>;
+      return <p className="text-error">Could not load statistics.</p>;
 
    return (
       <StatsView

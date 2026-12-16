@@ -91,7 +91,7 @@ function DeleteProfileModal({ open, onOpenChange }: DeleteProfileModalProps) {
                      {...register('password')}
                   />
                   {errors.password && (
-                     <p role="alert" className="text-sm text-destructive">
+                     <p role="alert" className="text-sm text-error">
                         {errors.password.message}
                      </p>
                   )}

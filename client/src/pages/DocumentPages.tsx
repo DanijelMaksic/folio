@@ -330,7 +330,7 @@ function DocumentPages() {
          )}
 
          {document.status === 'failed' && (
-            <p className="text-destructive text-center py-12">
+            <p className="text-error text-center py-12">
                Failed to process this document. Please try uploading again.
             </p>
          )}

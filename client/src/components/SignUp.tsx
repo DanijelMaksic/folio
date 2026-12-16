@@ -81,9 +81,7 @@ export default function SignUp({
                      disabled={isPending}
                   />
                   {errors.name && (
-                     <p className="text-sm text-destructive">
-                        {errors.name.message}
-                     </p>
+                     <p className="text-sm text-error">{errors.name.message}</p>
                   )}
                </div>
                <div className="space-y-2">
@@ -97,7 +95,7 @@ export default function SignUp({
                      disabled={isPending}
                   />
                   {errors.username && (
-                     <p className="text-sm text-destructive">
+                     <p className="text-sm text-error">
                         {errors.username.message}
                      </p>
                   )}
@@ -114,7 +112,7 @@ export default function SignUp({
                      disabled={isPending}
                   />
                   {errors.email && (
-                     <p className="text-sm text-destructive">
+                     <p className="text-sm text-error">
                         {errors.email.message}
                      </p>
                   )}
@@ -131,12 +129,12 @@ export default function SignUp({
                      disabled={isPending}
                   />
                   {errors.password && (
-                     <p className="text-sm text-destructive">
+                     <p className="text-sm text-error">
                         {errors.password.message}
                      </p>
                   )}
                </div>
-               {error && <p className="text-sm text-destructive">{error}</p>}
+               {error && <p className="text-sm text-error">{error}</p>}
                <Button
                   type="submit"
                   className="w-full dark:font-semibold"

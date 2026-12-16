@@ -73,13 +73,13 @@ export function ForgotPassword({
                      required
                   />
                   {errors.email && (
-                     <p className="text-sm text-destructive">
+                     <p className="text-sm text-error">
                         {errors.email.message}
                      </p>
                   )}
                </div>
 
-               {error && <p className="text-sm text-destructive">{error}</p>}
+               {error && <p className="text-sm text-error">{error}</p>}
 
                <Button
                   type="submit"

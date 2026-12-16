@@ -94,7 +94,7 @@ export default function CategorySettings() {
             </Button>
          </div>
 
-         {error && <p className="text-sm text-destructive">{error}</p>}
+         {error && <p className="text-sm text-error">{error}</p>}
 
          <SectionHeading title="Categories" count={categories.length} />
 
@@ -196,7 +196,7 @@ export default function CategorySettings() {
                      onClick={() =>
                         toDelete && remove.mutate({ id: toDelete.id })
                      }
-                     className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
+                     className="dark:bg-destructive dark:text-error-foreground dark:hover:bg-destructive-hover"
                   >
                      {remove.isPending ? 'Deleting...' : 'Delete'}
                   </Button>

@@ -68,11 +68,11 @@ function RejectTranscriptionModal({
                   className="max-h-66 overflow-y-auto wrap-anywhere bg-background/50!"
                />
                <div className="flex justify-between text-sm">
-                  <p className="text-destructive">{errors?.reason?.message}</p>
+                  <p className="text-error">{errors?.reason?.message}</p>
 
                   {reasonLength > 900 && (
                      <span
-                        className={`${reasonLength! <= 1000 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                        className={`${reasonLength! <= 1000 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                      >
                         {reasonLength}/1000
                      </span>

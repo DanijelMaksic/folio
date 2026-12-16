@@ -107,9 +107,7 @@ function RoleRequestsTab() {
 
    if (isError || !data) {
       return (
-         <p className="text-sm text-destructive">
-            Could not load role requests.
-         </p>
+         <p className="text-sm text-error">Could not load role requests.</p>
       );
    }
 
@@ -118,7 +116,7 @@ function RoleRequestsTab() {
    return (
       <>
          {listError && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-error">
                {listError}
             </p>
          )}

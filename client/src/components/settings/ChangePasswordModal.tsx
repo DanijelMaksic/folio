@@ -120,7 +120,7 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                   {errors.currentPassword && (
                      <p
                         id="current-password-error"
-                        className="text-sm text-destructive"
+                        className="text-sm text-error"
                      >
                         {errors.currentPassword.message}
                      </p>
@@ -140,13 +140,13 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                   />
 
                   <div className="flex justify-between text-sm">
-                     <p className="text-destructive" id="new-password-hint">
+                     <p className="text-error" id="new-password-hint">
                         {errors?.newPassword?.message}
                      </p>
 
                      {newPasswordLength > 100 && (
                         <span
-                           className={`${newPasswordLength! <= 128 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${newPasswordLength! <= 128 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {newPasswordLength}/128
                         </span>
@@ -172,7 +172,7 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                   {errors.confirmPassword && (
                      <p
                         id="confirm-password-error"
-                        className="text-sm text-destructive"
+                        className="text-sm text-error"
                      >
                         {errors.confirmPassword.message}
                      </p>
@@ -193,9 +193,7 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
                </div>
 
                {errors.root && (
-                  <p className="text-sm text-destructive">
-                     {errors.root.message}
-                  </p>
+                  <p className="text-sm text-error">{errors.root.message}</p>
                )}
 
                <DialogFooter>

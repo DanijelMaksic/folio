@@ -86,7 +86,7 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
                      required
                   />
                   {errors.email && (
-                     <p className="text-sm text-destructive">
+                     <p className="text-sm text-error">
                         {errors.email.message}
                      </p>
                   )}
@@ -103,11 +103,11 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
                   />
                </div>
                {errors.password && (
-                  <p className="text-sm text-destructive">
+                  <p className="text-sm text-error">
                      {errors.password.message}
                   </p>
                )}
-               {error && <p className="text-sm text-destructive">{error}</p>}
+               {error && <p className="text-sm text-error">{error}</p>}
 
                <div className="flex items-center justify-between gap-3 mb-6 text-muted-foreground">
                   <div className="flex items-center gap-2 mr-4">

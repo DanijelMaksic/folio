@@ -92,12 +92,12 @@ function RequestRoleModal({
                      {...register('message')}
                   />
                   <div className="flex justify-between text-sm">
-                     <span className="text-destructive">
+                     <span className="text-error">
                         {errors.message?.message}
                      </span>
                      {messageLength > 900 && (
                         <span
-                           className={`${messageLength! <= 1000 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${messageLength! <= 1000 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {messageLength}/1000
                         </span>

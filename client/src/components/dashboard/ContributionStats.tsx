@@ -41,7 +41,7 @@ function ContributionStats() {
 
    if (isError || !data) {
       return (
-         <p className="text-sm text-destructive">
+         <p className="text-sm text-error">
             Could not load your contribution stats.
          </p>
       );

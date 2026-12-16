@@ -140,13 +140,13 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                         <div className="flex flex-col">
                            {noteLength > 900 && (
                               <span
-                                 className={`${noteLength <= NOTE_MAX_LENGTH ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                                 className={`${noteLength <= NOTE_MAX_LENGTH ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                               >
                                  {noteLength}/{NOTE_MAX_LENGTH}
                               </span>
                            )}
 
-                           <span className="text-destructive">
+                           <span className="text-error">
                               {errors.content?.message ?? errors.root?.message}
                            </span>
                         </div>

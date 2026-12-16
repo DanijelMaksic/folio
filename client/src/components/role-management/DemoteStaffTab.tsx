@@ -241,9 +241,7 @@ function DemoteStaffTab() {
                )}
 
                {demote.error && (
-                  <p className="text-sm text-destructive">
-                     {demote.error.message}
-                  </p>
+                  <p className="text-sm text-error">{demote.error.message}</p>
                )}
 
                <DialogFooter>

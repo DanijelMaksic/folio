@@ -35,7 +35,7 @@ export default function Dashboard() {
          </header>
 
          {overview.isError && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="text-sm text-error">
                Couldn't load your dashboard. {overview.error.message}
             </p>
          )}

@@ -100,15 +100,13 @@ export function ResetPassword() {
                               {...register('newPassword')}
                            />
                            {errors.newPassword && (
-                              <p className="text-sm text-destructive">
+                              <p className="text-sm text-error">
                                  {errors.newPassword.message}
                               </p>
                            )}
                         </div>
 
-                        {error && (
-                           <p className="text-sm text-destructive">{error}</p>
-                        )}
+                        {error && <p className="text-sm text-error">{error}</p>}
 
                         <Button
                            type="submit"

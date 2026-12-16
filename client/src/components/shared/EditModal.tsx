@@ -86,13 +86,11 @@ function EditModal({
                      {...register('title')}
                   />
                   <div className="flex justify-between text-sm">
-                     <p className="text-destructive">
-                        {errors?.title?.message}
-                     </p>
+                     <p className="text-error">{errors?.title?.message}</p>
 
                      {titleLength > 200 && (
                         <span
-                           className={`${titleLength! <= 225 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${titleLength! <= 225 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {titleLength}/225
                         </span>
@@ -109,13 +107,13 @@ function EditModal({
                         className="max-h-56 overflow-y-auto wrap-anywhere"
                      />
                      <div className="flex justify-between text-sm">
-                        <p className="text-destructive">
+                        <p className="text-error">
                            {errors?.description?.message}
                         </p>
 
                         {descriptionLength > 900 && (
                            <span
-                              className={`${descriptionLength! <= 1000 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                              className={`${descriptionLength! <= 1000 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                            >
                               {descriptionLength}/1000
                            </span>
@@ -136,7 +134,7 @@ function EditModal({
                )}
 
                {serverError && (
-                  <p className="text-sm text-destructive">{serverError}</p>
+                  <p className="text-sm text-error">{serverError}</p>
                )}
 
                <DialogFooter>

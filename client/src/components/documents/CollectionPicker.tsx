@@ -95,7 +95,7 @@ function CollectionPicker({
                </div>
             )}
 
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <p className="text-sm text-error">{error}</p>}
 
             <div className="flex justify-end gap-2">
                <Button variant="outline" onClick={onClose}>

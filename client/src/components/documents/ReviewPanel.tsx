@@ -81,7 +81,7 @@ function ReviewPanel({
             </div>
 
             {errors.root && (
-               <p className="text-sm text-destructive">{errors.root.message}</p>
+               <p className="text-sm text-error">{errors.root.message}</p>
             )}
          </div>
 

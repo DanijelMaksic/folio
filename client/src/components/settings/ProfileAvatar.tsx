@@ -112,10 +112,7 @@ function ProfileAvatar({ image, displayName }: ProfileAvatarProps) {
          />
 
          {error && (
-            <p
-               role="alert"
-               className="max-w-32 text-center text-xs text-destructive"
-            >
+            <p role="alert" className="max-w-32 text-center text-xs text-error">
                {error}
             </p>
          )}

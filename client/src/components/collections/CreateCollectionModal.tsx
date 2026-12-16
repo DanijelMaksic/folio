@@ -83,7 +83,7 @@ export default function CreateCollectionModal({
                />
             </div>
 
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <p className="text-sm text-error">{error}</p>}
 
             <Button
                onClick={handleSubmit}

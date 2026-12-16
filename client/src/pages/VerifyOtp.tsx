@@ -71,7 +71,7 @@ export default function VerifyOtp() {
                      onChange={(e) => setCode(e.target.value)}
                      required
                   />
-                  {error && <p className="text-sm text-destructive">{error}</p>}
+                  {error && <p className="text-sm text-error">{error}</p>}
                   <Button type="submit" className="w-full dark:font-semibold">
                      Verify
                   </Button>

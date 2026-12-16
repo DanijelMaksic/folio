@@ -34,7 +34,7 @@ function TranscriptionRejectionReasonModal({
             <Label aria-labelledby="rejection-label">Reviewer's feedback</Label>
             <p
                id="rejection-label"
-               className="text-sm border border-destructive rounded-sm px-4 py-2 mb-4 shrink-0 max-h-24 overflow-y-auto whitespace-pre-wrap wrap-anywhere"
+               className="text-sm border border-destructive dark:border-red-800 mt-1 rounded-sm px-4 py-2 mb-4 shrink-0 max-h-24 overflow-y-auto whitespace-pre-wrap wrap-anywhere"
             >
                {rejectionReason}
             </p>

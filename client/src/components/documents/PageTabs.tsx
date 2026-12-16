@@ -40,7 +40,7 @@ function PageTabs({
                   <TabsTrigger
                      value="transcribe"
                      data-testid="transcribe-tab-btn"
-                     className={`relative ${transcription?.status === 'rejected' ? 'text-destructive' : ''}`}
+                     className={`relative ${transcription?.status === 'rejected' ? 'text-error' : ''}`}
                   >
                      Transcribe
                      {transcription?.status === 'rejected' && (

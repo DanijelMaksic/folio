@@ -86,8 +86,8 @@ function ProfileSettings({ name, username }: ProfileSettingsProps) {
          </section>
 
          <section className="mt-8">
-            <h2 className="text-xl text-red-500">Danger zone</h2>
-            <div className="mt-2 rounded-lg border border-destructive px-4">
+            <h2 className="text-xl text-error">Danger zone</h2>
+            <div className="mt-2 rounded-lg border dark:border-red-800 border-destructive px-4">
                <SettingRow
                   title="Delete profile"
                   description="Permanently delete your profile and the documents you uploaded. This cannot be undone."

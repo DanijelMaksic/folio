@@ -81,12 +81,12 @@ function RejectRoleRequestModal({
                      className="max-h-56 overflow-y-auto wrap-anywhere"
                   />
                   <div className="flex justify-between text-sm">
-                     <span className="text-destructive">
+                     <span className="text-error">
                         {errors.reason?.message}
                      </span>
                      {reasonLength > 400 && (
                         <span
-                           className={`${reasonLength! <= 500 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${reasonLength! <= 500 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {reasonLength}/500
                         </span>
@@ -94,7 +94,7 @@ function RejectRoleRequestModal({
                   </div>
                </div>
 
-               {error && <p className="text-sm text-destructive">{error}</p>}
+               {error && <p className="text-sm text-error">{error}</p>}
 
                <DialogFooter>
                   <Button

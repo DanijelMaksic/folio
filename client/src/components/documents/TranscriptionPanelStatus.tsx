@@ -21,9 +21,7 @@ function TranscriptionPanelStatus({
             <span
                data-testid="transcription-status"
                className={
-                  status === 'rejected'
-                     ? 'text-destructive dark:text-red-400'
-                     : ''
+                  status === 'rejected' ? 'text-error dark:text-red-400' : ''
                }
             >
                {status}

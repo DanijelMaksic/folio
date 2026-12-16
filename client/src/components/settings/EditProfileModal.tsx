@@ -102,11 +102,11 @@ function EditProfileModal({
                      {...register('name')}
                   />
                   <div className="flex justify-between text-sm">
-                     <p className="text-destructive">{errors?.name?.message}</p>
+                     <p className="text-error">{errors?.name?.message}</p>
 
                      {nameLength > 30 && (
                         <span
-                           className={`${nameLength! <= 40 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${nameLength! <= 40 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {nameLength}/40
                         </span>
@@ -126,13 +126,11 @@ function EditProfileModal({
                      {...register('username')}
                   />
                   <div className="flex justify-between text-sm">
-                     <p className="text-destructive">
-                        {errors?.username?.message}
-                     </p>
+                     <p className="text-error">{errors?.username?.message}</p>
 
                      {usernameLength > 25 && (
                         <span
-                           className={`${usernameLength! <= 30 ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${usernameLength! <= 30 ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {usernameLength}/30
                         </span>
@@ -141,9 +139,7 @@ function EditProfileModal({
                </div>
 
                {errors.root && (
-                  <p className="text-sm text-destructive">
-                     {errors.root.message}
-                  </p>
+                  <p className="text-sm text-error">{errors.root.message}</p>
                )}
 
                <DialogFooter>
