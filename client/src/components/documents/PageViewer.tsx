@@ -1,69 +1,225 @@
-import { useViewerStore } from '@/store/useViewerStore';
+import { DEFAULT_VIEW, useViewerStore } from '@/store/useViewerStore';
 import type { PageBase } from '@shared';
 import {
+   FlipHorizontal,
+   FlipHorizontal2,
+   FlipVertical2,
    Maximize,
    Minimize,
-   Minus,
-   Plus,
    RotateCcw,
-   X,
+   RotateCcwSquare,
+   RotateCwSquare,
+   SlidersHorizontal,
    ZoomIn,
    ZoomOut,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import {
    TransformWrapper,
    TransformComponent,
    useControls,
    useTransformEffect,
 } from 'react-zoom-pan-pinch';
+import {
+   Tooltip,
+   TooltipContent,
+   TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 const ICON_SIZE = 26;
 const ICON_STYLE = 'hover:text-primary transition duration-100 p-1 rounded-md';
+
+const Control = ({
+   label,
+   children,
+   handler,
+}: {
+   label: string;
+   children: ReactNode;
+   handler: () => void;
+}) => {
+   return (
+      <Tooltip>
+         <TooltipTrigger
+            render={
+               <button type="button" onClick={handler} aria-label={label}>
+                  {children}
+               </button>
+            }
+         />
+         <TooltipContent>
+            <span>{label}</span>
+         </TooltipContent>
+      </Tooltip>
+   );
+};
+
+function FilterSlider({
+   label,
+   value,
+   min,
+   max,
+   onChange,
+}: {
+   label: string;
+   value: number;
+   min: number;
+   max: number;
+   onChange: (v: number) => void;
+}) {
+   return (
+      <label className="flex items-center justify-between gap-3 text-sm">
+         <span className="w-20">{label}</span>
+         <input
+            type="range"
+            min={min}
+            max={max}
+            value={value}
+            onChange={(e) => onChange(Number(e.target.value))}
+            className="flex-1 accent-primary"
+         />
+         <span className="w-10 text-right tabular-nums text-muted-foreground">
+            {value}%
+         </span>
+      </label>
+   );
+}
 
 const Controls = ({
    pageId,
    isFullscreen,
    onToggleFullscreen,
+   filtersOpen,
+   setFiltersOpen,
 }: {
    pageId: string;
    isFullscreen: boolean;
    onToggleFullscreen: () => void;
+   filtersOpen: boolean;
+   setFiltersOpen: (open: boolean) => void;
 }) => {
-   const { zoomIn, zoomOut, resetTransform } = useControls();
-   const { resetViewerState } = useViewerStore();
+   const { zoomIn, zoomOut, setTransform } = useControls();
+   const { resetViewerState, setView, views } = useViewerStore();
+
+   const view = views[pageId] ?? DEFAULT_VIEW;
+
+   const rotate = (delta: number) =>
+      setView(pageId, { rotation: view.rotation + delta });
 
    return (
-      <div className="tools absolute left-1/2 -translate-x-1/2 top-4 z-10 bg-secondary flex items-center justify-center gap-2 py-1 px-4 rounded-full shadow-md">
-         <button type="button" onClick={() => zoomIn()}>
-            <ZoomIn size={ICON_SIZE} className={ICON_STYLE} />
-         </button>
-         <button type="button" onClick={() => zoomOut()}>
-            <ZoomOut size={ICON_SIZE} className={ICON_STYLE} />
-         </button>
-         <button
-            type="button"
-            onClick={() => {
-               resetViewerState(pageId);
-               resetTransform();
-            }}
-         >
-            <RotateCcw size={ICON_SIZE} className={ICON_STYLE} />
-         </button>
-         {document.fullscreenEnabled && (
-            <button
-               type="button"
-               onClick={onToggleFullscreen}
-               aria-label={
-                  isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'
-               }
+      <div className="absolute left-1/2 top-4 z-10 -translate-x-1/2">
+         <div className="tools flex items-center justify-center gap-2 rounded-full bg-secondary px-4 py-1 shadow-md">
+            <Control label="Zoom in" handler={() => zoomIn()}>
+               <ZoomIn size={ICON_SIZE} className={ICON_STYLE} />
+            </Control>
+
+            <Control label="Zoom out" handler={() => zoomOut()}>
+               <ZoomOut size={ICON_SIZE} className={ICON_STYLE} />
+            </Control>
+
+            <Control label="Rotate left" handler={() => rotate(-90)}>
+               <RotateCcwSquare size={ICON_SIZE} className={ICON_STYLE} />
+            </Control>
+
+            <Control label="Rotate right" handler={() => rotate(90)}>
+               <RotateCwSquare size={ICON_SIZE} className={ICON_STYLE} />
+            </Control>
+
+            <Control
+               label="Flip horizontally"
+               handler={() => setView(pageId, { flipped: !view.flipped })}
             >
-               {isFullscreen ? (
-                  <Minimize size={ICON_SIZE} className={ICON_STYLE} />
-               ) : (
-                  <Maximize size={ICON_SIZE} className={ICON_STYLE} />
-               )}
-            </button>
+               <FlipVertical2
+                  size={ICON_SIZE}
+                  className={`${ICON_STYLE} ${view.flipped ? 'text-primary' : ''}`}
+               />
+            </Control>
+
+            <Control
+               label="Image filters"
+               handler={() => setFiltersOpen(!filtersOpen)}
+            >
+               <SlidersHorizontal
+                  size={ICON_SIZE}
+                  className={`${ICON_STYLE} ${filtersOpen ? 'text-primary' : ''}`}
+               />
+            </Control>
+
+            <Control
+               label="Reset"
+               handler={() => {
+                  resetViewerState(pageId);
+                  setTransform(0, 0, 1);
+               }}
+            >
+               <RotateCcw size={ICON_SIZE} className={ICON_STYLE} />
+            </Control>
+
+            {document.fullscreenEnabled && (
+               <Tooltip>
+                  <TooltipTrigger
+                     render={
+                        <button
+                           type="button"
+                           onClick={onToggleFullscreen}
+                           aria-label={
+                              isFullscreen
+                                 ? 'Exit fullscreen'
+                                 : 'Enter fullscreen'
+                           }
+                        >
+                           {isFullscreen ? (
+                              <Minimize
+                                 size={ICON_SIZE}
+                                 className={ICON_STYLE}
+                              />
+                           ) : (
+                              <Maximize
+                                 size={ICON_SIZE}
+                                 className={ICON_STYLE}
+                              />
+                           )}
+                        </button>
+                     }
+                  />
+                  <TooltipContent>
+                     <span>Fullscreen</span>
+                  </TooltipContent>
+               </Tooltip>
+            )}
+         </div>
+
+         {filtersOpen && (
+            <div className="mx-auto mt-2 w-72 space-y-2 rounded-lg bg-secondary p-3 shadow-md">
+               <FilterSlider
+                  label="Brightness"
+                  value={view.brightness}
+                  min={50}
+                  max={200}
+                  onChange={(brightness) => setView(pageId, { brightness })}
+               />
+               <FilterSlider
+                  label="Contrast"
+                  value={view.contrast}
+                  min={50}
+                  max={200}
+                  onChange={(contrast) => setView(pageId, { contrast })}
+               />
+               <FilterSlider
+                  label="Grayscale"
+                  value={view.grayscale}
+                  min={0}
+                  max={100}
+                  onChange={(grayscale) => setView(pageId, { grayscale })}
+               />
+               <FilterSlider
+                  label="Invert"
+                  value={view.invert}
+                  min={0}
+                  max={100}
+                  onChange={(invert) => setView(pageId, { invert })}
+               />
+            </div>
          )}
       </div>
    );
@@ -84,10 +240,12 @@ const TransformTracker = ({ pageId }: { pageId: string }) => {
 };
 
 function PageViewer({ page }: { page: PageBase | undefined }) {
-   const { viewers, focusMode } = useViewerStore();
+   const { viewers, focusMode, views } = useViewerStore();
    const savedState = viewers[page?.id ?? ''];
+   const view = views[page?.id ?? ''] ?? DEFAULT_VIEW;
    const [isHovered, setIsHovered] = useState(false);
    const [isFullscreen, setIsFullscreen] = useState(false);
+   const [filtersOpen, setFiltersOpen] = useState(false);
    const containerRef = useRef<HTMLDivElement>(null);
 
    useEffect(() => {
@@ -160,6 +318,8 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
                   pageId={page.id}
                   isFullscreen={isFullscreen}
                   onToggleFullscreen={toggleFullscreen}
+                  filtersOpen={filtersOpen}
+                  setFiltersOpen={setFiltersOpen}
                />
             )}
 
@@ -182,7 +342,13 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
                <img
                   src={page.imageUrl}
                   alt={page.title}
-                  className={`w-fit shadow-md ${fill ? 'max-h-full' : 'max-h-[70vh]'}`}
+                  className={`w-fit shadow-md transition-[transform,filter] duration-200 ${
+                     fill ? 'max-h-full' : 'max-h-[70vh]'
+                  }`}
+                  style={{
+                     transform: `rotate(${view.rotation}deg) scaleX(${view.flipped ? -1 : 1})`,
+                     filter: `brightness(${view.brightness}%) contrast(${view.contrast}%) grayscale(${view.grayscale}%) invert(${view.invert}%)`,
+                  }}
                />
             </TransformComponent>
          </TransformWrapper>
