@@ -92,7 +92,7 @@ function GuidelinesTab() {
          {/* Center: article */}
          <article
             ref={articleRef}
-            className="max-w-prose scroll-mt-24 space-y-10 text-[1rem] leading-7"
+            className="wscroll-mt-24 pr-4 space-y-10 text-[1rem] leading-7"
          >
             <h1 className="text-2xl font-semibold">{currentPage.title}</h1>
 

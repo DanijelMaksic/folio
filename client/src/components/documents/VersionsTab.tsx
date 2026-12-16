@@ -58,7 +58,7 @@ function VersionsTab() {
    );
 
    return (
-      <div className="space-y-3 border bg-muted rounded-md px-4 py-3 mb-13">
+      <div className="space-y-3 shadow-lg bg-muted rounded-md px-4 py-3 mb-13">
          <div className="flex items-center justify-between">
             <h2 className="text-lg font-medium">Version history</h2>
 
@@ -99,11 +99,11 @@ function VersionsTab() {
          </div>
 
          {isLoading ? (
-            <p className="text-muted-foreground border rounded-md p-4 ">
+            <p className="text-muted-foreground border dark:border-none rounded-md p-4 ">
                Loading...
             </p>
          ) : !versions?.length ? (
-            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 py-10 text-center text-[1rem] border rounded-md bg-background/50">
+            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50">
                <FileText
                   size={90}
                   strokeWidth={1.2}
@@ -116,7 +116,7 @@ function VersionsTab() {
                {versions.map((v) => (
                   <li
                      key={v.id}
-                     className="border rounded-md bg-background/50 p-4 space-y-2"
+                     className="border dark:border-none rounded-md bg-background/50 p-4 space-y-2"
                      data-testid="version-item"
                   >
                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
