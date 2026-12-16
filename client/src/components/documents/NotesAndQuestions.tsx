@@ -177,7 +177,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
             </div>
          ) : (
             <div className="flex items-center justify-between gap-3">
-               <div className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase self-start mt-8">
+               <div className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-muted text-sm font-medium uppercase self-start mt-8">
                   <User2 className="text-stone-500" />
                </div>
 

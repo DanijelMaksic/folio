@@ -45,11 +45,11 @@ function GuideLink({
 export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'getting-started',
-      title: 'Getting started',
+      title: 'Getting Started',
       sections: [
          {
             id: 'why-transcribe',
-            title: 'Why we transcribe',
+            title: 'Why We Transcribe',
             content: (
                <>
                   <p>
@@ -72,7 +72,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
          },
          {
             id: 'first-transcription',
-            title: 'Your first transcription',
+            title: 'Your First Transcription',
             content: (
                <>
                   <p>
@@ -101,11 +101,11 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    },
    {
       id: 'basic-rules',
-      title: 'Basic rules',
+      title: 'Basic Rules',
       sections: [
          {
             id: 'original-spelling',
-            title: 'Use the original spelling',
+            title: 'Use the Original Spelling',
             content: (
                <p>
                   Type what is written, even if the spelling is old or
@@ -134,7 +134,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    },
    {
       id: 'conventions',
-      title: 'Transcription conventions',
+      title: 'Transcription Conventions',
       sections: [
          {
             id: 'formatting',
@@ -160,7 +160,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    },
    {
       id: 'reading-cursive',
-      title: 'Reading cursive handwriting',
+      title: 'Reading Cursive Handwriting',
       sections: [
          {
             id: 'formatting',
@@ -190,7 +190,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
       sections: [
          {
             id: 'transcription-shortcuts',
-            title: 'Transcription shortcuts',
+            title: 'Transcription Shortcuts',
             content: (
                <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
                   <ShortcutRow
@@ -238,7 +238,37 @@ export const GUIDELINES_PAGES: GuidePage[] = [
          },
          {
             id: 'navigation-shortcuts',
-            title: 'Navigation shortcuts',
+            title: 'Navigation Shortcuts',
+            content: (
+               <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
+                  <ShortcutRow
+                     label="Previous page"
+                     keys={
+                        <>
+                           <Kbd>Alt</Kbd>+
+                           <Kbd>
+                              <ArrowLeft size={12} aria-label="Left arrow" />
+                           </Kbd>
+                        </>
+                     }
+                  />
+                  <ShortcutRow
+                     label="Next page"
+                     keys={
+                        <>
+                           <Kbd>Alt</Kbd>+
+                           <Kbd>
+                              <ArrowRight size={12} aria-label="Right arrow" />
+                           </Kbd>
+                        </>
+                     }
+                  />
+               </dl>
+            ),
+         },
+         {
+            id: 'viewer-shortcuts',
+            title: 'Viewer Shortcuts',
             content: (
                <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
                   <ShortcutRow
@@ -270,7 +300,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    },
    {
       id: 'how-to-review',
-      title: 'How to review',
+      title: 'How To Review',
       sections: [
          {
             id: 'formatting',
