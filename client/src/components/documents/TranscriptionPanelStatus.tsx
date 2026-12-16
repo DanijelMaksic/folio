@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
    Tooltip,
    TooltipContent,
@@ -6,14 +7,36 @@ import {
 
 function TranscriptionPanelStatus({
    status,
+   onReasonOpen,
+   rejectionReason,
 }: {
    status: 'draft' | 'submitted' | 'approved' | 'rejected';
+   onReasonOpen: () => void;
+   rejectionReason: string | null;
 }) {
    return (
       <div className="text-sm text-muted-foreground capitalize flex gap-2">
          <div className="italic self-end">
             <span>Status: </span>
-            <span data-testid="transcription-status">{status}</span>
+            <span
+               data-testid="transcription-status"
+               className={
+                  status === 'rejected'
+                     ? 'text-destructive dark:text-red-400'
+                     : ''
+               }
+            >
+               {status}
+            </span>
+            {status === 'rejected' && rejectionReason && (
+               <Button
+                  variant="destructive"
+                  onClick={onReasonOpen}
+                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200 not-italic ml-3"
+               >
+                  View reason
+               </Button>
+            )}
          </div>
 
          {status === 'submitted' && (

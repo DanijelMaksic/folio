@@ -9,7 +9,7 @@ function Home() {
          </h1>
 
          <p className="text-muted-foreground text-lg">
-            The app is currently under development
+            The app is currently in development
          </p>
       </div>
    );

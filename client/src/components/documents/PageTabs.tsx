@@ -6,6 +6,7 @@ import { ReactElement } from 'react';
 import GuidelinesTab from '@/components/documents/GuidelinesTab';
 import { Transcription } from '@shared';
 import VersionsTab from '@/components/documents/VersionsTab';
+import { ExclamationMark } from 'lucide-react';
 
 function PageTabs({
    children,
@@ -46,9 +47,12 @@ function PageTabs({
                         <span
                            role="img"
                            aria-label="Transcription rejected"
-                           className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold leading-none text-white z-10"
+                           className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-destructive dark:bg-red-700 text-[10px] font-bold leading-none text-white z-10"
                         >
-                           !
+                           <ExclamationMark
+                              className="size-3"
+                              strokeWidth={3}
+                           />
                         </span>
                      )}
                   </TabsTrigger>

@@ -10,6 +10,7 @@ import { useViewerStore } from '@/store/useViewerStore';
 import SubmitModal from '@/components/documents/SubmitModal';
 import TranscriptionPanelActions from '@/components/documents/TranscriptionPanelActions';
 import TranscriptionPanelStatus from '@/components/documents/TranscriptionPanelStatus';
+import TranscriptionRejectionReasonModal from '@/components/documents/TranscriptionRejectionReasonModal';
 
 function TranscriptionPanel({
    canTranscribe,
@@ -24,6 +25,7 @@ function TranscriptionPanel({
    const [isBlank, setIsBlank] = useState(false);
    const [preview, setPreview] = useState(false);
    const [isSubmitOpen, setIsSubmitOpen] = useState(false);
+   const [isReasonOpen, setIsReasonOpen] = useState(false);
 
    const { focusMode, imagePosition } = useViewerStore();
 
@@ -231,6 +233,8 @@ function TranscriptionPanel({
                {!preview && !isHorizontal && (
                   <TranscriptionPanelStatus
                      status={transcription?.status ?? status}
+                     onReasonOpen={() => setIsReasonOpen(true)}
+                     rejectionReason={transcription?.rejectionReason!}
                   />
                )}
             </div>
@@ -256,17 +260,11 @@ function TranscriptionPanel({
             {!preview && isHorizontal && (
                <TranscriptionPanelStatus
                   status={transcription?.status ?? status}
+                  onReasonOpen={() => setIsReasonOpen(true)}
+                  rejectionReason={transcription?.rejectionReason!}
                />
             )}
          </div>
-
-         {transcription?.status === 'rejected' &&
-            transcription.rejectionReason && (
-               <p className="text-sm text-destructive border border-destructive px-4 py-2 rounded-md shrink-0 max-h-24 overflow-y-auto">
-                  {' '}
-                  Rejection reason: {transcription.rejectionReason}
-               </p>
-            )}
 
          {preview ? (
             <div className="relative flex-1 min-h-90 border border-stone-200 dark:border-stone-600/50 rounded-md bg-background/50!">
@@ -321,6 +319,13 @@ function TranscriptionPanel({
                onClose={() => setIsSubmitOpen(false)}
                isPending={submitMutation.isPending}
                hasContent={hasContent}
+            />
+         )}
+
+         {isReasonOpen && (
+            <TranscriptionRejectionReasonModal
+               onClose={() => setIsReasonOpen(false)}
+               rejectionReason={transcription?.rejectionReason!}
             />
          )}
       </div>
