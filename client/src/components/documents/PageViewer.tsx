@@ -1,6 +1,15 @@
 import { useViewerStore } from '@/store/useViewerStore';
 import type { PageBase } from '@shared';
-import { Maximize, Minimize } from 'lucide-react';
+import {
+   Maximize,
+   Minimize,
+   Minus,
+   Plus,
+   RotateCcw,
+   X,
+   ZoomIn,
+   ZoomOut,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
    TransformWrapper,
@@ -8,6 +17,9 @@ import {
    useControls,
    useTransformEffect,
 } from 'react-zoom-pan-pinch';
+
+const ICON_SIZE = 26;
+const ICON_STYLE = 'hover:text-primary transition duration-100 p-1 rounded-md';
 
 const Controls = ({
    pageId,
@@ -22,12 +34,12 @@ const Controls = ({
    const { resetViewerState } = useViewerStore();
 
    return (
-      <div className="tools absolute left-1/2 -translate-x-1/2 top-4 z-10 bg-secondary flex items-center justify-center gap-6 py-1 px-3 rounded-md shadow-md">
+      <div className="tools absolute left-1/2 -translate-x-1/2 top-4 z-10 bg-secondary flex items-center justify-center gap-2 py-1 px-4 rounded-full shadow-md">
          <button type="button" onClick={() => zoomIn()}>
-            +
+            <ZoomIn size={ICON_SIZE} className={ICON_STYLE} />
          </button>
          <button type="button" onClick={() => zoomOut()}>
-            -
+            <ZoomOut size={ICON_SIZE} className={ICON_STYLE} />
          </button>
          <button
             type="button"
@@ -36,7 +48,7 @@ const Controls = ({
                resetTransform();
             }}
          >
-            x
+            <RotateCcw size={ICON_SIZE} className={ICON_STYLE} />
          </button>
          {document.fullscreenEnabled && (
             <button
@@ -47,9 +59,9 @@ const Controls = ({
                }
             >
                {isFullscreen ? (
-                  <Minimize className="size-4" />
+                  <Minimize size={ICON_SIZE} className={ICON_STYLE} />
                ) : (
-                  <Maximize className="size-4" />
+                  <Maximize size={ICON_SIZE} className={ICON_STYLE} />
                )}
             </button>
          )}

@@ -5,13 +5,13 @@ type Props = { items: DashboardOverview['rejectedTranscriptions'] };
 
 export function RejectedList({ items }: Props) {
    return (
-      <ul className="divide-y rounded-lg border">
+      <ul className="divide-y rounded-lg border px-6 py-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted flex flex-col gap-1 dark:bg-muted hover:border-primary dark:hover:border-primary">
          {items.map((item) => (
             <li key={item.id}>
                <Link
                   to={`/documents/${item.documentId}/pages/${item.pageNumber}?tab=transcribe`}
                   data-testid="rejected-item"
-                  className="block p-4 hover:bg-muted"
+                  className="block"
                >
                   <div className="text-sm font-medium flex items-center justify-between gap-3">
                      <span>

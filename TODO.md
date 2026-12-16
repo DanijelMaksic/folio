@@ -12,7 +12,8 @@
 - Preselect (focus) the first field in a form (modal)
 - Add edit and delete to notes in `UserNotes.tsx`
 - Add confirmation modal for approving role requests
-- Sort revision history by oldest and newest
+- Sort revision history by oldest and
+- Shortcuts for page viewer
 
 ## Things to fix
 

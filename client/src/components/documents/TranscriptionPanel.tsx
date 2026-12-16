@@ -214,7 +214,7 @@ function TranscriptionPanel({
 
                   {preview && (
                      <>
-                        <span className="text-muted-foreground">|</span>
+                        <span className="text-muted-foreground my-0.5">|</span>
                         <span className="text-muted-foreground">
                            Preview mode
                         </span>
