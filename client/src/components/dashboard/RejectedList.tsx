@@ -14,10 +14,12 @@ export function RejectedList({ items }: Props) {
                   className="block"
                >
                   <div className="text-sm font-medium flex items-center justify-between gap-3">
-                     <span>
+                     <span className="text-[1rem]">
                         {item.documentTitle} · Page {item.pageNumber}
                      </span>
-                     <span className="text-error">Transcription rejected</span>
+                     <span className="text-error border border-error px-4 py-1 rounded-full">
+                        Transcription rejected
+                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">
                      {item.rejectionReason ? (
