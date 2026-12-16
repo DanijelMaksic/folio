@@ -1,48 +1,138 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { BookOpenText, TextAlignStart } from 'lucide-react';
+import { GUIDELINES_PAGES } from '@/components/documents/GuidelinesPages';
 
 function GuidelinesTab() {
+   const [searchParams, setSearchParams] = useSearchParams();
+   const articleRef = useRef<HTMLElement>(null);
+
+   const rawGuide = searchParams.get('guide');
+   const currentPage =
+      GUIDELINES_PAGES.find((p) => p.id === rawGuide) ?? GUIDELINES_PAGES[0];
+
+   const [active, setActive] = useState(currentPage.sections[0].id);
+
+   // Re-attach the scroll spy whenever the page changes
+   useEffect(() => {
+      setActive(currentPage.sections[0].id);
+
+      const obs = new IntersectionObserver(
+         (entries) => {
+            const visible = entries.find((e) => e.isIntersecting);
+            if (visible) setActive(visible.target.id);
+         },
+         { rootMargin: '-80px 0px -70% 0px' },
+      );
+
+      currentPage.sections.forEach((s) => {
+         const el = document.getElementById(s.id);
+         if (el) obs.observe(el);
+      });
+
+      return () => obs.disconnect();
+   }, [currentPage]);
+
+   const goToPage = (id: string) => {
+      setSearchParams(
+         (prev) => {
+            const next = new URLSearchParams(prev);
+            if (id === GUIDELINES_PAGES[0].id) next.delete('guide');
+            else next.set('guide', id);
+            return next;
+         },
+         { replace: true },
+      );
+      articleRef.current?.scrollIntoView({ block: 'start' });
+   };
+
+   const goToSection = (id: string) => {
+      setActive(id);
+      document
+         .getElementById(id)
+         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+   };
+
    return (
-      <div className="flex flex-col gap-3 text-[1rem] mt-2 mb-12">
-         <p>
-            Once you sign up, a new Transcribe tab will appear above each page.
-         </p>
+      <div className="mt-4 mb-12 grid grid-cols-[13rem_1fr_13rem] gap-10">
+         {/* Left: guide GUIDELINES_PAGES */}
+         <nav
+            aria-label="Guidelines GUIDELINES_PAGES"
+            className="sticky top-24 self-start"
+         >
+            <div className="mb-2 flex items-center gap-1.5 text-muted-foreground">
+               <BookOpenText size={16} />
+               <p className="text-sm font-semibold uppercase tracking-wide">
+                  Instructions
+               </p>
+            </div>
 
-         <p>
-            You can transcribe pages by typing into the text field and saving
-            the result. The saved result is saved in the Revision history tab.
-         </p>
+            <ul className="space-y-1">
+               {GUIDELINES_PAGES.map((p) => (
+                  <li key={p.id}>
+                     <button
+                        type="button"
+                        onClick={() => goToPage(p.id)}
+                        aria-current={
+                           currentPage.id === p.id ? 'page' : undefined
+                        }
+                        className={`w-full rounded-md px-3 py-1.5 text-left text-sm transition-colors ${
+                           currentPage.id === p.id
+                              ? 'bg-white/70 dark:bg-accent font-medium shadow-xs text-primary'
+                              : 'text-muted-foreground hover:bg-white/70 dark:hover:bg-accent hover:text-foreground'
+                        }`}
+                     >
+                        {p.title}
+                     </button>
+                  </li>
+               ))}
+            </ul>
+         </nav>
 
-         <h2 className="text-lg font-semibold">
-            General transcription conventions
-         </h2>
-         <p>Use original spelling</p>
-         <p>Mark illegible words</p>
-         <p>Don't forget to save your work!</p>
+         {/* Center: article */}
+         <article
+            ref={articleRef}
+            className="max-w-prose scroll-mt-24 space-y-10 text-[1rem] leading-7"
+         >
+            <h1 className="text-2xl font-semibold">{currentPage.title}</h1>
 
-         <h2 className="text-lg font-semibold">Transription shortcuts</h2>
-         <p>Ctrl+S - Save transcription</p>
-         <p>Ctrl+Enter - Submit transcription</p>
-         <p>Ctrl+I - Mark text as italic</p>
-         <p>Ctrl+I - Underline text</p>
-         <p>Ctrl+Alt+X - Cross out text</p>
+            {currentPage.sections.map((s) => (
+               <section key={s.id} className="space-y-3">
+                  <h2 id={s.id} className="scroll-mt-24 text-xl font-semibold">
+                     {s.title}
+                  </h2>
+                  {s.content}
+               </section>
+            ))}
+         </article>
 
-         <h2 className="text-lg font-semibold">Navigation shortcuts</h2>
-
-         <div className="flex items-center">
-            <span className="border rounded-full px-2 flex items-center gap-1">
-               Alt +
-               <ArrowLeft size={14} />
-            </span>
-            - Previous page
-         </div>
-
-         <div className="flex items-center">
-            <span className="border rounded-full px-2 flex items-center gap-1">
-               Alt +
-               <ArrowRight size={14} />
-            </span>
-            - Next page
-         </div>
+         {/* Right: sections of the current page */}
+         <nav aria-label="On this page" className="sticky top-24 self-start">
+            <div className="mb-2 flex items-center gap-1.5 text-muted-foreground">
+               <TextAlignStart size={16} />
+               <p className="text-sm font-semibold uppercase tracking-wide">
+                  On this page
+               </p>
+            </div>
+            <ul className="space-y-1">
+               {currentPage.sections.map((s) => (
+                  <li key={s.id}>
+                     <button
+                        type="button"
+                        onClick={() => goToSection(s.id)}
+                        aria-current={active === s.id ? 'true' : undefined}
+                        className={`w-full border-l-2 py-1 pl-3 text-left text-sm transition-colors ${
+                           active === s.id
+                              ? 'border-primary font-medium text-primary'
+                              : 'border-transparent text-muted-foreground hover:text-foreground'
+                        }`}
+                     >
+                        {s.title}
+                     </button>
+                  </li>
+               ))}
+            </ul>
+         </nav>
       </div>
    );
 }

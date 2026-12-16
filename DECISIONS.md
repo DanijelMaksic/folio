@@ -723,6 +723,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Added 'forgot password' to sign in card
 
+- Reworked guidelines tab, now rules are displayed in docs style
+
 **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal
