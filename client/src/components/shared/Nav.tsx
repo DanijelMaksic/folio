@@ -104,8 +104,8 @@ function Nav() {
          <div className="ml-auto flex items-center gap-2.5">
             <ThemeToggle />
 
-            <span className="text-stone-400 dark:text-stone-600 text-xl mr-3">
-               |
+            <span className="text-stone-400 dark:text-stone-600 text-xl mr-3 mb-1">
+               &#124;
             </span>
 
             {!user ? (

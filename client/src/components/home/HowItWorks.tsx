@@ -15,7 +15,10 @@ const STEPS = [
 
 function HowItWorks() {
    return (
-      <section aria-labelledby="how-it-works" className="px-20 py-16">
+      <section
+         aria-labelledby="how-it-works"
+         className="px-16 py-12 bg-background dark:bg-muted dark:shadow-none rounded-md shadow-lg"
+      >
          <h2 id="how-it-works" className="font-serif text-2xl font-semibold">
             How it works
          </h2>
