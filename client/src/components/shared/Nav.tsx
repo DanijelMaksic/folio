@@ -87,6 +87,17 @@ function Nav() {
                      />
                   </NavigationMenuItem>
                )}
+
+               <NavigationMenuItem>
+                  <NavigationMenuLink
+                     className={linkStyle}
+                     render={
+                        <NavLink to="/guide" end={false}>
+                           Guide
+                        </NavLink>
+                     }
+                  />
+               </NavigationMenuItem>
             </NavigationMenuList>
          </NavigationMenu>
 

@@ -96,7 +96,6 @@ const TABS = [
    'versions',
    'transcribe',
    'revision-history',
-   'guidelines',
 ] as const;
 type Tab = (typeof TABS)[number];
 

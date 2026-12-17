@@ -17,7 +17,7 @@ function Hero() {
             officiis! Maxime similique impedit quis.
          </p>
 
-         <div className="flex items-center gap-6 mt-12">
+         <div className="flex items-center gap-5 mt-8">
             <Link
                to="/documents"
                className="bg-primary text-lg px-4 py-2 rounded-md text-primary-foreground hover:bg-primary/80 transition"

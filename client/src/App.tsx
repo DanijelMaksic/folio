@@ -18,6 +18,7 @@ import RoleManagementPage from '@/pages/RoleManagementPage';
 import CategorySettings from '@/components/categories/CategorySettings';
 import { AuthenticationPage } from '@/pages/AuthenticatonPage';
 import { ResetPassword } from '@/components/ResetPassword';
+import Guide from '@/pages/Guide';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
    const { data: session, isPending } = useSession();
@@ -49,6 +50,8 @@ export default function App() {
                <Route path="/collections" element={<Collections />} />
 
                <Route path="/collections/:id" element={<CollectionDetails />} />
+
+               <Route path="/guide" element={<Guide />} />
 
                <Route
                   path="/review"

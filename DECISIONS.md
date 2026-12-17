@@ -737,6 +737,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Refactor the transcription creation; now transcription is created on first save/submit, not on dedicated "Start transcribing" button
 
+- Moved guidelines to a separate route `/guide`
+
 **Issues resolved:**
 
 - Signed out user can upload a document through empty placeholder

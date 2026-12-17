@@ -3,7 +3,6 @@ import TranscribeTab from '@/components/documents/TranscribeTab';
 import RevisionHistoryTab from '@/components/documents/RevisionHistoryTab';
 import OverviewTab from '@/components/documents/OverviewTab';
 import { ReactElement } from 'react';
-import GuidelinesTab from '@/components/documents/GuidelinesTab';
 import { Transcription } from '@shared';
 import VersionsTab from '@/components/documents/VersionsTab';
 import { ExclamationMark } from 'lucide-react';
@@ -63,12 +62,6 @@ function PageTabs({
                   >
                      My Revisions
                   </TabsTrigger>
-                  <TabsTrigger
-                     value="guidelines"
-                     data-testid="guidelines-tab-btn"
-                  >
-                     Guidelines
-                  </TabsTrigger>
                </TabsList>
             ) : (
                <h1 className="text-2xl font-semibold">
@@ -99,9 +92,6 @@ function PageTabs({
          </TabsContent>
          <TabsContent value="revision-history">
             <RevisionHistoryTab />
-         </TabsContent>
-         <TabsContent value="guidelines">
-            <GuidelinesTab />
          </TabsContent>
       </Tabs>
    );

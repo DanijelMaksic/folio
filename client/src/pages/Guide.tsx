@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { BookOpenText, TextAlignStart } from 'lucide-react';
 import { GUIDELINES_PAGES } from '@/components/documents/GuidelinesPages';
 
-function GuidelinesTab() {
+function Guide() {
    const [searchParams, setSearchParams] = useSearchParams();
    const articleRef = useRef<HTMLElement>(null);
 
@@ -54,7 +54,7 @@ function GuidelinesTab() {
    };
 
    return (
-      <div className="mt-4 mb-12 grid grid-cols-[13rem_1fr_13rem] gap-10">
+      <div className="mx-20 mt-12 mb-18 grid grid-cols-[13rem_1fr_13rem] gap-10">
          {/* Left: guide GUIDELINES_PAGES */}
          <nav
             aria-label="Guidelines GUIDELINES_PAGES"
@@ -137,4 +137,4 @@ function GuidelinesTab() {
    );
 }
 
-export default GuidelinesTab;
+export default Guide;

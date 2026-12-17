@@ -1,0 +1,43 @@
+const STEPS = [
+   {
+      title: 'Pick a page',
+      text: 'Browse documents and collections, and choose a page that needs transcribing.',
+   },
+   {
+      title: 'Transcribe it',
+      text: 'Type what you see next to the image. Save a draft and come back any time.',
+   },
+   {
+      title: 'Get it reviewed',
+      text: 'An editor checks your submission. Once approved, it becomes the page’s transcription.',
+   },
+];
+
+function HowItWorks() {
+   return (
+      <section aria-labelledby="how-it-works" className="px-20 py-16">
+         <h2 id="how-it-works" className="font-serif text-2xl font-semibold">
+            How it works
+         </h2>
+
+         <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {STEPS.map((step, i) => (
+               <li key={step.title} className="border-t pt-4">
+                  <span
+                     aria-hidden="true"
+                     className="font-serif text-3xl text-primary"
+                  >
+                     {i + 1}
+                  </span>
+                  <h3 className="mt-2 font-semibold">{step.title}</h3>
+                  <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+                     {step.text}
+                  </p>
+               </li>
+            ))}
+         </ol>
+      </section>
+   );
+}
+
+export default HowItWorks;
