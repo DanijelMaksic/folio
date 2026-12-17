@@ -15,4 +15,5 @@ export const collections = pgTable('collections', {
    categoryId: text('category_id').references(() => categories.id, {
       onDelete: 'set null',
    }),
+   featuredAt: timestamp(),
 });

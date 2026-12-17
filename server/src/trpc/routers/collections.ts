@@ -18,6 +18,7 @@ import {
    eq,
    ilike,
    inArray,
+   isNotNull,
    or,
    sql,
 } from 'drizzle-orm';
@@ -251,6 +252,37 @@ export const collectionsRouter = router({
 
          return getCollectionProgress(input.id);
       }),
+
+   listFeatured: publicProcedure.query(async ({ ctx, input }) => {
+      const result = db
+         .select({
+            id: collections.id,
+            title: collections.title,
+            description: collections.description,
+            createdBy: collections.createdBy,
+            creatorName: user.name,
+            creatorUsername: user.username,
+            createdAt: collections.createdAt,
+            categoryName: categories.name,
+            categorySlug: categories.slug,
+            coverImageUrl: sql<string | null>`(
+               SELECT dp.image_url FROM document_pages dp
+               INNER JOIN documents d ON d.id = dp.document_id
+               WHERE d.collection_id = ${collections.id}
+               AND d.status = 'ready'
+               AND dp.page_number = 1
+               ORDER BY d.created_at DESC
+               LIMIT 1
+            )`,
+         })
+         .from(collections)
+         .leftJoin(user, eq(user.id, collections.createdBy))
+         .leftJoin(categories, eq(categories.id, collections.categoryId))
+         .where(isNotNull(collections.featuredAt))
+         .orderBy(desc(collections.featuredAt));
+
+      return result;
+   }),
 
    getCurrentUserCollections: protectedProcedure
       .input(listCollectionsSchema)

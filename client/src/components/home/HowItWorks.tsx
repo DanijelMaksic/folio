@@ -17,7 +17,7 @@ function HowItWorks() {
    return (
       <section
          aria-labelledby="how-it-works"
-         className="px-16 py-12 bg-background dark:bg-muted dark:shadow-none rounded-md shadow-lg"
+         className="max-w-5xl px-16 py-12 bg-background dark:bg-muted dark:shadow-none rounded-md shadow-lg"
       >
          <h2 id="how-it-works" className="font-serif text-2xl font-semibold">
             How it works

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 function Hero() {
    return (
-      <div className="flex flex-col gap-6 items-center">
+      <div className="max-w-5xl flex flex-col gap-6 items-center">
          <h1 className="text-5xl mt-24 font-semibold">
             Welcome to{' '}
             <span className="font-semibold font-logo tracking-wide text-primary">

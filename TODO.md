@@ -38,3 +38,4 @@
 - Tailwind utility for `text-[1rem]`
 - In zod schemas, refactor duplicate fields
 - Switch tooltips to aria labels in some places
+- Abstract the repeated SQL queries (such as in `collections.ts` router)
