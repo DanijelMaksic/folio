@@ -36,7 +36,7 @@ function DocumentsNeedingHelp() {
 
             <ul className="mt-8 grid grid-cols-3 gap-4">
                {isLoading
-                  ? Array.from({ length: 5 }, (_, i) => (
+                  ? Array.from({ length: 3 }, (_, i) => (
                        <li
                           key={i}
                           className="aspect-3/4 animate-pulse rounded-lg bg-secondary"

@@ -10,6 +10,7 @@ import { usersRouter } from '@/trpc/routers/users.js';
 import { settingsRouter } from '@/trpc/routers/settings.js';
 import { versionsRouter } from '@/trpc/routers/versions.js';
 import { categoriesRouter } from '@/trpc/routers/categories.js';
+import { statsRouter } from '@/trpc/routers/stats.js';
 
 // API endpoints
 export const appRouter = router({
@@ -24,6 +25,7 @@ export const appRouter = router({
    users: usersRouter,
    versions: versionsRouter,
    categories: categoriesRouter,
+   stats: statsRouter,
 });
 
 // This line ensures type safety across client and server, and it is this AppRouter type that we'll use in client
