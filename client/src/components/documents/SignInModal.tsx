@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import {
    Dialog,
    DialogContent,
+   DialogDescription,
    DialogFooter,
    DialogHeader,
    DialogTitle,
@@ -11,9 +12,11 @@ import { useNavigate } from 'react-router-dom';
 function SignInModal({
    onClose,
    label,
+   description,
 }: {
    onClose: () => void;
    label: string;
+   description: string;
 }) {
    const navigate = useNavigate();
 
@@ -30,6 +33,8 @@ function SignInModal({
                   Sign in to {label}
                </DialogTitle>
             </DialogHeader>
+
+            <DialogDescription>{description}</DialogDescription>
 
             <DialogFooter>
                <Button

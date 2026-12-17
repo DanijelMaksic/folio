@@ -14,6 +14,7 @@
 - Add confirmation modal for approving role requests
 - Sort revision history by oldest and
 - Shortcuts for page viewer
+- Add rejected role request message to dashboard
 
 ## Things to fix
 

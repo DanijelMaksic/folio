@@ -124,7 +124,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                   onSubmit={handleSubmit(({ content }) =>
                      create.mutate({ pageId, content }),
                   )}
-                  className={`my-8 border rounded-md flex-1 bg-secondary dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
+                  className={`my-8 rounded-md flex-1 bg-secondary dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
                >
                   <Textarea
                      rows={expanded ? 3 : 1}
@@ -181,7 +181,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                   <User2 className="text-stone-500" />
                </div>
 
-               <div className="my-8 border rounded-md flex-1">
+               <div className="my-8 border dark:border-none rounded-md flex-1">
                   <Textarea
                      placeholder="Write a note or question..."
                      onClick={() => setModalOpen(true)}
@@ -251,7 +251,11 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
          />
 
          {modalOpen && (
-            <SignInModal onClose={() => setModalOpen(false)} label="comment" />
+            <SignInModal
+               onClose={() => setModalOpen(false)}
+               label="comment"
+               description="Sign in to add notes and ask questions about this page."
+            />
          )}
       </div>
    );

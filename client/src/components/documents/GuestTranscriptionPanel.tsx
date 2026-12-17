@@ -25,7 +25,7 @@ function GuestTranscriptionPanel({
 
    return (
       <div
-         className={`border rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 ${
+         className={`bg-background dark:bg-muted rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 shadow-lg ${
             focusMode ? 'min-h-0 overflow-hidden' : ''
          }`}
       >
@@ -43,7 +43,7 @@ function GuestTranscriptionPanel({
             {!isHorizontal && <GuestPanelActions />}
          </div>
          <Textarea
-            className={`font-serif leading-6 disabled:opacity-60 disabled:caret-transparent flex-1 field-sizing-fixed! ${
+            className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent dark:border-none flex-1 px-6 py-3 field-sizing-fixed! ${
                focusMode
                   ? 'min-h-0 resize-none overflow-y-auto'
                   : 'min-h-90 resize-y'
@@ -64,6 +64,7 @@ function GuestTranscriptionPanel({
             <SignInModal
                onClose={() => setModalOpen(false)}
                label="transcribe"
+               description="Sign in to transcribe this page, save drafts and submit them for review."
             />
          )}
       </div>

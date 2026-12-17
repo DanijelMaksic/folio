@@ -51,7 +51,7 @@ function TranscriptionPanelActions({
                )}
 
                <button
-                  className="px-3 py-1 text-sm border disabled:pointer-events-none rounded hover:bg-muted disabled:opacity-50"
+                  className="px-3 py-1 text-sm border disabled:pointer-events-none rounded hover:bg-muted dark:hover:bg-input/30 disabled:opacity-50"
                   onClick={() => setPreview(!preview)}
                   disabled={isSaving || !transcriptionContent.trim() || isBlank}
                >
@@ -62,7 +62,7 @@ function TranscriptionPanelActions({
                   <TooltipTrigger
                      render={
                         <button
-                           className="px-3 py-1 text-sm border disabled:pointer-events-none rounded hover:bg-muted disabled:opacity-50"
+                           className="px-3 py-1 text-sm border disabled:pointer-events-none rounded hover:bg-muted disabled:opacity-50 dark:hover:bg-input/30"
                            onClick={handleSave}
                            disabled={isSaving || !hasContent}
                         >

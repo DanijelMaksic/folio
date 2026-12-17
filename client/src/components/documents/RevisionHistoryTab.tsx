@@ -2,7 +2,7 @@ import TranscriptionText from '@/components/documents/TranscriptionText';
 import { useSession } from '@/lib/auth-client';
 import { trpc } from '@/lib/trpc';
 import { isContributor } from '@shared';
-import { FileClock, History } from 'lucide-react';
+import { FileClock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
 function RevisionHistoryTab() {
@@ -36,15 +36,22 @@ function RevisionHistoryTab() {
 
    if (!session)
       return (
-         <div className="text-[1rem] mt-2">
-            <Link
-               to="/sign-in"
-               className="hover:underline font-semibold text-primary underline-offset-4"
-            >
-               Sign in
-            </Link>{' '}
-            <span>to see your transcription history</span>
-         </div>
+         <li className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 bg-muted py-10 text-center text-[1rem] border dark:border-none rounded-md">
+            <FileClock
+               size={90}
+               strokeWidth={1.2}
+               className="text-stone-400 dark:text-stone-700"
+            />
+            <div>
+               <Link
+                  to="/sign-in"
+                  className="hover:underline font-semibold text-primary underline-offset-4"
+               >
+                  Sign in
+               </Link>{' '}
+               <span>to see your transcription history</span>
+            </div>
+         </li>
       );
 
    return (
@@ -56,7 +63,12 @@ function RevisionHistoryTab() {
                   strokeWidth={1.2}
                   className="text-stone-400 dark:text-stone-700"
                />
-               <span>No revisions yet</span>
+               <div className="flex flex-col items-center">
+                  <span>No revisions yet</span>
+                  <span>
+                     Your drafts and submissions for this page will appear here
+                  </span>
+               </div>
             </li>
          )}
          {revisions?.map((rev) => (

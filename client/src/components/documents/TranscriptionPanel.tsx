@@ -214,7 +214,7 @@ function TranscriptionPanel({
 
                   {preview && (
                      <>
-                        <span className="text-muted-foreground my-0.5">|</span>
+                        <span className="text-muted-foreground">|</span>
                         <span className="text-muted-foreground">
                            Preview mode
                         </span>
@@ -267,7 +267,7 @@ function TranscriptionPanel({
          </div>
 
          {preview ? (
-            <div className="relative flex-1 min-h-90 border border-stone-200 dark:border-stone-600/50 rounded-md bg-background/50!">
+            <div className="relative flex-1 min-h-90 border border-stone-200 dark:border-none rounded-md bg-background/50!">
                <div className="absolute inset-0 overflow-y-auto px-6 py-3">
                   <TranscriptionText
                      className="text-[1rem] leading-7 font-serif"
@@ -277,7 +277,7 @@ function TranscriptionPanel({
             </div>
          ) : (
             <Textarea
-               className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! ${
+               className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! dark:border-none ${
                   focusMode
                      ? 'min-h-0 resize-none overflow-y-auto'
                      : 'min-h-90 resize-y'

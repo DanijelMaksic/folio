@@ -13,9 +13,16 @@ interface Props {
    onApprove: () => void;
    isPending: boolean;
    busy: boolean;
+   applicant: string | null;
 }
 
-function ApproveRequestModal({ onClose, onApprove, isPending, busy }: Props) {
+function ApproveRoleRequestModal({
+   onClose,
+   onApprove,
+   isPending,
+   busy,
+   applicant,
+}: Props) {
    return (
       <Dialog
          open
@@ -26,11 +33,13 @@ function ApproveRequestModal({ onClose, onApprove, isPending, busy }: Props) {
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
-                  Are you sure you want to approve this request?
+                  Approve {applicant} as editor?
                </DialogTitle>
 
                <DialogDescription>
-                  Approving this request will ...
+                  Approving this request will give the user editor permissions
+                  immediately. {applicant ?? 'Deleted user'} will be notified by
+                  email.
                </DialogDescription>
             </DialogHeader>
 
@@ -52,4 +61,4 @@ function ApproveRequestModal({ onClose, onApprove, isPending, busy }: Props) {
    );
 }
 
-export default ApproveRequestModal;
+export default ApproveRoleRequestModal;

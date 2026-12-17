@@ -11,15 +11,10 @@ import {
    DropdownMenuItem,
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-   ArrowUpDown,
-   Check,
-   ChevronDown,
-   UserCheckIcon,
-   UserRoundCheck,
-} from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, UserRoundCheck } from 'lucide-react';
 import SectionHeading from '@/components/shared/SectionHeading';
 import ApproveTranscriptionModal from '@/components/documents/ApproveTranscriptionModal';
+import ApproveRoleRequestModal from '@/components/documents/ApproveRequestModal';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
    dateStyle: 'medium',
@@ -112,6 +107,7 @@ function RoleRequestsTab() {
    }
 
    const rejecting = data.find((r) => r.id === rejectingId);
+   const approving = data.find((a) => a.id === approveId);
 
    return (
       <>
@@ -278,11 +274,12 @@ function RoleRequestsTab() {
          />
 
          {approveId && (
-            <ApproveTranscriptionModal
+            <ApproveRoleRequestModal
                onApprove={handleApprove}
                busy={busy}
                isPending={approve.isPending}
                onClose={() => setApproveId(null)}
+               applicant={approving?.name!}
             />
          )}
       </>
