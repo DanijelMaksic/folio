@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { isEditor } from '@shared';
 import ThemeToggle from '@/components/shared/ThemeToggle';
+import { Button } from '@/components/ui/button';
 
 const linkStyle =
    'hover:text-primary aria-[current=page]:text-primary aria-[current=page]:underline hover:underline underline-offset-4';
@@ -38,54 +39,43 @@ function Nav() {
    const isAdmin = session?.user.globalRole === 'admin';
 
    return (
-      <NavigationMenu>
-         <NavigationMenuList className="gap-3">
-            <NavigationMenuItem>
-               <NavigationMenuLink
-                  className={linkStyle}
-                  render={
-                     <NavLink to="/" end>
-                        Home
-                     </NavLink>
-                  }
-               />
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-               <NavigationMenuLink
-                  className={linkStyle}
-                  render={
-                     <NavLink to="/documents" end={false}>
-                        Documents
-                     </NavLink>
-                  }
-               />
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-               <NavigationMenuLink
-                  className={linkStyle}
-                  render={
-                     <NavLink to="/collections" end={false}>
-                        Collections
-                     </NavLink>
-                  }
-               />
-            </NavigationMenuItem>
-
-            {!user ? (
+      <>
+         <NavigationMenu>
+            <NavigationMenuList className="gap-3">
                <NavigationMenuItem>
                   <NavigationMenuLink
                      className={linkStyle}
                      render={
-                        <NavLink to="/sign-in" end={false}>
-                           Sign in
+                        <NavLink to="/" end>
+                           Home
                         </NavLink>
                      }
                   />
                </NavigationMenuItem>
-            ) : (
-               <>
+
+               <NavigationMenuItem>
+                  <NavigationMenuLink
+                     className={linkStyle}
+                     render={
+                        <NavLink to="/documents" end={false}>
+                           Documents
+                        </NavLink>
+                     }
+                  />
+               </NavigationMenuItem>
+
+               <NavigationMenuItem>
+                  <NavigationMenuLink
+                     className={linkStyle}
+                     render={
+                        <NavLink to="/collections" end={false}>
+                           Collections
+                        </NavLink>
+                     }
+                  />
+               </NavigationMenuItem>
+
+               {user && (
                   <NavigationMenuItem>
                      <NavigationMenuLink
                         className={linkStyle}
@@ -96,7 +86,25 @@ function Nav() {
                         }
                      />
                   </NavigationMenuItem>
+               )}
+            </NavigationMenuList>
+         </NavigationMenu>
 
+         <div className="ml-auto flex items-center gap-2.5">
+            <ThemeToggle />
+
+            <span className="text-stone-400 dark:text-stone-600 text-xl mr-3">
+               |
+            </span>
+
+            {!user ? (
+               <NavLink to="/sign-in" end={false}>
+                  <Button className="text-sm px-3 rounded-md py-1">
+                     Sign in
+                  </Button>
+               </NavLink>
+            ) : (
+               <>
                   <DropdownMenu modal={false}>
                      <DropdownMenuTrigger
                         render={
@@ -184,10 +192,8 @@ function Nav() {
                   </DropdownMenu>
                </>
             )}
-
-            <ThemeToggle />
-         </NavigationMenuList>
-      </NavigationMenu>
+         </div>
+      </>
    );
 }
 

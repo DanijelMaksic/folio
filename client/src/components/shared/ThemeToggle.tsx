@@ -9,17 +9,16 @@ function ThemeToggle() {
 
    return (
       <Button
-         variant="ghost"
          size="icon"
          onClick={toggle}
          aria-label={label}
          title={label}
-         className="bg-primary hover:bg-teal-600 dark:hover:bg-teal-300"
+         className="text-muted-foreground bg-transparent! hover:bg-stone-200! dark:hover:bg-stone-800! hover:text-primary border-none shadow-none"
       >
          {theme === 'dark' ? (
-            <Sun className="size-4 text-primary-foreground" />
+            <Sun className="size-4.5" />
          ) : (
-            <Moon className="size-4 text-primary-foreground" />
+            <Moon className="size-4.5" />
          )}
       </Button>
    );
