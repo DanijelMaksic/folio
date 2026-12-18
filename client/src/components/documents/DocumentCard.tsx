@@ -27,7 +27,7 @@ export function DocumentCard({
       <Link
          to={`/documents/${id}`}
          data-testid="document-card"
-         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5' : 'h-90 px-5 py-9'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
+         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5' : 'h-86 px-5 py-9'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
       >
          <span className="absolute inset-0 m-0 bg-linear-to-t from-stone-800 group-hover:from-stone-900 z-10 pointer-events-none transition duration-300 group-hover:saturate-120" />
          {coverImageUrl ? (

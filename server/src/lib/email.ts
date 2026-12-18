@@ -141,7 +141,7 @@ export const sendRoleRequestApprovedEmail = (to: string, role: string) =>
       to,
       subject: `You're now a ${role} on Folio`,
       html: `<p>Your request was approved. You now have <strong>${esc(role)}</strong> access.</p>
-             <p>Sign out and back in if you don't see the change.</p>`,
+      <p>Sign out and back in if you don't see the change.</p>`,
    });
 
 export const sendRoleRequestRejectedEmail = (to: string, reason?: string) =>
@@ -149,5 +149,5 @@ export const sendRoleRequestRejectedEmail = (to: string, reason?: string) =>
       to,
       subject: 'Your Folio role request',
       html: `<p>Your request for a higher role wasn't approved this time.</p>
-             ${reason ? `<p>Reason: ${esc(reason)}</p>` : ''}`,
+      ${reason ? `<p>Reason: ${esc(reason)}</p>` : ''}`,
    });

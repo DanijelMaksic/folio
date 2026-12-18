@@ -31,7 +31,7 @@ function Footer() {
         ];
 
    return (
-      <footer className="bg-background px-20 py-6 dark:bg-muted">
+      <footer className="bg-background border-t dark:border-none px-20 py-6 dark:bg-muted">
          <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4">
             <div className="max-w-sm">
                <Logo type="small" />

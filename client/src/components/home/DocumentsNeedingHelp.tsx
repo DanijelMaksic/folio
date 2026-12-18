@@ -18,7 +18,7 @@ function DocumentsNeedingHelp() {
          aria-labelledby="needs-help"
          className="w-full py-16 bg-background dark:bg-transparent dark:border-y shadow-md"
       >
-         <div className="max-w-6xl mx-auto">
+         <div className="max-w-4xl mx-auto">
             <div className="flex items-baseline justify-between gap-4">
                <h2
                   id="needs-help"
@@ -34,7 +34,7 @@ function DocumentsNeedingHelp() {
                </Link>
             </div>
 
-            <ul className="mt-4 grid grid-cols-4 gap-4">
+            <ul className="mt-4 grid grid-cols-3 gap-6">
                {isLoading
                   ? Array.from({ length: 3 }, (_, i) => (
                        <li

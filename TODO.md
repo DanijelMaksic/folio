@@ -11,10 +11,10 @@
 - OAuth (Google)
 - Preselect (focus) the first field in a form (modal)
 - Add edit and delete to notes in `UserNotes.tsx`
-- Add confirmation modal for approving role requests
 - Sort revision history by oldest and
 - Shortcuts for page viewer
 - Add rejected role request message to dashboard
+- Add "Featured" tag on collections
 
 ## Things to fix
 

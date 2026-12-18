@@ -102,8 +102,12 @@ function Note({ note }: { note: NoteData }) {
             </Link>
          )}
 
-         <div className="border dark:border-input/0 rounded-md bg-background dark:bg-input/30 flex-1 pt-3 pb-6 px-6">
-            <div className="flex items-center gap-1.5 text-sm mb-1">
+         <div
+            className={`border dark:border-input/0 rounded-md bg-background dark:bg-input/30 flex-1 pt-3 pb-6 px-6 ${isEditing ? 'pt-5' : 'pt-3'}`}
+         >
+            <div
+               className={`flex items-center gap-1.5 text-sm ${isEditing ? 'mb-2' : ''}`}
+            >
                <Link
                   to={`/users/${name}`}
                   className="font-semibold hover:underline underline-offset-4 hover:text-primary"

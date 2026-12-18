@@ -17,7 +17,7 @@ export default function CategorySidebar({ value, onChange }: Props) {
    });
 
    return (
-      <aside className="lg:sticky lg:top-24 lg:self-start mb-12">
+      <aside className="lg:sticky lg:top-24 lg:self-start">
          <div className="flex flex-wrap gap-x-2 gap-y-4">
             {categories.map((c) => (
                <button

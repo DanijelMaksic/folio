@@ -239,7 +239,7 @@ export default function Collections() {
             </div>
          </div>
 
-         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
+         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
             {isLoading ? (
                <div>Loading</div>
             ) : (
