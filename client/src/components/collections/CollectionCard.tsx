@@ -57,7 +57,6 @@ export function CollectionCard({
                         </>
                      )}
                   </div>
-
                   <h2 className="text-secondary-foreground text-3xl font-medium font-title leading-9.5 2xl:leading-9 lg:leading-9 md:leading-10 mt-2">
                      {title.length > (type === 'user' ? 60 : 100)
                         ? `${title.slice(0, type === 'user' ? 60 : 100)}...`

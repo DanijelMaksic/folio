@@ -31,15 +31,15 @@ const FAQS = [
 
 function Faq() {
    return (
-      <section aria-labelledby="faq" className="mb-20">
-         <h2 id="faq" className="font-serif text-2xl font-semibold">
+      <section aria-labelledby="faq" className="mb-32">
+         <h2 id="faq" className="font-serif text-3xl font-semibold">
             Frequently asked questions
          </h2>
 
-         <div className="mt-8 divide-y border-y">
+         <div className="mt-8 divide-y border-y w-xl">
             {FAQS.map((faq) => (
                <details key={faq.question} className="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-default list-none items-center justify-between gap-4 py-4 font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                      {faq.question}
                      <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
                   </summary>
@@ -48,7 +48,7 @@ function Faq() {
             ))}
          </div>
 
-         <p className="mt-4 text-sm text-muted-foreground">
+         <p className="mt-4 text-[1rem] text-muted-foreground">
             More in the{' '}
             <Link
                to="/guide"

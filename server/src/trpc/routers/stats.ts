@@ -20,7 +20,7 @@ export const statsRouter = router({
       const [totals] = await db
          .select({
             pages: countDistinct(transcriptions.pageId),
-            contributors: countDistinct(transcriptions.userId), // CONFIRM author column
+            contributors: countDistinct(transcriptions.userId),
          })
          .from(transcriptions)
          .innerJoin(pages, approved)

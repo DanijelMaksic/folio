@@ -9,30 +9,34 @@ function FeaturedCollections() {
    const { data: collections = [] } = trpc.collections.listFeatured.useQuery();
    const [index, setIndex] = useState(0);
 
-   const total = collections.length;
+   const totalDocuments = collections.length;
    const collection = collections[index] ?? collections[0];
 
    if (!collection) return <div>No featured collections</div>;
 
-   const go = (step: number) => setIndex((i) => (i + step + total) % total);
+   const { coverImageUrl, creatorName, categoryName, title, description, id } =
+      collection;
+
+   const go = (step: number) =>
+      setIndex((i) => (i + step + totalDocuments) % totalDocuments);
 
    const { detail } = useCloudinaryUrl();
 
    return (
       <section aria-labelledby="featured" className="max-w-5xl">
-         <h2 id="featured" className="font-serif text-2xl font-semibold">
+         <h2 id="featured" className="font-serif text-3xl font-semibold">
             Featured collections
          </h2>
 
-         <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-lg border bg-card">
-            {collection.coverImageUrl ? (
+         <div className="mt-8 grid grid-cols-[1fr_2fr] overflow-hidden rounded-lg bg-card shadow-sm">
+            {coverImageUrl ? (
                <img
-                  src={detail(collection.coverImageUrl, 450)}
+                  src={detail(coverImageUrl, 450)}
                   alt=""
-                  className="h-70 w-full object-cover"
+                  className="h-100 w-full object-cover"
                />
             ) : (
-               <div className="h-70 min-w-70 bg-stone-300 dark:bg-stone-800 flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
+               <div className="h-100 w-full bg-stone-300 dark:bg-stone-800  flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
                   <Library size={100} />
                   <span className="font-bold text-lg uppercase text-stone-500/70 dark:text-stone-600">
                      No documents
@@ -40,29 +44,50 @@ function FeaturedCollections() {
                </div>
             )}
 
-            <div className="flex min-w-0 flex-col justify-center gap-3 p-8">
-               <h3 className="font-serif text-xl font-semibold">
-                  {collection.title}
-               </h3>
-               <p className="line-clamp-3 text-muted-foreground">
-                  {collection.description}
-               </p>
+            <div className="flex flex-col justify-between px-8 py-9">
+               <div>
+                  <div className="space-x-2 text-[1rem] text-muted-foreground mb-1">
+                     <span>{creatorName ?? 'Deleted user'}</span>
+                     <span>•</span>
+
+                     <span>
+                        {totalDocuments}{' '}
+                        {Number(totalDocuments) === 1
+                           ? 'Document'
+                           : 'Documents'}
+                     </span>
+                     {categoryName && (
+                        <>
+                           <span>•</span>
+                           <span>{categoryName}</span>
+                        </>
+                     )}
+                  </div>
+
+                  <h3 className="font-serif text-2xl font-semibold mb-3 line-clamp-2">
+                     {title}
+                  </h3>
+                  <p className="line-clamp-6 text-muted-foreground">
+                     {description}
+                  </p>
+               </div>
+
                <Link
-                  to={`/collections/${collection.id}`} // CONFIRM route
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  to={`/collections/${id}`}
+                  className="font-semibold text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition"
                >
                   View collection
                </Link>
             </div>
          </div>
 
-         {total > 1 && (
-            <div className="mt-4 flex items-center justify-end gap-2">
+         {totalDocuments > 1 && (
+            <div className="mt-4 flex items-center justify-end gap-3">
                <span
                   aria-live="polite"
-                  className="text-sm text-muted-foreground"
+                  className="text-[1rem] text-muted-foreground mr-3"
                >
-                  {(index % total) + 1} / {total}
+                  {(index % totalDocuments) + 1} / {totalDocuments}
                </span>
                <Button
                   variant="outline"
@@ -70,7 +95,7 @@ function FeaturedCollections() {
                   aria-label="Previous collection"
                   onClick={() => go(-1)}
                >
-                  <ChevronLeft />
+                  <ChevronLeft className="size-5" />
                </Button>
                <Button
                   variant="outline"
@@ -78,7 +103,7 @@ function FeaturedCollections() {
                   aria-label="Next collection"
                   onClick={() => go(1)}
                >
-                  <ChevronRight />
+                  <ChevronRight className="size-5" />
                </Button>
             </div>
          )}

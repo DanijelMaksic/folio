@@ -39,3 +39,4 @@
 - In zod schemas, refactor duplicate fields
 - Switch tooltips to aria labels in some places
 - Abstract the repeated SQL queries (such as in `collections.ts` router)
+- Add line-clamp-x where manual title slicing is used

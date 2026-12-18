@@ -16,25 +16,25 @@ function DocumentsNeedingHelp() {
    return (
       <section
          aria-labelledby="needs-help"
-         className="w-full py-16 bg-background dark:bg-muted"
+         className="w-full py-16 bg-background dark:bg-transparent dark:border-y shadow-md"
       >
-         <div className="max-w-4xl mx-auto">
+         <div className="max-w-6xl mx-auto">
             <div className="flex items-baseline justify-between gap-4">
                <h2
                   id="needs-help"
-                  className="font-serif text-2xl font-semibold"
+                  className="font-serif text-3xl font-semibold"
                >
                   Documents needing help with transcribing
                </h2>
                <Link
                   to="/documents?status=in-progress&sort=most-completed"
-                  className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                  className="font-semibold text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition"
                >
-                  View all
+                  View all documents
                </Link>
             </div>
 
-            <ul className="mt-8 grid grid-cols-3 gap-4">
+            <ul className="mt-4 grid grid-cols-4 gap-4">
                {isLoading
                   ? Array.from({ length: 3 }, (_, i) => (
                        <li

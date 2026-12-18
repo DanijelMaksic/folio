@@ -19,7 +19,7 @@ function HowItWorks() {
          aria-labelledby="how-it-works"
          className="max-w-5xl px-16 py-12 bg-background dark:bg-muted dark:shadow-none rounded-md shadow-lg"
       >
-         <h2 id="how-it-works" className="font-serif text-2xl font-semibold">
+         <h2 id="how-it-works" className="font-serif text-3xl font-semibold">
             How it works
          </h2>
 
@@ -28,12 +28,12 @@ function HowItWorks() {
                <li key={step.title} className="border-t pt-4">
                   <span
                      aria-hidden="true"
-                     className="font-serif text-3xl text-primary"
+                     className="font-serif text-4xl text-primary"
                   >
                      {i + 1}
                   </span>
-                  <h3 className="mt-2 font-semibold">{step.title}</h3>
-                  <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+                  <h3 className="mt-2 font-semibold text-xl">{step.title}</h3>
+                  <p className="mt-1 max-w-prose text-[1rem] text-muted-foreground">
                      {step.text}
                   </p>
                </li>
