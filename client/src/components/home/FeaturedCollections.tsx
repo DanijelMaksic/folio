@@ -67,7 +67,7 @@ function FeaturedCollections() {
                   <h3 className="font-serif text-2xl font-semibold mb-3 line-clamp-2">
                      {title}
                   </h3>
-                  <p className="line-clamp-6 text-muted-foreground">
+                  <p className="line-clamp-8 text-muted-foreground">
                      {description}
                   </p>
                </div>

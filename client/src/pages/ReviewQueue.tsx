@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { trpc } from '../lib/trpc';
 import { useSession } from '../lib/auth-client';
 import { isEditor } from '@folio/shared';
@@ -22,7 +22,6 @@ const SORT_LABELS: Record<ItemSort, string> = {
 };
 
 export default function ReviewQueue() {
-   const navigate = useNavigate();
    const { data: session } = useSession();
    const [searchParams, setSearchParams] = useSearchParams();
 
@@ -46,7 +45,6 @@ export default function ReviewQueue() {
    );
 
    if (!isEditor(session?.user?.globalRole)) {
-      navigate('/');
       return <div>403 Forbidden</div>;
    }
 

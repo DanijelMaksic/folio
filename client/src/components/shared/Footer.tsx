@@ -5,29 +5,6 @@ import { useSession } from '@/lib/auth-client';
 const linkStyle =
    'text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4';
 
-function FooterNav({
-   title,
-   links,
-}: {
-   title: string;
-   links: { to: string; label: string; state?: { card: string } }[];
-}) {
-   return (
-      <nav aria-label={title}>
-         <h2 className="text-sm font-semibold">{title}</h2>
-         <ul className="mt-3 flex flex-col gap-2">
-            {links.map((link) => (
-               <li key={link.to}>
-                  <Link to={link.to} className={linkStyle} state={link.state}>
-                     {link.label}
-                  </Link>
-               </li>
-            ))}
-         </ul>
-      </nav>
-   );
-}
-
 function Footer() {
    const { data: session } = useSession();
    const user = session?.user;
@@ -54,31 +31,41 @@ function Footer() {
         ];
 
    return (
-      <footer className="bg-background px-20 py-8 dark:bg-muted">
-         <div className="flex gap-12 pb-2">
-            <div className="max-w-xs">
+      <footer className="bg-background px-20 py-6 dark:bg-muted">
+         <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4">
+            <div className="max-w-sm">
                <Logo type="small" />
-               <p className="mt-3 text-sm text-muted-foreground">
+               <p className="mt-2 text-sm text-muted-foreground">
                   Collaborative transcription of historical documents.
+               </p>
+               <p className="mt-2 mb-1 text-xs text-muted-foreground">
+                  © 2026. Project for portfolio purposes.{' '}
+                  <a
+                     href="https://github.com/DanijelMaksic/folio"
+                     target="_blank"
+                     rel="noreferrer"
+                     className="hover:text-primary hover:underline underline-offset-4"
+                  >
+                     Source code
+                  </a>
                </p>
             </div>
 
-            <div className="flex gap-16">
-               <FooterNav title="Explore" links={explore} />
-               <FooterNav title="Account" links={account} />
-            </div>
-         </div>
-
-         <div className="mt-10 flex items-center justify-between gap-4 border-t pt-6 text-sm text-muted-foreground">
-            <span>© 2026. Project for portfolio purposes.</span>
-            <a
-               href="https://github.com/DanijelMaksic/folio"
-               target="_blank"
-               rel="noreferrer"
-               className="hover:text-primary hover:underline underline-offset-4"
-            >
-               Source code on GitHub
-            </a>
+            <nav aria-label="Footer">
+               <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  {[...explore, ...account].map((link) => (
+                     <li key={link.to + link.label}>
+                        <Link
+                           to={link.to}
+                           className={linkStyle}
+                           state={link.state}
+                        >
+                           {link.label}
+                        </Link>
+                     </li>
+                  ))}
+               </ul>
+            </nav>
          </div>
       </footer>
    );

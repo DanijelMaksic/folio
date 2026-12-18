@@ -21,7 +21,7 @@ function Hero() {
             </Link>
             <Link
                to="sign-in"
-               className="border-2 border-stone-400 dark:border-stone-600 text-lg px-4 py-2 rounded-md hover:border-primary! transition hover:text-teal-900 dark:hover:text-primary"
+               className="border-2 border-stone-400 dark:border-stone-600 text-lg px-4 py-2 rounded-md hover:border-primary! transition hover:text-primary-hover dark:hover:text-primary"
             >
                Sign in
             </Link>

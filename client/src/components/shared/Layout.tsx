@@ -15,6 +15,7 @@ function Layout() {
                : 'flex flex-col min-h-screen'
          }
       >
+         <ScrollToTop />
          {!focusMode && <Header />}
          <main
             className={
@@ -23,7 +24,6 @@ function Layout() {
                   : 'flex-1 bg-secondary dark:bg-background  '
             }
          >
-            <ScrollToTop />
             <Outlet />
          </main>
          {!focusMode && <Footer />}
