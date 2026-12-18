@@ -1,5 +1,6 @@
 import Footer from '@/components/shared/Footer';
 import Header from '@/components/shared/Header';
+import ScrollToTop from '@/components/shared/ScrollToTop';
 import { useViewerStore } from '@/store/useViewerStore';
 import { Outlet } from 'react-router-dom';
 
@@ -22,6 +23,7 @@ function Layout() {
                   : 'flex-1 bg-secondary dark:bg-background  '
             }
          >
+            <ScrollToTop />
             <Outlet />
          </main>
          {!focusMode && <Footer />}

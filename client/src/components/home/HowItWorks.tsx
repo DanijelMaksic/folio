@@ -23,7 +23,7 @@ function HowItWorks() {
             How it works
          </h2>
 
-         <ol className="mt-8 grid gap-8 md:grid-cols-3">
+         <ol className="mt-8 grid gap-14 md:grid-cols-3">
             {STEPS.map((step, i) => (
                <li key={step.title} className="border-t pt-4">
                   <span

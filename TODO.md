@@ -20,7 +20,6 @@
 
 - Fix E2E tests
 - When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page
-- When navigating, scroll position is saved
 - Error message styles in dark mode
 - When adding category that already exists, unfriendly UX error appears
 - Reject role request button style in dark mode

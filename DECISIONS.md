@@ -744,3 +744,5 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 - Signed out user can upload a document through empty placeholder
 
 - Tooltip styles being inverted (dark mode styles are active in light mode)
+
+- When navigating, scroll position is saved, so the user has to scroll up. Fixed by adding `<ScrollToTop />` to the `<Layout />` component
