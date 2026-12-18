@@ -12,6 +12,8 @@ function FeaturedCollections() {
    const totalDocuments = collections.length;
    const collection = collections[index] ?? collections[0];
 
+   const { detail } = useCloudinaryUrl();
+
    if (!collection) return <div>No featured collections</div>;
 
    const { coverImageUrl, creatorName, categoryName, title, description, id } =
@@ -20,23 +22,21 @@ function FeaturedCollections() {
    const go = (step: number) =>
       setIndex((i) => (i + step + totalDocuments) % totalDocuments);
 
-   const { detail } = useCloudinaryUrl();
-
    return (
       <section aria-labelledby="featured" className="max-w-5xl">
          <h2 id="featured" className="font-serif text-3xl font-semibold">
             Featured collections
          </h2>
 
-         <div className="mt-8 grid grid-cols-[1fr_2fr] overflow-hidden rounded-lg bg-card shadow-sm">
+         <div className="mt-8 h-106 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] overflow-hidden rounded-lg bg-card shadow-sm">
             {coverImageUrl ? (
                <img
                   src={detail(coverImageUrl, 450)}
                   alt=""
-                  className="h-100 w-full object-cover"
+                  className="h-full w-full object-cover"
                />
             ) : (
-               <div className="h-100 w-full bg-stone-300 dark:bg-stone-800  flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
+               <div className="h-full w-full bg-stone-300 dark:bg-stone-800  flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
                   <Library size={100} />
                   <span className="font-bold text-lg uppercase text-stone-500/70 dark:text-stone-600">
                      No documents
@@ -44,9 +44,9 @@ function FeaturedCollections() {
                </div>
             )}
 
-            <div className="flex flex-col justify-between px-8 py-9">
+            <div className="min-h-0 flex flex-col justify-between px-8 py-9">
                <div>
-                  <div className="space-x-2 text-[1rem] text-muted-foreground mb-1">
+                  <div className="space-x-2 text-sm text-muted-foreground mb-1">
                      <span>{creatorName ?? 'Deleted user'}</span>
                      <span>•</span>
 
