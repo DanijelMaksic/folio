@@ -1,16 +1,18 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
 import { ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 
 interface Section {
    id: string;
    title: string;
+
    content: ReactNode;
 }
 
 interface GuidePage {
    id: string;
    title: string;
+   description: string;
    sections: Section[];
 }
 
@@ -46,6 +48,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'getting-started',
       title: 'Getting Started',
+      description: 'description',
       sections: [
          {
             id: 'why-transcribe',
@@ -102,6 +105,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'basic-rules',
       title: 'Basic Rules',
+      description: 'description',
       sections: [
          {
             id: 'original-spelling',
@@ -135,6 +139,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'conventions',
       title: 'Transcription Conventions',
+      description: 'description',
       sections: [
          {
             id: 'formatting',
@@ -161,6 +166,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'reading-cursive',
       title: 'Reading Cursive Handwriting',
+      description: 'description',
       sections: [
          {
             id: 'formatting',
@@ -187,6 +193,8 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'shortcuts',
       title: 'Shortcuts',
+      description:
+         'Learn how to use the keyboard to format, save and submit your transcriptions, move between the pages of a document, zoom, rotate and flip the page image, and apply image filters to make faded or hard-to-read text easier to see.',
       sections: [
          {
             id: 'transcription-shortcuts',
@@ -397,6 +405,7 @@ export const GUIDELINES_PAGES: GuidePage[] = [
    {
       id: 'how-to-review',
       title: 'How To Review',
+      description: 'description',
       sections: [
          {
             id: 'formatting',

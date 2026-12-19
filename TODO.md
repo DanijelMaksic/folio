@@ -11,9 +11,9 @@
 - OAuth (Google)
 - Preselect (focus) the first field in a form (modal)
 - Add edit and delete to notes in `UserNotes.tsx`
-- Sort revision history by oldest and
+- Sort revision history by newest and oldest
 - Add rejected role request message to dashboard
-- Save current transcription progress in localStorage
+- Save current transcription progress in `localStorage`
 
 ## Things to fix
 

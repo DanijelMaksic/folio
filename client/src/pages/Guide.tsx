@@ -33,6 +33,10 @@ function Guide() {
       return () => obs.disconnect();
    }, [currentPage]);
 
+   useEffect(() => {
+      window.scrollTo(0, 0);
+   }, [rawGuide]);
+
    const goToPage = (id: string) => {
       setSearchParams(
          (prev) => {
@@ -94,7 +98,12 @@ function Guide() {
             ref={articleRef}
             className="wscroll-mt-24 pr-4 space-y-10 text-[1rem] leading-7"
          >
-            <h1 className="text-2xl font-semibold">{currentPage.title}</h1>
+            <div className="flex flex-col gap-4">
+               <h1 className="text-2xl font-semibold">{currentPage.title}</h1>
+               <p className="text-muted-foreground mr-62">
+                  {currentPage.description}
+               </p>
+            </div>
 
             {currentPage.sections.map((s) => (
                <section key={s.id} className="space-y-3">
