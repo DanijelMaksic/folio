@@ -727,6 +727,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Added rotate, flip and image filters to page viewer
 
+- Implemented shortcuts for page viewer and image filters
+
 **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

@@ -12,9 +12,8 @@
 - Preselect (focus) the first field in a form (modal)
 - Add edit and delete to notes in `UserNotes.tsx`
 - Sort revision history by oldest and
-- Shortcuts for page viewer
 - Add rejected role request message to dashboard
-- Add "Featured" tag on collections
+- Save current transcription progress in localStorage
 
 ## Things to fix
 

@@ -1,8 +1,6 @@
 import { DEFAULT_VIEW, useViewerStore } from '@/store/useViewerStore';
 import type { PageBase } from '@shared';
 import {
-   FlipHorizontal,
-   FlipHorizontal2,
    FlipVertical2,
    Maximize,
    Minimize,
@@ -25,6 +23,7 @@ import {
    TooltipContent,
    TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useViewerShortcuts } from '@/hooks/useViewerShortcuts';
 
 const ICON_SIZE = 26;
 const ICON_STYLE = 'hover:text-primary transition duration-100 p-1 rounded-md';
@@ -59,12 +58,14 @@ function FilterSlider({
    value,
    min,
    max,
+   autoFocus,
    onChange,
 }: {
    label: string;
    value: number;
    min: number;
    max: number;
+   autoFocus?: boolean;
    onChange: (v: number) => void;
 }) {
    return (
@@ -73,6 +74,7 @@ function FilterSlider({
          <input
             type="range"
             min={min}
+            autoFocus={autoFocus}
             max={max}
             value={value}
             onChange={(e) => onChange(Number(e.target.value))}
@@ -107,7 +109,26 @@ const Controls = ({
       setView(pageId, { rotation: view.rotation + delta });
 
    return (
-      <div className="absolute left-1/2 top-4 z-10 -translate-x-1/2">
+      <div
+         className="absolute left-1/2 top-4 z-10 -translate-x-1/2"
+         onKeyDown={(e) => {
+            if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+
+            const sliders = Array.from(
+               e.currentTarget.querySelectorAll<HTMLInputElement>(
+                  'input[type=range]',
+               ),
+            );
+            const i = sliders.indexOf(
+               document.activeElement as HTMLInputElement,
+            );
+            if (i === -1) return;
+
+            e.preventDefault(); // stops the value from changing
+            const next = e.key === 'ArrowDown' ? i + 1 : i - 1;
+            sliders[(next + sliders.length) % sliders.length].focus();
+         }}
+      >
          <div className="tools flex items-center justify-center gap-2 rounded-full bg-secondary px-4 py-1 shadow-md">
             <Control label="Zoom in" handler={() => zoomIn()}>
                <ZoomIn size={ICON_SIZE} className={ICON_STYLE} />
@@ -196,6 +217,7 @@ const Controls = ({
                   value={view.brightness}
                   min={50}
                   max={200}
+                  autoFocus
                   onChange={(brightness) => setView(pageId, { brightness })}
                />
                <FilterSlider
@@ -239,6 +261,59 @@ const TransformTracker = ({ pageId }: { pageId: string }) => {
    return null;
 };
 
+function ViewerShortcuts({
+   pageId,
+   onToggleFullscreen,
+   filtersOpen,
+   setFiltersOpen,
+   onUse,
+}: {
+   pageId: string;
+   onToggleFullscreen: () => void;
+   filtersOpen: boolean;
+   setFiltersOpen: (open: boolean) => void;
+   onUse: () => void;
+}) {
+   const { zoomIn, zoomOut, setTransform } = useControls();
+   const { setView, views } = useViewerStore();
+   const view = views[pageId] ?? DEFAULT_VIEW;
+
+   useViewerShortcuts(
+      {
+         '+': () => zoomIn(),
+         '-': () => zoomOut(),
+         '0': () => {
+            if (filtersOpen) {
+               setView(pageId, {
+                  brightness: DEFAULT_VIEW.brightness,
+                  contrast: DEFAULT_VIEW.contrast,
+                  grayscale: DEFAULT_VIEW.grayscale,
+                  invert: DEFAULT_VIEW.invert,
+               });
+            } else {
+               setTransform(0, 0, 1);
+               setView(pageId, {
+                  rotation: DEFAULT_VIEW.rotation,
+                  flipped: DEFAULT_VIEW.flipped,
+               });
+            }
+         },
+         l: () => setView(pageId, { rotation: view.rotation - 90 }),
+         r: () => setView(pageId, { rotation: view.rotation + 90 }),
+         h: () => setView(pageId, { flipped: !view.flipped }),
+         i: () => setFiltersOpen(!filtersOpen),
+         g: () =>
+            setView(pageId, { grayscale: view.grayscale === 0 ? 100 : 0 }),
+         n: () => setView(pageId, { invert: view.invert === 0 ? 100 : 0 }),
+         ...(filtersOpen && { escape: () => setFiltersOpen(false) }),
+         ...(document.fullscreenEnabled && { f: onToggleFullscreen }),
+      },
+      onUse,
+   );
+
+   return null;
+}
+
 function PageViewer({ page }: { page: PageBase | undefined }) {
    const { viewers, focusMode, views } = useViewerStore();
    const savedState = viewers[page?.id ?? ''];
@@ -246,7 +321,10 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
    const [isHovered, setIsHovered] = useState(false);
    const [isFullscreen, setIsFullscreen] = useState(false);
    const [filtersOpen, setFiltersOpen] = useState(false);
+
    const containerRef = useRef<HTMLDivElement>(null);
+   const [keyboardActive, setKeyboardActive] = useState(false);
+   const hideTimer = useRef<number>(undefined);
 
    useEffect(() => {
       const el = containerRef.current;
@@ -259,6 +337,17 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
          }
       };
    }, []);
+
+   const flashControls = () => {
+      setKeyboardActive(true);
+      window.clearTimeout(hideTimer.current);
+      hideTimer.current = window.setTimeout(
+         () => setKeyboardActive(false),
+         2500,
+      );
+   };
+
+   useEffect(() => () => window.clearTimeout(hideTimer.current), []);
 
    function toggleFullscreen() {
       if (document.fullscreenElement) {
@@ -313,7 +402,15 @@ function PageViewer({ page }: { page: PageBase | undefined }) {
                justifyContent: 'center',
             }}
          >
-            {isHovered && (
+            <ViewerShortcuts
+               pageId={page.id}
+               onToggleFullscreen={toggleFullscreen}
+               filtersOpen={filtersOpen}
+               setFiltersOpen={setFiltersOpen}
+               onUse={flashControls}
+            />
+
+            {(isHovered || keyboardActive || filtersOpen) && (
                <Controls
                   pageId={page.id}
                   isFullscreen={isFullscreen}

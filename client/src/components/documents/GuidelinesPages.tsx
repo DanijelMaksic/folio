@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
 import { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
@@ -192,108 +192,204 @@ export const GUIDELINES_PAGES: GuidePage[] = [
             id: 'transcription-shortcuts',
             title: 'Transcription Shortcuts',
             content: (
-               <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
-                  <ShortcutRow
-                     label="Save transcription"
-                     keys={
-                        <>
-                           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
-                        </>
-                     }
-                  />
-                  <ShortcutRow
-                     label="Submit transcription"
-                     keys={
-                        <>
-                           <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>
-                        </>
-                     }
-                  />
-                  <ShortcutRow
-                     label="Italic"
-                     keys={
-                        <>
-                           <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd>
-                        </>
-                     }
-                  />
-                  <ShortcutRow
-                     label="Underline"
-                     keys={
-                        <>
-                           <Kbd>Ctrl</Kbd>+<Kbd>U</Kbd>
-                        </>
-                     }
-                  />
-                  <ShortcutRow
-                     label="Cross out"
-                     keys={
-                        <>
-                           <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>X</Kbd>
-                        </>
-                     }
-                  />
-               </dl>
+               <>
+                  <p>
+                     Use these while you type in the transcription box. On Mac,
+                     use <Kbd>Cmd</Kbd> instead of <Kbd>Ctrl</Kbd>.
+                  </p>
+
+                  <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
+                     <ShortcutRow
+                        label="Save transcription"
+                        keys={
+                           <>
+                              <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Submit transcription"
+                        keys={
+                           <>
+                              <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Italic"
+                        keys={
+                           <>
+                              <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Underline"
+                        keys={
+                           <>
+                              <Kbd>Ctrl</Kbd>+<Kbd>U</Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Cross out"
+                        keys={
+                           <>
+                              <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>X</Kbd>
+                           </>
+                        }
+                     />
+                  </dl>
+               </>
             ),
          },
          {
             id: 'navigation-shortcuts',
             title: 'Navigation Shortcuts',
             content: (
-               <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
-                  <ShortcutRow
-                     label="Previous page"
-                     keys={
-                        <>
-                           <Kbd>Alt</Kbd>+
-                           <Kbd>
-                              <ArrowLeft size={12} aria-label="Left arrow" />
-                           </Kbd>
-                        </>
-                     }
-                  />
-                  <ShortcutRow
-                     label="Next page"
-                     keys={
-                        <>
-                           <Kbd>Alt</Kbd>+
-                           <Kbd>
-                              <ArrowRight size={12} aria-label="Right arrow" />
-                           </Kbd>
-                        </>
-                     }
-                  />
-               </dl>
+               <>
+                  <p>
+                     Move between the pages of a document without leaving the
+                     keyboard.
+                  </p>
+
+                  <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
+                     <ShortcutRow
+                        label="Previous page"
+                        keys={
+                           <>
+                              <Kbd>Alt</Kbd>+
+                              <Kbd>
+                                 <ArrowLeft size={12} aria-label="Left arrow" />
+                              </Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Next page"
+                        keys={
+                           <>
+                              <Kbd>Alt</Kbd>+
+                              <Kbd>
+                                 <ArrowRight
+                                    size={12}
+                                    aria-label="Right arrow"
+                                 />
+                              </Kbd>
+                           </>
+                        }
+                     />
+                  </dl>
+               </>
             ),
          },
          {
             id: 'viewer-shortcuts',
             title: 'Viewer Shortcuts',
             content: (
-               <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
-                  <ShortcutRow
-                     label="Previous page"
-                     keys={
-                        <>
-                           <Kbd>Alt</Kbd>+
-                           <Kbd>
-                              <ArrowLeft size={12} aria-label="Left arrow" />
-                           </Kbd>
-                        </>
-                     }
-                  />
-                  <ShortcutRow
-                     label="Next page"
-                     keys={
-                        <>
-                           <Kbd>Alt</Kbd>+
-                           <Kbd>
-                              <ArrowRight size={12} aria-label="Right arrow" />
-                           </Kbd>
-                        </>
-                     }
-                  />
-               </dl>
+               <>
+                  <p>
+                     Control the page image. These work anywhere on the page,
+                     except while you type in a text field.
+                  </p>
+                  <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
+                     <ShortcutRow label="Zoom in" keys={<Kbd>+</Kbd>} />
+                     <ShortcutRow label="Zoom out" keys={<Kbd>-</Kbd>} />
+                     <ShortcutRow label="Rotate left" keys={<Kbd>L</Kbd>} />
+                     <ShortcutRow label="Rotate right" keys={<Kbd>R</Kbd>} />
+                     <ShortcutRow
+                        label="Flip horizontally"
+                        keys={<Kbd>H</Kbd>}
+                     />
+                     <ShortcutRow label="Reset view" keys={<Kbd>0</Kbd>} />
+                     <ShortcutRow
+                        label="Open or close image filters"
+                        keys={<Kbd>I</Kbd>}
+                     />
+                     <ShortcutRow label="Fullscreen" keys={<Kbd>F</Kbd>} />
+                  </dl>
+               </>
+            ),
+         },
+         {
+            id: 'filters-shortcuts',
+            title: 'Image Filter Shortcuts',
+            content: (
+               <>
+                  <p>
+                     Adjust the image to make faded or low-contrast text easier
+                     to read. Press <Kbd>I</Kbd> to open the filters first.
+                  </p>
+
+                  <dl className="rounded-lg border bg-white/50 dark:bg-muted/30 px-4">
+                     <ShortcutRow
+                        label="Switch filter"
+                        keys={
+                           <>
+                              <Kbd>
+                                 <ArrowUp size={12} aria-label="Up arrow" />
+                              </Kbd>
+                              <Kbd>
+                                 <ArrowDown size={12} aria-label="Down arrow" />
+                              </Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Adjust filter"
+                        keys={
+                           <>
+                              <Kbd>
+                                 <ArrowLeft size={12} aria-label="Left arrow" />
+                              </Kbd>
+                              <Kbd>
+                                 <ArrowRight
+                                    size={12}
+                                    aria-label="Right arrow"
+                                 />
+                              </Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Adjust filter in larger steps"
+                        keys={
+                           <>
+                              <Kbd>Page Up</Kbd>
+                              <Kbd>Page Down</Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Jump to min/max value"
+                        keys={
+                           <>
+                              <Kbd>Home</Kbd>
+                              <Kbd>End</Kbd>
+                           </>
+                        }
+                     />
+                     <ShortcutRow
+                        label="Toggle grayscale"
+                        keys={<Kbd>G</Kbd>}
+                     />
+                     <ShortcutRow label="Toggle invert" keys={<Kbd>N</Kbd>} />
+                     <ShortcutRow label="Reset view" keys={<Kbd>0</Kbd>} />
+                     <ShortcutRow
+                        label="Reset filters (while filters are open)"
+                        keys={<Kbd>0</Kbd>}
+                     />
+                     <ShortcutRow
+                        label="Close filters"
+                        keys={
+                           <>
+                              <Kbd>Esc</Kbd>
+                              <Kbd>I</Kbd>
+                           </>
+                        }
+                     />
+                  </dl>
+               </>
             ),
          },
       ],
