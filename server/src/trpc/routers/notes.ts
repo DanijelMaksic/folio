@@ -101,6 +101,7 @@ export const notesRouter = router({
             .returning();
          if (!updated) throw new TRPCError({ code: 'NOT_FOUND' });
 
+         console.log(updated);
          return updated;
       }),
 
@@ -154,6 +155,7 @@ export const notesRouter = router({
                   createdAt: notes.createdAt,
                   updatedAt: notes.updatedAt,
                   pageId: pages.id,
+                  userId: notes.userId,
                   pageNumber: pages.pageNumber,
                   pageTitle: pages.title,
                   documentId: documents.id,

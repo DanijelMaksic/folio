@@ -6,6 +6,7 @@ import AppPagination from '@/components/shared/AppPagination';
 import NoNotes from '@/components/shared/NoNotes';
 import { MessageSquareText, SearchX } from 'lucide-react';
 import NoSearchResults from '@/components/shared/NoSearchResults';
+import UserNote from '@/components/users/UserNote';
 
 const SORTS = ['newest', 'oldest'] as const;
 
@@ -63,35 +64,7 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
          ) : (
             <div className="flex flex-col gap-3">
                {notes.map((n) => (
-                  <div
-                     key={n.id}
-                     className="border rounded-md bg-muted py-3 px-6"
-                  >
-                     <div className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground mb-1">
-                        <Link
-                           to={`/documents/${n.documentId}/pages/${n.pageNumber}`}
-                           className="hover:underline text-primary underline-offset-4"
-                        >
-                           {n.documentTitle}
-                        </Link>
-                        <span>•</span>
-                        <Link
-                           to={`/documents/${n.documentId}/pages/${n.pageNumber}`}
-                           className="hover:underline text-primary underline-offset-4"
-                        >
-                           {n.pageTitle}
-                        </Link>
-                        <span>•</span>
-                        <span>
-                           {new Date(n.createdAt).toLocaleDateString()}
-                           {new Date(n.updatedAt) > new Date(n.createdAt) &&
-                              ' (edited)'}
-                        </span>
-                     </div>
-                     <p className="whitespace-pre-wrap break-words">
-                        {n.content}
-                     </p>
-                  </div>
+                  <UserNote note={n} key={n.id} />
                ))}
             </div>
          )}
