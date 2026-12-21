@@ -5,9 +5,8 @@
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
 - Warning modal when user tries to navigate away from transcription panel
-- Sorting categories by most docs and most cols (in `CategorySettings.tsx`)
 - OAuth (Google)
-- Sort revision history by newest and oldest
+- Sorting categories by most docs and most cols (in `CategorySettings.tsx`)
 - Add rejected role request message to dashboard
 - Save current transcription progress in `localStorage`
 

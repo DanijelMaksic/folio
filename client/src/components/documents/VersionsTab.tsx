@@ -62,13 +62,13 @@ function VersionsTab() {
          <div className="flex items-center justify-between">
             <h2 className="text-lg font-medium">Version history</h2>
 
-            {versions && (
+            {!!versions?.length && (
                <div className="flex items-center gap-2.5">
                   <span className="pl-3">
                      <ArrowUpDown className="text-stone-500" size={20} />
                   </span>
 
-                  <DropdownMenu modal={false} disabled={!versions.length}>
+                  <DropdownMenu modal={false}>
                      <DropdownMenuTrigger
                         render={
                            <Button
@@ -109,7 +109,13 @@ function VersionsTab() {
                   strokeWidth={1.2}
                   className="text-stone-400 dark:text-stone-700"
                />
-               <span>No approved transcriptions yet</span>
+               <div className="flex flex-col items-center">
+                  <span>No approved transcriptions yet</span>
+                  <span>
+                     A version is saved here every time a transcription is
+                     approved
+                  </span>
+               </div>
             </div>
          ) : (
             <ul className="space-y-3">

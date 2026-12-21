@@ -320,8 +320,24 @@ export const transcriptionsRouter = router({
 
    // Returns the full edit history for a transcription, newest first
    getRevisions: protectedProcedure
-      .input(z.object({ transcriptionId: z.string() }))
+      .input(
+         z.object({
+            transcriptionId: z.string(),
+            sort: z.enum(['newest', 'oldest']).default('newest'),
+         }),
+      )
       .query(async ({ ctx, input }) => {
+         const orderBy = {
+            newest: [
+               desc(transcriptionRevisions.savedAt),
+               desc(transcriptionRevisions.id),
+            ],
+            oldest: [
+               asc(transcriptionRevisions.savedAt),
+               asc(transcriptionRevisions.id),
+            ],
+         }[input.sort];
+
          const [existing] = await db
             .select()
             .from(transcriptions)
@@ -341,7 +357,7 @@ export const transcriptionsRouter = router({
                   input.transcriptionId,
                ),
             )
-            .orderBy(desc(transcriptionRevisions.savedAt));
+            .orderBy(...orderBy);
       }),
 
    listQueue: protectedProcedure

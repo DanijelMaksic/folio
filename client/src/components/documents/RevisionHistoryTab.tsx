@@ -2,18 +2,39 @@ import TranscriptionText from '@/components/documents/TranscriptionText';
 import { useSession } from '@/lib/auth-client';
 import { trpc } from '@/lib/trpc';
 import { isContributor } from '@shared';
-import { FileClock } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { ArrowUpDown, Check, ChevronDown, FileClock } from 'lucide-react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import {
+   DropdownMenu,
+   DropdownMenuContent,
+   DropdownMenuItem,
+   DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+
+type RevisionsSort = 'newest' | 'oldest';
+
+const SORTS: RevisionsSort[] = ['newest', 'oldest'];
+
+const SORT_LABELS: Record<RevisionsSort, string> = {
+   newest: 'Newest',
+   oldest: 'Oldest',
+};
 
 function RevisionHistoryTab() {
    const { id: documentId, pageNumber } = useParams<{
       id: string;
       pageNumber: string;
    }>();
-   const { data: session, isPending } = useSession();
+   const { data: session } = useSession();
    const user = session?.user;
+   const [searchParams, setSearchParams] = useSearchParams();
 
    const canTranscribe = isContributor(user?.globalRole);
+
+   const rawSort = searchParams.get('sort') as RevisionsSort | null;
+   const sort: RevisionsSort =
+      rawSort && SORTS.includes(rawSort) ? rawSort : 'newest';
 
    const { data: page } = trpc.pages.getByPageNumber.useQuery({
       documentId: documentId!,
@@ -27,12 +48,21 @@ function RevisionHistoryTab() {
       },
    );
 
-   const { data: revisions } = trpc.transcriptions.getRevisions.useQuery(
-      { transcriptionId: transcription?.id ?? '' },
-      { enabled: !!transcription },
-   );
+   const { data: revisions, isLoading } =
+      trpc.transcriptions.getRevisions.useQuery(
+         { transcriptionId: transcription?.id ?? '', sort },
+         { placeholderData: (prev) => prev, enabled: !!transcription },
+      );
 
-   if (isPending) return null;
+   const handleSetSort = (newSort: RevisionsSort) => {
+      setSearchParams((prev) => {
+         const next = new URLSearchParams(prev);
+         if (newSort === 'newest') next.delete('sort');
+         else next.set('sort', newSort);
+         next.set('page', '1');
+         return next;
+      });
+   };
 
    if (!session)
       return (
@@ -55,9 +85,52 @@ function RevisionHistoryTab() {
       );
 
    return (
-      <ul className="mt-2 mb-12.5 space-y-2 max-h-96 overflow-y-auto">
-         {!revisions?.length && (
-            <li className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 bg-muted py-10 text-center text-[1rem] border dark:border-none rounded-md">
+      <div className="space-y-3 shadow-lg bg-muted rounded-md px-4 py-3 mb-13">
+         <div className="flex items-center justify-between">
+            <h2 className="text-lg font-medium">Revision history</h2>
+
+            {revisions && (
+               <div className="flex items-center gap-2.5">
+                  <span className="pl-3">
+                     <ArrowUpDown className="text-stone-500" size={20} />
+                  </span>
+
+                  <DropdownMenu modal={false}>
+                     <DropdownMenuTrigger
+                        render={
+                           <Button
+                              variant="outline"
+                              className="justify-between min-w-26"
+                           >
+                              {SORT_LABELS[sort]}
+                              <ChevronDown className="size-4 text-muted-foreground" />
+                           </Button>
+                        }
+                     />
+                     <DropdownMenuContent align="end">
+                        {SORTS.map((s) => (
+                           <DropdownMenuItem
+                              key={s}
+                              onClick={() => handleSetSort(s)}
+                           >
+                              {SORT_LABELS[s]}
+                              {s === sort && (
+                                 <Check className="ml-auto size-4" />
+                              )}
+                           </DropdownMenuItem>
+                        ))}
+                     </DropdownMenuContent>
+                  </DropdownMenu>
+               </div>
+            )}
+         </div>
+
+         {isLoading ? (
+            <p className="text-muted-foreground border dark:border-none rounded-md p-4 ">
+               Loading...
+            </p>
+         ) : !revisions?.length ? (
+            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-2 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50">
                <FileClock
                   size={90}
                   strokeWidth={1.2}
@@ -69,36 +142,40 @@ function RevisionHistoryTab() {
                      Your drafts and submissions for this page will appear here
                   </span>
                </div>
-            </li>
-         )}
-         {revisions?.map((rev) => (
-            <li
-               key={rev.id}
-               className="text-xs border rounded px-4 py-3 space-y-1 bg-muted dark:border-none"
-            >
-               <p className="text-muted-foreground">
-                  {new Date(rev.savedAt).toLocaleString()}
-               </p>
-
-               {rev.isBlank ? (
-                  <span className="text-muted-foreground text-sm">
-                     Blank page
-                  </span>
-               ) : (
-                  <p
-                     data-testid="transcription-revision"
-                     className="font-serif text-sm whitespace-pre-wrap"
+            </div>
+         ) : (
+            <ul className="space-y-3">
+               {revisions.map((rev) => (
+                  <li
+                     key={rev.id}
+                     className="border dark:border-none rounded-md bg-background/50 p-4 space-y-2"
+                     data-testid="version-item"
                   >
-                     <TranscriptionText
-                        data-testid="transcription-revision"
-                        content={rev.content}
-                        className="text-[1rem] font-serif leading-7"
-                     />
-                  </p>
-               )}
-            </li>
-         ))}
-      </ul>
+                     <p className="text-muted-foreground">
+                        {new Date(rev.savedAt).toLocaleString()}
+                     </p>
+
+                     {rev.isBlank ? (
+                        <span className="text-muted-foreground text-[1rem]">
+                           Blank page
+                        </span>
+                     ) : (
+                        <p
+                           data-testid="transcription-revision"
+                           className="font-serif text-sm whitespace-pre-wrap"
+                        >
+                           <TranscriptionText
+                              data-testid="transcription-revision"
+                              content={rev.content}
+                              className="text-[1rem] font-serif leading-7"
+                           />
+                        </p>
+                     )}
+                  </li>
+               ))}
+            </ul>
+         )}
+      </div>
    );
 }
 
