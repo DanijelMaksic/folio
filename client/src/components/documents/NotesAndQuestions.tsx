@@ -109,6 +109,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
             <div className="flex items-center justify-between gap-3">
                {session?.user?.image ? (
                   <img
+                     referrerPolicy="no-referrer"
                      src={session.user.image}
                      alt={`${session.user?.name || session.user.username}'s avatar`}
                      className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 self-start mt-8"

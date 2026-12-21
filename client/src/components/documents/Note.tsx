@@ -88,6 +88,7 @@ function Note({ note }: { note: NoteData }) {
                <Link to={`/users/${name}`}>
                   <img
                      src={avatar}
+                     referrerPolicy="no-referrer"
                      alt={`${session?.user?.name || session?.user.name}'s avatar`}
                      className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 hover:border-primary transition"
                   />

@@ -9,6 +9,7 @@ import DeleteProfileModal from '@/components/settings/DeleteProfileModal';
 interface ProfileSettingsProps {
    name: string;
    username: string;
+   hasPassword: boolean | null;
 }
 
 interface SettingRowProps {
@@ -29,7 +30,11 @@ function SettingRow({ title, description, children }: SettingRowProps) {
    );
 }
 
-function ProfileSettings({ name, username }: ProfileSettingsProps) {
+function ProfileSettings({
+   name,
+   username,
+   hasPassword,
+}: ProfileSettingsProps) {
    const [editOpen, setEditOpen] = useState(false);
    const [passwordOpen, setPasswordOpen] = useState(false);
    const [deleteOpen, setDeleteOpen] = useState(false);
@@ -58,17 +63,19 @@ function ProfileSettings({ name, username }: ProfileSettingsProps) {
                   </Button>
                </SettingRow>
 
-               <SettingRow
-                  title="Password"
-                  description="Update the password you use to sign in."
-               >
-                  <Button
-                     variant="outline"
-                     onClick={() => setPasswordOpen(true)}
+               {hasPassword && (
+                  <SettingRow
+                     title="Password"
+                     description="Update the password you use to sign in."
                   >
-                     Change password
-                  </Button>
-               </SettingRow>
+                     <Button
+                        variant="outline"
+                        onClick={() => setPasswordOpen(true)}
+                     >
+                        Change password
+                     </Button>
+                  </SettingRow>
+               )}
 
                <SettingRow
                   title="Sign out"
@@ -115,7 +122,11 @@ function ProfileSettings({ name, username }: ProfileSettingsProps) {
             onOpenChange={setPasswordOpen}
          />
 
-         <DeleteProfileModal open={deleteOpen} onOpenChange={setDeleteOpen} />
+         <DeleteProfileModal
+            open={deleteOpen}
+            onOpenChange={setDeleteOpen}
+            hasPassword={hasPassword}
+         />
       </div>
    );
 }

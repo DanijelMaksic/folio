@@ -1,8 +1,9 @@
 import { Navigate } from 'react-router-dom';
-import { useSession } from '@/lib/auth-client';
+import { authClient, useSession } from '@/lib/auth-client';
 import ProfileAvatar from '@/components/settings/ProfileAvatar';
 import ProfileSettings from '@/components/settings/ProfileSettings';
 import RoleRequestCard from '@/components/role-management/RoleRequestCard';
+import { useEffect, useState } from 'react';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
    year: 'numeric',
@@ -12,6 +13,14 @@ const dateFormatter = new Intl.DateTimeFormat(undefined, {
 
 function Settings() {
    const { data: session, isPending } = useSession();
+
+   const [hasPassword, setHasPassword] = useState<boolean | null>(null);
+
+   useEffect(() => {
+      authClient.listAccounts().then(({ data }) => {
+         setHasPassword(!!data?.some((a) => a.providerId === 'credential'));
+      });
+   }, []);
 
    if (isPending) {
       return (
@@ -72,6 +81,7 @@ function Settings() {
          <ProfileSettings
             name={user.name ?? ''}
             username={user.username ?? ''}
+            hasPassword={hasPassword}
          />
       </div>
    );

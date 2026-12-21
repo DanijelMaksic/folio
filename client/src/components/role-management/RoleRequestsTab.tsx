@@ -186,6 +186,7 @@ function RoleRequestsTab() {
                                  <Link to={`/users/${request.username}`}>
                                     <img
                                        src={request.userAvatar}
+                                       referrerPolicy="no-referrer"
                                        alt={`${request.username}'s avatar`}
                                        className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 hover:border-primary transition"
                                     />

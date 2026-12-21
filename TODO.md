@@ -4,7 +4,6 @@
 - New E2E and unit tests
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
-- OAuth (Google)
 
 ## Things to fix
 
@@ -28,3 +27,4 @@
 - Switch tooltips to aria labels in some places
 - Abstract the repeated SQL queries (such as in `collections.ts` router)
 - Add line-clamp-x where manual title slicing is used
+- Change all isPending var names to isLoading, or the other way around

@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { zodResolver } from '@/lib/zod-resolver';
-import { deleteUser } from '@/lib/auth-client';
+import { deleteUser, useSession } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
 import {
    Dialog,
@@ -15,14 +15,33 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DeleteProfileFormInput, deleteProfileFormSchema } from '@shared';
+import { DRAFT_PREFIX } from '@/hooks/useLocalDraft';
+
+function clearLocalData() {
+   localStorage.removeItem('folio-viewer');
+   Object.keys(localStorage)
+      .filter((k) => k.startsWith(DRAFT_PREFIX))
+      .forEach((k) => localStorage.removeItem(k));
+}
 
 interface DeleteProfileModalProps {
    open: boolean;
    onOpenChange: (open: boolean) => void;
+   hasPassword: boolean | null;
 }
 
-function DeleteProfileModal({ open, onOpenChange }: DeleteProfileModalProps) {
+function DeleteProfileModal({
+   open,
+   onOpenChange,
+   hasPassword,
+}: DeleteProfileModalProps) {
+   const [confirmText, setConfirmText] = useState('');
+   const [oauthError, setOauthError] = useState<string | null>(null);
+   const [pending, setPending] = useState(false);
+
    const navigate = useNavigate();
+
+   const { data: session } = useSession();
 
    const {
       register,
@@ -35,8 +54,14 @@ function DeleteProfileModal({ open, onOpenChange }: DeleteProfileModalProps) {
       defaultValues: { password: '' },
    });
 
+   const busy = isSubmitting || pending;
+
    useEffect(() => {
-      if (open) reset({ password: '' });
+      if (!open) return;
+      reset({ password: '' });
+      setConfirmText('');
+      setOauthError(null);
+      setPending(false);
    }, [open, reset]);
 
    async function onSubmit({ password }: DeleteProfileFormInput) {
@@ -52,15 +77,32 @@ function DeleteProfileModal({ open, onOpenChange }: DeleteProfileModalProps) {
          return;
       }
 
-      localStorage.removeItem('folio-viewer');
+      clearLocalData();
+      navigate('/sign-in', { replace: true });
+   }
+
+   async function onOAuthDelete() {
+      setPending(true);
+      setOauthError(null);
+
+      const { error } = await deleteUser({});
+
+      if (error) {
+         setPending(false);
+         setOauthError(
+            error.code === 'SESSION_EXPIRED'
+               ? 'For security, sign in again and retry.'
+               : (error.message ?? 'Could not delete your profile'),
+         );
+         return;
+      }
+
+      clearLocalData();
       navigate('/sign-in', { replace: true });
    }
 
    return (
-      <Dialog
-         open={open}
-         onOpenChange={isSubmitting ? undefined : onOpenChange}
-      >
+      <Dialog open={open} onOpenChange={busy ? undefined : onOpenChange}>
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
@@ -75,44 +117,78 @@ function DeleteProfileModal({ open, onOpenChange }: DeleteProfileModalProps) {
             </DialogHeader>
 
             <form
-               onSubmit={handleSubmit(onSubmit)}
-               className={`space-y-4 ${isSubmitting ? 'pointer-events-none opacity-65' : ''}`}
+               onSubmit={
+                  hasPassword
+                     ? handleSubmit(onSubmit)
+                     : (e) => {
+                          e.preventDefault();
+                          onOAuthDelete();
+                       }
+               }
+               className={`space-y-4 ${busy ? 'pointer-events-none opacity-65' : ''}`}
                noValidate
             >
-               <div className="space-y-2">
-                  <Label htmlFor="delete-password">
-                     Enter your password to confirm
-                  </Label>
-                  <Input
-                     id="delete-password"
-                     type="password"
-                     autoComplete="current-password"
-                     aria-invalid={!!errors.password}
-                     {...register('password')}
-                  />
-                  {errors.password && (
-                     <p role="alert" className="text-sm text-error">
-                        {errors.password.message}
-                     </p>
-                  )}
-               </div>
+               {hasPassword ? (
+                  <div className="space-y-2">
+                     <Label htmlFor="delete-password">
+                        Enter your password to confirm
+                     </Label>
+                     <Input
+                        id="delete-password"
+                        type="password"
+                        autoComplete="current-password"
+                        aria-invalid={!!errors.password}
+                        {...register('password')}
+                     />
+                     {errors.password && (
+                        <p role="alert" className="text-sm text-error">
+                           {errors.password.message}
+                        </p>
+                     )}
+                  </div>
+               ) : (
+                  <div className="space-y-2">
+                     <Label htmlFor="delete-confirm">
+                        Type{' '}
+                        <span className="font-semibold">
+                           {session?.user.username}
+                        </span>{' '}
+                        to confirm
+                     </Label>
+                     <Input
+                        id="delete-confirm"
+                        autoComplete="off"
+                        value={confirmText}
+                        onChange={(e) => setConfirmText(e.target.value)}
+                     />
+                  </div>
+               )}
+
+               {oauthError && (
+                  <p role="alert" className="text-sm text-error">
+                     {oauthError}
+                  </p>
+               )}
 
                <DialogFooter>
                   <Button
                      type="button"
                      variant="outline"
                      onClick={() => onOpenChange(false)}
-                     disabled={isSubmitting}
+                     disabled={busy}
                   >
                      Cancel
                   </Button>
                   <Button
                      type="submit"
                      variant="destructive"
-                     disabled={isSubmitting}
+                     disabled={
+                        busy ||
+                        (!hasPassword && confirmText !== session?.user.username)
+                     }
                      className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                   >
-                     {isSubmitting ? 'Deleting...' : 'Delete my profile'}
+                     {busy ? 'Deleting...' : 'Delete my profile'}
                   </Button>
                </DialogFooter>
             </form>

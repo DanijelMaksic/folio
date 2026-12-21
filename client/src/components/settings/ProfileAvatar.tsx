@@ -79,6 +79,7 @@ function ProfileAvatar({ image, displayName }: ProfileAvatarProps) {
                {image ? (
                   <img
                      src={image}
+                     referrerPolicy="no-referrer"
                      alt={`${displayName}'s avatar`}
                      className="size-full object-cover"
                   />

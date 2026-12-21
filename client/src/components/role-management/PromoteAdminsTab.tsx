@@ -67,6 +67,7 @@ function PromoteAdmins() {
                            <Link to={`/users/${e.username}`}>
                               <img
                                  src={e.image}
+                                 referrerPolicy="no-referrer"
                                  alt={`${e.username}'s avatar`}
                                  className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2"
                               />

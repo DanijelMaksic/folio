@@ -1,4 +1,4 @@
-import { db } from '@/db/index.js'; // drizzle instance
+import { db } from '@/db/index.js';
 import * as schema from '@/db/schema/index.js';
 import { betterAuth } from 'better-auth/minimal';
 import {
@@ -13,6 +13,26 @@ import { count, eq } from 'drizzle-orm';
 import { user as userTable } from '@/db/schema/index.js';
 import { deleteUserContent } from '@/lib/delete-user-content.js';
 import { passwordSchema } from '@folio/shared';
+
+async function generateUsername(name: string) {
+   const base =
+      name
+         .toLowerCase()
+         .replace(/[^a-z0-9_]/g, '')
+         .slice(0, 20) || 'user';
+
+   for (let i = 0; i < 5; i++) {
+      const candidate =
+         i === 0 ? base : `${base}${Math.floor(1000 + Math.random() * 9000)}`;
+      const [taken] = await db
+         .select({ id: userTable.id })
+         .from(userTable)
+         .where(eq(userTable.username, candidate))
+         .limit(1);
+      if (!taken) return candidate;
+   }
+   return `${base}${crypto.randomUUID().slice(0, 8)}`;
+}
 
 export const auth = betterAuth({
    appName: 'Folio',
@@ -47,6 +67,20 @@ export const auth = betterAuth({
       },
       autoSignInAfterVerification: true,
    },
+   socialProviders: {
+      google: {
+         clientId: process.env.GOOGLE_CLIENT_ID!,
+         clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+         mapProfileToUser: async (profile) => ({
+            username: await generateUsername(
+               profile.name || profile.email.split('@')[0],
+            ),
+         }),
+      },
+   },
+   account: {
+      accountLinking: { enabled: true, trustedProviders: ['google'] },
+   },
    user: {
       additionalFields: {
          username: {
@@ -58,6 +92,7 @@ export const auth = betterAuth({
             type: 'string',
             required: false,
             defaultValue: 'contributor',
+            input: false,
          },
       },
       deleteUser: {
@@ -118,6 +153,21 @@ export const auth = betterAuth({
          }
       }),
    },
+   databaseHooks: {
+      account: {
+         create: {
+            before: async (account) => {
+               if (account.providerId === 'credential') return;
+               const [u] = await db
+                  .select({ role: userTable.globalRole })
+                  .from(userTable)
+                  .where(eq(userTable.id, account.userId))
+                  .limit(1);
+               if (u?.role === 'admin') return false; // aborts the link
+            },
+         },
+      },
+   },
    rateLimit: {
       ...(process.env.E2E_TESTING === 'true' && { enabled: false }),
       window: 60,
@@ -125,6 +175,7 @@ export const auth = betterAuth({
       customRules: {
          '/sign-in/email': { window: 60, max: 5 },
          '/sign-up/email': { window: 60, max: 5 },
+         '/sign-in/social': { window: 60, max: 10 },
          '/two-factor/send-otp': { window: 60, max: 3 },
          '/two-factor/verify-otp': { window: 60, max: 5 },
       },

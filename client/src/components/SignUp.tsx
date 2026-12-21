@@ -1,5 +1,5 @@
-import { signUp } from '@/lib/auth-client';
-import { useState } from 'react';
+import { signUp, signIn } from '@/lib/auth-client';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { zodResolver } from '@/lib/zod-resolver';
 import { useForm } from 'react-hook-form';
 import { SignUpInput, signUpSchema } from '@shared';
-import { Link } from 'react-router-dom';
+import { GoogleButton } from '@/components/shared/GoogleButton';
 
 export default function SignUp({
    openSignInCard,
@@ -17,6 +17,8 @@ export default function SignUp({
    const [error, setError] = useState<string | null>(null);
    const [success, setSuccess] = useState(false);
    const [isPending, setIsPending] = useState(false);
+   const [googleLoading, setGoogleLoading] = useState(false);
+   const busy = isPending || googleLoading;
 
    const {
       register,
@@ -47,6 +49,28 @@ export default function SignUp({
       }
    };
 
+   const handleGoogle = async () => {
+      setGoogleLoading(true);
+      setError(null);
+      const { error } = await signIn.social({
+         provider: 'google',
+         callbackURL: `${window.location.origin}/dashboard`,
+         errorCallbackURL: `${window.location.origin}/sign-in`,
+      });
+      if (error) {
+         setGoogleLoading(false);
+         setError(error.message ?? 'Google sign in failed');
+      }
+   };
+
+   useEffect(() => {
+      const onPageShow = (e: PageTransitionEvent) => {
+         if (e.persisted) setGoogleLoading(false);
+      };
+      window.addEventListener('pageshow', onPageShow);
+      return () => window.removeEventListener('pageshow', onPageShow);
+   }, []);
+
    if (success) {
       return (
          <Card className="min-w-lg shadow-2xl p-10">
@@ -68,7 +92,7 @@ export default function SignUp({
             <form
                noValidate
                onSubmit={handleSubmit(onSignUp)}
-               className={`space-y-4 ${isPending ? 'pointer-events-none opacity-65' : ''}`}
+               className={`space-y-4 ${busy ? 'pointer-events-none opacity-65' : ''}`}
             >
                <div className="space-y-2">
                   <Label htmlFor="name">Full name</Label>
@@ -78,7 +102,7 @@ export default function SignUp({
                      {...register('name')}
                      placeholder="John Doe"
                      required
-                     disabled={isPending}
+                     disabled={busy}
                   />
                   {errors.name && (
                      <p className="text-sm text-error">{errors.name.message}</p>
@@ -92,7 +116,7 @@ export default function SignUp({
                      {...register('username')}
                      placeholder="johndoe"
                      required
-                     disabled={isPending}
+                     disabled={busy}
                   />
                   {errors.username && (
                      <p className="text-sm text-error">
@@ -109,7 +133,7 @@ export default function SignUp({
                      {...register('email')}
                      placeholder="you@example.com"
                      required
-                     disabled={isPending}
+                     disabled={busy}
                   />
                   {errors.email && (
                      <p className="text-sm text-error">
@@ -126,7 +150,7 @@ export default function SignUp({
                      placeholder="••••••••"
                      required
                      {...register('password')}
-                     disabled={isPending}
+                     disabled={busy}
                   />
                   {errors.password && (
                      <p className="text-sm text-error">
@@ -138,10 +162,20 @@ export default function SignUp({
                <Button
                   type="submit"
                   className="w-full dark:font-semibold"
-                  disabled={isPending}
+                  disabled={busy}
                >
                   {isPending ? 'Creating account...' : 'Sign up'}
                </Button>
+
+               <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <span className="h-px flex-1 bg-border" /> or{' '}
+                  <span className="h-px flex-1 bg-border" />
+               </div>
+               <GoogleButton
+                  onClick={handleGoogle}
+                  disabled={busy}
+                  loading={googleLoading}
+               />
 
                <div className="flex justify-center gap-1">
                   <span>Already have an account?</span>

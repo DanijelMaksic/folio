@@ -38,6 +38,7 @@ function UserPage() {
             {profile.image ? (
                <img
                   src={profile.image}
+                  referrerPolicy="no-referrer"
                   alt={`${profile.name}'s avatar`}
                   className="size-24 rounded-full border-2 object-cover"
                />

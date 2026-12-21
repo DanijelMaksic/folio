@@ -733,6 +733,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Implemented backup version of draft via `localStorage`
 
+- Included OAuth via Google
+
 - **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

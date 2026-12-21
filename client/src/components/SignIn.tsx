@@ -1,5 +1,5 @@
 import { signIn, useSession } from '@/lib/auth-client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@/lib/zod-resolver';
 import { SignInInput, signInSchema } from '@shared';
 import { Checkbox } from '@/components/ui/checkbox';
+import { GoogleButton } from '@/components/shared/GoogleButton';
 
 interface Props {
    openSignUpCard: () => void;
@@ -18,6 +19,8 @@ interface Props {
 export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
    const [error, setError] = useState<string | null>(null);
    const [loading, setLoading] = useState(false);
+   const [googleLoading, setGoogleLoading] = useState(false);
+   const busy = loading || googleLoading;
    const [rememberMe, setRememberMe] = useState(true);
 
    const location = useLocation();
@@ -58,6 +61,28 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
       }
    };
 
+   const handleGoogle = async () => {
+      setGoogleLoading(true);
+      setError(null);
+      const { error } = await signIn.social({
+         provider: 'google',
+         callbackURL: `${window.location.origin}/dashboard`,
+         errorCallbackURL: `${window.location.origin}/sign-in`,
+      });
+      if (error) {
+         setGoogleLoading(false);
+         setError(error.message ?? 'Google sign in failed');
+      }
+   };
+
+   useEffect(() => {
+      const onPageShow = (e: PageTransitionEvent) => {
+         if (e.persisted) setGoogleLoading(false);
+      };
+      window.addEventListener('pageshow', onPageShow);
+      return () => window.removeEventListener('pageshow', onPageShow);
+   }, []);
+
    return (
       <Card className="min-w-lg shadow-2xl p-10">
          <CardHeader>
@@ -73,7 +98,7 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
             <form
                noValidate
                onSubmit={handleSubmit(onSignIn)}
-               className={`space-y-4 ${loading ? 'pointer-events-none opacity-65' : ''}`}
+               className={`space-y-4 ${busy ? 'pointer-events-none opacity-65' : ''}`}
             >
                <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
@@ -134,10 +159,20 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
                <Button
                   type="submit"
                   className="w-full dark:font-semibold text-[1rem]"
-                  disabled={loading}
+                  disabled={busy}
                >
                   {loading ? 'Signing in...' : 'Sign in'}
                </Button>
+
+               <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <span className="h-px flex-1 bg-border" /> or{' '}
+                  <span className="h-px flex-1 bg-border" />
+               </div>
+               <GoogleButton
+                  onClick={handleGoogle}
+                  disabled={busy}
+                  loading={googleLoading}
+               />
 
                <div className="flex justify-center gap-1">
                   <span>Are you new?</span>

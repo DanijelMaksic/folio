@@ -115,6 +115,7 @@ function DemoteStaffTab() {
                            <Link to={`/users/${s.username}`}>
                               <img
                                  src={s.image}
+                                 referrerPolicy="no-referrer"
                                  alt={`${s.username}'s avatar`}
                                  className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2"
                               />
