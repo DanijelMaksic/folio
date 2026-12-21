@@ -112,8 +112,8 @@ function VersionsTab() {
                <div className="flex flex-col items-center">
                   <span>No approved transcriptions yet</span>
                   <span>
-                     A version is saved here every time a transcription is
-                     approved
+                     Once an editor approves a transcription, it will appear
+                     here
                   </span>
                </div>
             </div>

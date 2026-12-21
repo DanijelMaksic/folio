@@ -66,22 +66,26 @@ function RevisionHistoryTab() {
 
    if (!session)
       return (
-         <li className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 bg-muted py-10 text-center text-[1rem] border dark:border-none rounded-md">
-            <FileClock
-               size={90}
-               strokeWidth={1.2}
-               className="text-stone-400 dark:text-stone-700"
-            />
-            <div>
-               <Link
-                  to="/sign-in"
-                  className="hover:underline font-semibold text-primary underline-offset-4"
-               >
-                  Sign in
-               </Link>{' '}
-               <span>to see your transcription history</span>
+         <div className="space-y-3 shadow-lg bg-muted rounded-md px-4 py-3 mb-13">
+            <h2 className="text-lg font-medium">Revision history</h2>
+
+            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-2 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50">
+               <FileClock
+                  size={90}
+                  strokeWidth={1.2}
+                  className="text-stone-400 dark:text-stone-700"
+               />
+               <div>
+                  <Link
+                     to="/sign-in"
+                     className="hover:underline font-semibold text-primary underline-offset-4"
+                  >
+                     Sign in
+                  </Link>{' '}
+                  <span>to see your transcription history</span>
+               </div>
             </div>
-         </li>
+         </div>
       );
 
    return (
