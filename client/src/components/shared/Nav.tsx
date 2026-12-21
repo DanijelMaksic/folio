@@ -27,6 +27,7 @@ import {
 import { isEditor } from '@shared';
 import ThemeToggle from '@/components/shared/ThemeToggle';
 import { Button } from '@/components/ui/button';
+import { DRAFT_PREFIX } from '@/hooks/useLocalDraft';
 
 const linkStyle =
    'hover:text-primary aria-[current=page]:text-primary aria-[current=page]:underline hover:underline underline-offset-4';
@@ -192,7 +193,16 @@ function Nav() {
                            <DropdownMenuSeparator />
                            <DropdownMenuItem
                               onClick={() =>
-                                 signOut().then(() => navigate('/'))
+                                 signOut().then(() => {
+                                    navigate('/');
+                                    Object.keys(localStorage)
+                                       .filter((k) =>
+                                          k.startsWith(DRAFT_PREFIX),
+                                       )
+                                       .forEach((k) =>
+                                          localStorage.removeItem(k),
+                                       );
+                                 })
                               }
                            >
                               <LogOut className="text-muted-foreground" />

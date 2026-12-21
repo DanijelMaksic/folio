@@ -4,9 +4,7 @@
 - New E2E and unit tests
 - "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
-- Warning modal when user tries to navigate away from transcription panel
 - OAuth (Google)
-- Save current transcription progress in `localStorage`
 
 ## Things to fix
 

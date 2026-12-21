@@ -11,6 +11,9 @@ import SubmitModal from '@/components/documents/SubmitModal';
 import TranscriptionPanelActions from '@/components/documents/TranscriptionPanelActions';
 import TranscriptionPanelStatus from '@/components/documents/TranscriptionPanelStatus';
 import TranscriptionRejectionReasonModal from '@/components/documents/TranscriptionRejectionReasonModal';
+import { useSession } from '@/lib/auth-client';
+import { DRAFT_PREFIX, useLocalDraft } from '@/hooks/useLocalDraft';
+import { Button } from '@/components/ui/button';
 
 function TranscriptionPanel({
    canTranscribe,
@@ -26,6 +29,18 @@ function TranscriptionPanel({
    const [preview, setPreview] = useState(false);
    const [isSubmitOpen, setIsSubmitOpen] = useState(false);
    const [isReasonOpen, setIsReasonOpen] = useState(false);
+
+   const { data: session } = useSession();
+   const draftKey =
+      session?.user.id && pageId
+         ? `${DRAFT_PREFIX}${session.user.id}:${pageId}`
+         : null;
+   const {
+      draft,
+      save: saveDraft,
+      clear: clearDraft,
+   } = useLocalDraft(draftKey);
+   const [draftHandled, setDraftHandled] = useState(false);
 
    const { focusMode, imagePosition } = useViewerStore();
 
@@ -188,6 +203,58 @@ function TranscriptionPanel({
 
    const isHorizontal = imagePosition === 'left' || imagePosition === 'right';
 
+   const savedContent = transcription
+      ? transcription.content
+      : (approvedTranscription?.content ?? '');
+   const savedBlank = transcription
+      ? transcription.isBlank
+      : (approvedTranscription?.isBlank ?? false);
+
+   const differsFromServer =
+      isBlank !== savedBlank ||
+      (!isBlank && transcriptionContent !== savedContent);
+
+   const serverTime = transcription?.updatedAt
+      ? new Date(transcription.updatedAt).getTime()
+      : 0; // CONFIRM field name
+
+   const showRestore =
+      !!draft &&
+      !draftHandled &&
+      draft.savedAt > serverTime &&
+      (draft.isBlank !== savedBlank ||
+         (!draft.isBlank && draft.content !== savedContent));
+
+   useEffect(() => {
+      if (!canTranscribe || showRestore) return;
+      const timer = setTimeout(() => {
+         if (differsFromServer) {
+            saveDraft({ content: transcriptionContent, isBlank });
+         } else {
+            clearDraft();
+         }
+      }, 1000);
+      return () => clearTimeout(timer);
+   }, [
+      canTranscribe,
+      showRestore,
+      differsFromServer,
+      transcriptionContent,
+      isBlank,
+   ]);
+
+   function restoreDraft() {
+      if (!draft) return;
+      setTranscriptionContent(draft.content);
+      setIsBlank(draft.isBlank);
+      setDraftHandled(true);
+   }
+
+   function discardDraft() {
+      clearDraft();
+      setDraftHandled(true);
+   }
+
    if (!canTranscribe)
       return (
          <GuestTranscriptionPanel
@@ -265,6 +332,23 @@ function TranscriptionPanel({
                />
             )}
          </div>
+
+         {showRestore && !isSubmitted && (
+            <div
+               role="status"
+               className="flex shrink-0 items-center justify-between gap-3 rounded-md border bg-muted px-4 py-2 text-sm"
+            >
+               <span>You have unsaved changes from an earlier session.</span>
+               <div className="flex gap-2">
+                  <Button size="sm" variant="outline" onClick={discardDraft}>
+                     Discard
+                  </Button>
+                  <Button size="sm" onClick={restoreDraft}>
+                     Restore
+                  </Button>
+               </div>
+            </div>
+         )}
 
          {preview ? (
             <div className="relative flex-1 min-h-90 border border-stone-200 dark:border-none rounded-md bg-background/50!">

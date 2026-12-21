@@ -731,7 +731,9 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Add sorting in revision history by newest and oldest revisions
 
-**Decisions:**
+- Implemented backup version of draft via `localStorage`
+
+- **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal
 
