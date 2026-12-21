@@ -6,8 +6,6 @@
 - Border color follows the cursor (cursor has primary color radius on hover)
 - Warning modal when user tries to navigate away from transcription panel
 - OAuth (Google)
-- Sorting categories by most docs and most cols (in `CategorySettings.tsx`)
-- Add rejected role request message to dashboard
 - Save current transcription progress in `localStorage`
 
 ## Things to fix

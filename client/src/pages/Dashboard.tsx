@@ -6,6 +6,7 @@ import { AttentionCards } from '@/components/dashboard/AttentionCards';
 import { RejectedList } from '@/components/dashboard/RejectedList';
 import { RecentDocuments } from '@/components/dashboard/RecentDocuments';
 import { isEditor } from '@shared';
+import RoleRequestCard from '@/components/role-management/RoleRequestCard';
 
 export default function Dashboard() {
    const { data: session, isPending } = useSession();
@@ -78,6 +79,8 @@ export default function Dashboard() {
                <RejectedList items={data.rejectedTranscriptions} />
             </section>
          )}
+
+         <RoleRequestCard globalRole={user?.globalRole!} />
 
          <section aria-labelledby="docs-heading" className="space-y-3">
             <div className="flex items-center justify-between">

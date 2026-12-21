@@ -44,8 +44,6 @@ function Settings() {
                   </div>
                </div>
             </div>
-
-            <RoleRequestCard globalRole={user.globalRole!} />
          </header>
 
          <dl className="mt-8 grid gap-6 border-y py-5 grid-cols-[1.4fr_1fr_0.7fr] [&_dt]:text-[0.65rem]">

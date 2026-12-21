@@ -50,19 +50,19 @@ function RoleRequestCard({ globalRole }: RoleRequestCardProps) {
 
    return (
       <>
-         <div className="flex items-center gap-4 rounded-xl border bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-4 sm:max-w-xs">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-               <Sparkles className="size-5" />
+         <div className="flex items-center gap-6 rounded-lg border dark:border-none p-8 dark:bg-muted">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+               <Sparkles className="size-8" />
             </div>
-            <div className="min-w-0 space-y-2">
+            <div className="min-w-0 space-y-4">
                <div>
-                  <p className="text-sm font-medium leading-snug">
+                  <p className="text-lg font-medium leading-snug">
                      {wasRejected
                         ? 'Your last request was declined'
                         : 'Ready to help review?'}
                   </p>
                   {wasRejected && latest.rejectionReason && (
-                     <p className="mt-1 text-xs text-muted-foreground">
+                     <p className="mt-1 text-sm text-muted-foreground">
                         {latest.rejectionReason}
                      </p>
                   )}

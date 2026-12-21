@@ -743,6 +743,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Moved guidelines to a separate route `/guide`
 
+- Moved `RoleRequestCard.tsx` from settings page to dashboard
+
 **Issues resolved:**
 
 - Signed out user can upload a document through empty placeholder
