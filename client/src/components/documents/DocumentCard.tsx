@@ -1,5 +1,4 @@
 import { AppRouter } from '@server/trpc/router';
-import { Document } from '@shared';
 import { Check, Files } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { inferRouterOutputs } from '@trpc/server';

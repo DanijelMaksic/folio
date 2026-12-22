@@ -17,7 +17,9 @@ function StatisticsTab({ documentId }: { documentId: string }) {
 
    return (
       <StatsView
-         percent={stats.percent}
+         total={stats.totalPages}
+         approved={stats.transcribedPages}
+         needsReview={stats.submittedPages}
          items={[
             { label: 'Total pages', value: stats.totalPages },
             { label: 'Transcribed', value: stats.transcribedPages },

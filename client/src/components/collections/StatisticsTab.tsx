@@ -18,7 +18,9 @@ function StatisticsTab({ collectionId }: { collectionId: string }) {
 
    return (
       <StatsView
-         percent={stats.percent}
+         total={stats.totalPages}
+         approved={stats.transcribedPages}
+         needsReview={stats.submittedPages}
          items={[
             { label: 'Documents', value: stats.totalDocuments },
             {
