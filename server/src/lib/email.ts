@@ -133,7 +133,10 @@ export const sendPasswordResetEmail = ({
    sendQuietly({
       to,
       subject,
-      html: `Click the link to reset your password: ${url}`,
+      html: `
+      <p>We received a request to reset your Folio password. Click the button below to choose a new one.</p>
+      <a href="${url}" style="display:inline-block;padding:12px 24px;color:#111;text-decoration:none;border-radius:4px;border:1px solid #111">Reset password</a>
+      <p>If the button doesn't work, copy this link into your browser:<br>${esc(url)}</p>`,
    });
 
 export const sendRoleRequestApprovedEmail = (to: string, role: string) =>
@@ -149,5 +152,29 @@ export const sendRoleRequestRejectedEmail = (to: string, reason?: string) =>
       to,
       subject: 'Your Folio role request',
       html: `<p>Your request for a higher role wasn't approved this time.</p>
+      ${reason ? `<p>Reason: ${esc(reason)}</p>` : ''}`,
+   });
+
+export const sendCategorySuggestionEmail = ({
+   to,
+   approved,
+   categoryName,
+   reason,
+}: {
+   to: string;
+   approved: boolean;
+   categoryName: string;
+   reason?: string | null;
+}) =>
+   sendQuietly({
+      to,
+      subject: approved
+         ? 'Your category suggestion was approved'
+         : 'Your category suggestion',
+      html: approved
+         ? `<p>Your suggestion was approved. <strong>${esc(categoryName)}</strong> is now available as a category.</p>
+      <p>You can assign it to your documents and collections by editing them.</p>
+      <p><a href="${process.env.CLIENT_URL}/dashboard">Go to your dashboard</a></p>`
+         : `<p>Your suggestion for the category <strong>${esc(categoryName)}</strong> wasn't approved this time.</p>
       ${reason ? `<p>Reason: ${esc(reason)}</p>` : ''}`,
    });

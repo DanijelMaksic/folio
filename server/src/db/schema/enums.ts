@@ -24,3 +24,8 @@ export const roleRequestStatusEnum = pgEnum('role_request_status', [
    'approved',
    'rejected',
 ]);
+
+export const categorySuggestionStatusEnum = pgEnum(
+   'category_suggestion_status',
+   ['pending', 'approved', 'rejected'],
+);

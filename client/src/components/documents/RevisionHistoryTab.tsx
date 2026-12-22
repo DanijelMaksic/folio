@@ -82,7 +82,7 @@ function RevisionHistoryTab() {
                   >
                      Sign in
                   </Link>{' '}
-                  <span>to see your transcription history</span>
+                  <span>to access your transcription history</span>
                </div>
             </div>
          </div>

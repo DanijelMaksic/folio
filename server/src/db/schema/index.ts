@@ -10,3 +10,4 @@ export * from './roleChanges.js';
 export * from './notes.js';
 export * from './versions.js';
 export * from './categories.js';
+export * from './categorySuggestions.js';

@@ -1,8 +1,8 @@
 ## Things to add
 
+- "Needs review" page count
 - Contributor being able to suggest a category
 - New E2E and unit tests
-- "Needs review" page count
 - Border color follows the cursor (cursor has primary color radius on hover)
 
 ## Things to fix

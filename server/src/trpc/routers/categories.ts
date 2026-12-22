@@ -2,12 +2,23 @@ import { db } from '@/db/index.js';
 import { categories } from '@/db/schema/categories.js';
 import { editorProcedure, publicProcedure, router } from '@/trpc/trpc.js';
 import {
+   approveSuggestionSchema,
    createCategorySchema,
    deleteCategorySchema,
+   rejectSuggestionSchema,
    updateCategorySchema,
 } from '@folio/shared';
 import { TRPCError } from '@trpc/server';
-import { asc, eq, sql } from 'drizzle-orm';
+import { and, asc, count, eq, sql } from 'drizzle-orm';
+import { protectedProcedure } from '@/trpc/trpc.js';
+import {
+   isContributor,
+   MAX_PENDING_SUGGESTIONS,
+   suggestCategorySchema,
+} from '@folio/shared';
+import { categorySuggestions } from '@/db/schema/categorySuggestions.js';
+import { user } from '@/db/schema/auth.js';
+import { sendCategorySuggestionEmail } from '@/lib/email.js';
 
 const slugify = (s: string) =>
    s
@@ -16,6 +27,20 @@ const slugify = (s: string) =>
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
+
+function notifySuggester(
+   userId: string,
+   data: { approved: boolean; categoryName: string; reason?: string | null },
+) {
+   void (async () => {
+      const [u] = await db
+         .select({ email: user.email })
+         .from(user)
+         .where(eq(user.id, userId))
+         .limit(1);
+      if (u) await sendCategorySuggestionEmail({ to: u.email, ...data });
+   })().catch((e) => console.error('Suggestion notification failed:', e));
+}
 
 export const categoriesRouter = router({
    list: publicProcedure.query(() =>
@@ -30,7 +55,7 @@ export const categoriesRouter = router({
             collectionCount: sql<number>`(
                 SELECT COUNT(*) FROM collections c WHERE c.category_id = categories.id
                )`.mapWith(Number),
-            })
+         })
          .from(categories)
          .orderBy(asc(sql`lower(${categories.name})`), asc(categories.id)),
    ),
@@ -107,5 +132,215 @@ export const categoriesRouter = router({
                message: 'Category not found',
             });
          return { id: row.id };
+      }),
+
+   suggest: protectedProcedure
+      .input(suggestCategorySchema)
+      .mutation(async ({ ctx, input }) => {
+         if (!isContributor(ctx.user.globalRole))
+            throw new TRPCError({ code: 'FORBIDDEN' });
+
+         const slug = slugify(input.name);
+         if (!slug)
+            throw new TRPCError({
+               code: 'BAD_REQUEST',
+               message: 'Invalid name',
+            });
+
+         const [existing] = await db
+            .select({ id: categories.id })
+            .from(categories)
+            .where(eq(categories.slug, slug))
+            .limit(1);
+         if (existing)
+            throw new TRPCError({
+               code: 'CONFLICT',
+               message: 'A category with this name already exists',
+            });
+
+         const [{ n }] = await db
+            .select({ n: count() })
+            .from(categorySuggestions)
+            .where(
+               and(
+                  eq(categorySuggestions.userId, ctx.user.id),
+                  eq(categorySuggestions.status, 'pending'),
+               ),
+            );
+
+         if (n >= MAX_PENDING_SUGGESTIONS)
+            throw new TRPCError({
+               code: 'TOO_MANY_REQUESTS',
+               message: `You can have up to ${MAX_PENDING_SUGGESTIONS} pending suggestions. Wait for an editor to review them.`,
+            });
+
+         try {
+            const [row] = await db
+               .insert(categorySuggestions)
+               .values({
+                  name: input.name,
+                  reason: input.reason || null,
+                  userId: ctx.user.id,
+               })
+               .returning();
+            return row;
+         } catch (e) {
+            if ((e as { code?: string }).code === '23505')
+               throw new TRPCError({
+                  code: 'CONFLICT',
+                  message: 'This category has already been suggested',
+               });
+            throw e;
+         }
+      }),
+
+   listSuggestions: editorProcedure.query(() =>
+      db
+         .select({
+            id: categorySuggestions.id,
+            name: categorySuggestions.name,
+            reason: categorySuggestions.reason,
+            createdAt: categorySuggestions.createdAt,
+            username: user.username,
+         })
+         .from(categorySuggestions)
+         .leftJoin(user, eq(categorySuggestions.userId, user.id))
+         .where(eq(categorySuggestions.status, 'pending'))
+         .orderBy(
+            asc(categorySuggestions.createdAt),
+            asc(categorySuggestions.id),
+         ),
+   ),
+
+   approveSuggestion: editorProcedure
+      .input(approveSuggestionSchema)
+      .mutation(async ({ ctx, input }) => {
+         const { category, suggestion } = await db.transaction(async (tx) => {
+            // claim it: only a pending row can be approved, even with two editors at once
+            const [claimed] = await tx
+               .update(categorySuggestions)
+               .set({
+                  status: 'approved',
+                  reviewedBy: ctx.user.id,
+                  reviewedAt: new Date(),
+               })
+               .where(
+                  and(
+                     eq(categorySuggestions.id, input.id),
+                     eq(categorySuggestions.status, 'pending'),
+                  ),
+               )
+               .returning();
+            if (!claimed)
+               throw new TRPCError({
+                  code: 'NOT_FOUND',
+                  message: 'Suggestion not found or already reviewed',
+               });
+
+            const name = input.name ?? claimed.name;
+            const slug = slugify(name);
+            if (!slug)
+               throw new TRPCError({
+                  code: 'BAD_REQUEST',
+                  message: 'Invalid name',
+               });
+
+            try {
+               const [created] = await tx
+                  .insert(categories)
+                  .values({ name, slug })
+                  .returning();
+               await tx
+                  .update(categorySuggestions)
+                  .set({ categoryId: created.id })
+                  .where(eq(categorySuggestions.id, claimed.id));
+               return { category: created, suggestion: claimed };
+            } catch (e) {
+               if ((e as { code?: string }).code === '23505')
+                  throw new TRPCError({
+                     code: 'CONFLICT',
+                     message: 'Category already exists',
+                  });
+               throw e;
+            }
+         });
+
+         notifySuggester(suggestion.userId, {
+            approved: true,
+            categoryName: category.name,
+         });
+         return category;
+      }),
+
+   rejectSuggestion: editorProcedure
+      .input(rejectSuggestionSchema)
+      .mutation(async ({ ctx, input }) => {
+         const [row] = await db
+            .update(categorySuggestions)
+            .set({
+               status: 'rejected',
+               reviewedBy: ctx.user.id,
+               reviewedAt: new Date(),
+               rejectionReason: input.reason || null,
+            })
+            .where(
+               and(
+                  eq(categorySuggestions.id, input.id),
+                  eq(categorySuggestions.status, 'pending'),
+               ),
+            )
+            .returning();
+         if (!row)
+            throw new TRPCError({
+               code: 'NOT_FOUND',
+               message: 'Suggestion not found or already reviewed',
+            });
+
+         notifySuggester(row.userId, {
+            approved: false,
+            categoryName: row.name,
+            reason: row.rejectionReason,
+         });
+         return { id: row.id };
+      }),
+
+   myNotifications: protectedProcedure.query(({ ctx }) =>
+      db
+         .select({
+            id: categorySuggestions.id,
+            name: categorySuggestions.name,
+            status: categorySuggestions.status,
+            rejectionReason: categorySuggestions.rejectionReason,
+            reviewedAt: categorySuggestions.reviewedAt,
+            categoryName: categories.name, // can differ from `name` after a rename
+         })
+         .from(categorySuggestions)
+         .leftJoin(
+            categories,
+            eq(categorySuggestions.categoryId, categories.id),
+         )
+         .where(
+            and(
+               eq(categorySuggestions.userId, ctx.user.id),
+               ne(categorySuggestions.status, 'pending'),
+               isNull(categorySuggestions.seenAt),
+            ),
+         )
+         .orderBy(desc(categorySuggestions.reviewedAt)),
+   ),
+
+   dismissNotification: protectedProcedure
+      .input(dismissSuggestionSchema)
+      .mutation(async ({ ctx, input }) => {
+         await db
+            .update(categorySuggestions)
+            .set({ seenAt: new Date() })
+            .where(
+               and(
+                  eq(categorySuggestions.id, input.id),
+                  eq(categorySuggestions.userId, ctx.user.id),
+               ),
+            );
+         return { id: input.id };
       }),
 });
