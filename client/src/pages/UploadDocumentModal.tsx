@@ -31,6 +31,7 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
+import SuggestCategoryTooltip from '@/components/shared/SuggestCategoryTooltip';
 
 interface SelectedFile {
    file: File;
@@ -188,14 +189,16 @@ export default function UploadDocumentModal({
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
-                  <h1 className="text-2xl font-semibold">Upload a document</h1>
+                  <h1 className="text-xl font-semibold mb-4">
+                     Upload a document
+                  </h1>
                </DialogTitle>
             </DialogHeader>
 
             <form
                onSubmit={handleSubmit(onSubmit)}
                noValidate
-               className={`space-y-4 ${isLoading ? 'pointer-events-none opacity-65' : ''}`}
+               className={`space-y-3 ${isLoading ? 'pointer-events-none opacity-65' : ''}`}
             >
                <div className="space-y-2">
                   <Label htmlFor="title">Title</Label>
@@ -241,7 +244,10 @@ export default function UploadDocumentModal({
                </div>
 
                <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
+                  <div className="flex items-center gap-2">
+                     <Label htmlFor="category">Category</Label>
+                     <SuggestCategoryTooltip />
+                  </div>
                   <CategorySelect
                      id="category"
                      value={categoryId}
@@ -310,6 +316,7 @@ export default function UploadDocumentModal({
                      type="button"
                      variant="outline"
                      size="sm"
+                     className="mb-2"
                      onClick={() => fileInputRef.current?.click()}
                   >
                      <Paperclip className="w-4 h-4 mr-2" />

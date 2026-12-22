@@ -14,6 +14,7 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
+import SuggestCategoryTooltip from '@/components/shared/SuggestCategoryTooltip';
 
 export default function CreateCollectionModal({
    onClose,
@@ -51,12 +52,10 @@ export default function CreateCollectionModal({
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
-                  <h1 className="text-2xl font-semibold">
-                     Create a collection
-                  </h1>
+                  <h1 className="text-xl font-semibold">Create a collection</h1>
                </DialogTitle>
             </DialogHeader>
-            <div className="space-y-2">
+            <div className="space-y-2 mt-3">
                <Label htmlFor="title">Title</Label>
                <Input
                   id="title"
@@ -65,7 +64,7 @@ export default function CreateCollectionModal({
                />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 mt-3">
                <Label htmlFor="description">Description</Label>
                <Textarea
                   id="description"
@@ -74,8 +73,11 @@ export default function CreateCollectionModal({
                />
             </div>
 
-            <div className="space-y-2">
-               <Label htmlFor="category">Category</Label>
+            <div className="space-y-2 mt-3 mb-2">
+               <div className="flex items-center gap-2">
+                  <Label htmlFor="category">Category</Label>
+                  <SuggestCategoryTooltip />
+               </div>
                <CategorySelect
                   id="category"
                   value={categoryId}

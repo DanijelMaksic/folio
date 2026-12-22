@@ -14,6 +14,7 @@ import { EditFormInput, editFormSchema } from '@shared';
 import { zodResolver } from '@/lib/zod-resolver';
 import { useState } from 'react';
 import CategorySelect from '@/components/categories/CategorySelect';
+import SuggestCategoryTooltip from '@/components/shared/SuggestCategoryTooltip';
 
 interface EditModalProps {
    heading: string;
@@ -68,7 +69,7 @@ function EditModal({
       >
          <DialogContent className="sm:max-w-md">
             <DialogHeader>
-               <DialogTitle className="text-lg font-semibold">
+               <DialogTitle className="text-lg font-semibold mb-3">
                   {heading}
                </DialogTitle>
             </DialogHeader>
@@ -124,7 +125,10 @@ function EditModal({
 
                {hasCategory && (
                   <div className="space-y-2">
-                     <Label htmlFor="edit-category-field">Category</Label>
+                     <div className="flex items-center gap-2">
+                        <Label htmlFor="edit-category-field">Category</Label>
+                        <SuggestCategoryTooltip />
+                     </div>{' '}
                      <CategorySelect
                         id="edit-category-field"
                         value={categoryId}
