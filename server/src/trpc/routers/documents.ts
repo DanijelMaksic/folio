@@ -182,6 +182,19 @@ export const documentsRouter = router({
             )
          )`;
 
+         const needsReviewCountSql = sql<number>`(
+          SELECT COUNT(*) FROM ${pages} p
+          WHERE p.document_id = ${documents.id}
+          AND EXISTS (
+             SELECT 1 FROM ${transcriptions} t
+             WHERE t.page_id = p.id AND t.status = 'submitted'
+             )
+          AND NOT EXISTS (
+             SELECT 1 FROM ${transcriptions} t
+             WHERE t.page_id = p.id AND t.status = 'approved'
+             )
+          )`;
+
          const completionSql = sql`(${transcribedCountSql})::numeric / NULLIF(${pageCountSql}, 0)`;
 
          const orderBy = {
@@ -293,10 +306,9 @@ export const documentsRouter = router({
                    AND page_number = 1
                    LIMIT 1
                   )`,
-                  pageCount: sql<number>`(
-                   SELECT COUNT(*) FROM document_pages
-                   WHERE document_id = ${documents.id}
-                  )`,
+                  pageCount: pageCountSql.mapWith(Number),
+                  approvedCount: transcribedCountSql.mapWith(Number),
+                  needsReviewCount: needsReviewCountSql.mapWith(Number),
                })
                .from(documents)
                .leftJoin(user, eq(user.id, documents.uploadedBy))

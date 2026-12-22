@@ -63,11 +63,6 @@ export const collectionsRouter = router({
          const term = input.search?.trim();
          const pattern = term ? `%${escapeLike(term)}%` : undefined;
 
-         const documentCountSql = sql<number>`(
-           SELECT COUNT(*) FROM documents d
-           WHERE d.collection_id = ${collections.id} AND d.status = 'ready'
-         )`;
-
          const collectionPageCountSql = sql<number>`(
            SELECT COUNT(*) FROM document_pages p
            INNER JOIN documents d ON d.id = p.document_id
@@ -85,6 +80,21 @@ export const collectionsRouter = router({
               WHERE t.page_id = p.id AND t.status = 'approved'
            )
          )`;
+
+         const collectionNeedsReviewPageCountSql = sql<number>`(
+            SELECT COUNT(*) FROM document_pages p
+            INNER JOIN documents d ON d.id = p.document_id
+            WHERE d.collection_id = ${collections.id}
+            AND d.status = 'ready'
+            AND EXISTS (
+               SELECT 1 FROM transcriptions t
+               WHERE t.page_id = p.id AND t.status = 'submitted'
+               )
+            AND NOT EXISTS (
+               SELECT 1 FROM transcriptions t
+               WHERE t.page_id = p.id AND t.status = 'approved'
+               )
+            )`;
 
          const completionSql = sql`(${collectionApprovedPageCountSql})::numeric / NULLIF(${collectionPageCountSql}, 0)`;
 
@@ -115,21 +125,6 @@ export const collectionsRouter = router({
                  ilike(user.name, pattern),
               )
             : undefined;
-
-         const transcribedDocumentCountSql = sql<number>`(
-            SELECT COUNT(*) FROM documents d
-            WHERE d.collection_id = ${collections.id}
-            AND d.status = 'ready'
-            AND EXISTS (SELECT 1 FROM document_pages p WHERE p.document_id = d.id)
-            AND NOT EXISTS (
-            SELECT 1 FROM document_pages p
-            WHERE p.document_id = d.id
-            AND NOT EXISTS (
-                SELECT 1 FROM transcriptions t
-                WHERE t.page_id = p.id AND t.status = 'approved'
-                )
-                )
-            )`;
 
          const transcribedFilter =
             input.status === 'completed'
@@ -185,6 +180,10 @@ export const collectionsRouter = router({
                      ORDER BY d.created_at DESC
                      LIMIT 1
                   )`,
+                  pageCount: collectionPageCountSql.mapWith(Number),
+                  approvedCount: collectionApprovedPageCountSql.mapWith(Number),
+                  needsReviewCount:
+                     collectionNeedsReviewPageCountSql.mapWith(Number),
                })
                .from(collections)
                .leftJoin(user, eq(user.id, collections.createdBy))

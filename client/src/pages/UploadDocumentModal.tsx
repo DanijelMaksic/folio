@@ -324,7 +324,7 @@ export default function UploadDocumentModal({
                         ? 'Replace PDF'
                         : selectedFiles.length === 0
                           ? 'Attach file'
-                          : 'Add another image'}
+                          : 'Add another page'}
                   </Button>
 
                   {fileError && (

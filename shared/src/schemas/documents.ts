@@ -100,6 +100,8 @@ export const documentSchema = z.object({
    collectionId: z.string().nullable().optional(),
    pageCount: z.number().optional(),
    coverImageUrl: z.string().nullable().optional(),
+   approvedCount: z.number().optional(),
+   needsReviewCount: z.number().optional(),
 });
 
 export const rejectFormSchema = z.object({

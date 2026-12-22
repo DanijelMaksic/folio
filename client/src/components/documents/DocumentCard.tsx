@@ -1,27 +1,42 @@
-import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
-import { trpc } from '@/lib/trpc';
+import { AppRouter } from '@server/trpc/router';
 import { Document } from '@shared';
 import { Check, Files } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import type { inferRouterOutputs } from '@trpc/server';
+import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
+
+type DocumentItem =
+   inferRouterOutputs<AppRouter>['documents']['list']['documents'][number];
 
 export function DocumentCard({
    document,
    type,
 }: {
-   document: Document;
+   document: DocumentItem;
    type?: string;
 }) {
-   const { id, title, uploaderName, coverImageUrl, pageCount, categoryName } =
-      document;
+   const {
+      id,
+      title,
+      uploaderName,
+      coverImageUrl,
+      pageCount,
+      categoryName,
+      approvedCount,
+      needsReviewCount,
+   } = document;
 
-   const { data: stats } = trpc.documents.getStats.useQuery({
-      id: document.id,
-   });
+   const pages = pageCount;
+   const approved = approvedCount;
+   const needsReview = needsReviewCount;
 
    const { detail } = useCloudinaryUrl();
 
-   const percentComplete = stats?.percent;
-   const isComplete = percentComplete === 100;
+   const percentComplete = pages > 0 ? Math.round((approved / pages) * 100) : 0;
+   const reviewPercent =
+      pages > 0 ? Math.round((needsReview / pages) * 100) : 0;
+   const summary = `${approved} of ${pages} pages completed${needsReview > 0 ? `, ${needsReview} awaiting review` : ''}`;
+   const isComplete = pages > 0 && approved === pages;
 
    return (
       <Link
@@ -88,26 +103,36 @@ export function DocumentCard({
                aria-valuenow={percentComplete}
                aria-valuemin={0}
                aria-valuemax={100}
-               className={`absolute bottom-0 left-0 backdrop-blur-lg right-0 w-full overflow-hidden bg-stone-950/40 dark:bg-stone-950/50 z-10 ${type === 'user-page' ? ' h-6' : ' h-7'}`}
+               aria-valuetext={summary}
+               title={summary}
+               className={`absolute bottom-0 left-0 right-0 z-10 w-full overflow-hidden backdrop-blur-lg bg-stone-950/40 dark:bg-stone-950/50 ${type === 'user-page' ? 'h-6' : 'h-7'}`}
             >
-               {percentComplete === 0 ? (
-                  <p
-                     className={`absolute bottom-0 left-0 right-0 uppercase text-stone-400 font-semibold tracking-widest ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 py-1.5 text-xs'}`}
-                  >
-                     Not started
-                  </p>
-               ) : (
-                  <p
-                     className={`absolute bottom-0 left-0 right-0 uppercase text-teal-300 font-semibold tracking-widest  ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 py-1.5  text-xs'}`}
-                  >
-                     {percentComplete}% Complete
-                  </p>
-               )}
+               <p
+                  className={`absolute bottom-0 left-0 right-0 font-semibold uppercase tracking-widest ${
+                     percentComplete === 0 && needsReview === 0
+                        ? 'text-stone-400'
+                        : 'text-teal-300'
+                  } ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 py-1.5 text-xs'}`}
+               >
+                  {percentComplete > 0
+                     ? `${percentComplete}% Complete`
+                     : needsReview > 0
+                       ? 'In review'
+                       : 'Not started'}
+               </p>
 
-               <div
-                  className="h-7 dark:bg-primary/40 bg-primary transition-all"
-                  style={{ width: `${percentComplete}%` }}
-               />
+               <div className="flex h-full">
+                  <div
+                     className="h-full bg-primary dark:bg-primary/40 transition-all"
+                     style={{ width: `${percentComplete}%` }}
+                  />
+                  {reviewPercent > 0 && (
+                     <div
+                        className="h-full bg-status-submitted/60 transition-all"
+                        style={{ width: `${reviewPercent}%` }}
+                     />
+                  )}
+               </div>
             </div>
          ) : (
             <div

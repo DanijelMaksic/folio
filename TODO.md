@@ -1,6 +1,5 @@
 ## Things to add
 
-- "Needs review" page count
 - New E2E and unit tests
 - Border color follows the cursor (cursor has primary color radius on hover)
 
@@ -13,6 +12,7 @@
 - Eye button on password field disappears when clicking away
 - Note error style in dark mode
 - Pre-focus OTP field
+- Make icons for sort and filter clickable as labels which point to dropdown
 
 ## Things to refactor
 
@@ -28,3 +28,4 @@
 - Abstract the repeated SQL queries (such as in `collections.ts` router)
 - Add line-clamp-x where manual title slicing is used
 - Change all isPending var names to isLoading, or the other way around
+- Use inferred types instead of custom zod schema (like for Document)
