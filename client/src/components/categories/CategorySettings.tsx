@@ -78,7 +78,14 @@ export default function CategorySettings() {
       <div className="max-w-2xl mx-auto py-8 px-6 space-y-6 mb-10">
          <h1 className="text-2xl font-semibold">Category settings</h1>
 
-         <div className="flex gap-2">
+         <form
+            onSubmit={(e) => {
+               e.preventDefault();
+               if (create.isPending || newName.trim().length < 2) return;
+               create.mutate({ name: newName });
+            }}
+            className="flex gap-2"
+         >
             <Input
                value={newName}
                onChange={(e) => setNewName(e.target.value)}
@@ -87,13 +94,13 @@ export default function CategorySettings() {
                className="bg-background"
             />
             <Button
+               type="submit"
                disabled={create.isPending || newName.trim().length < 2}
-               onClick={() => create.mutate({ name: newName })}
                className="dark:font-semibold"
             >
                Add
             </Button>
-         </div>
+         </form>
 
          {error && <p className="text-sm text-error">{error}</p>}
 
@@ -109,32 +116,45 @@ export default function CategorySettings() {
             {categories.map((c) => (
                <li key={c.id} className="flex items-center gap-3 p-3">
                   {editing?.id === c.id ? (
-                     <>
+                     <form
+                        className="flex flex-1 items-center gap-3"
+                        onSubmit={(e) => {
+                           e.preventDefault();
+                           if (
+                              update.isPending ||
+                              editing.name.trim().length < 2
+                           )
+                              return;
+                           update.mutate(editing);
+                        }}
+                     >
                         <Input
                            value={editing.name}
                            onChange={(e) =>
                               setEditing({ id: c.id, name: e.target.value })
                            }
                            maxLength={40}
+                           autoFocus
                         />
                         <Button
                            size="sm"
+                           type="submit"
                            className="dark:font-semibold"
                            disabled={
                               update.isPending || editing.name.trim().length < 2
                            }
-                           onClick={() => update.mutate(editing)}
                         >
                            Save
                         </Button>
                         <Button
                            size="sm"
+                           type="button"
                            variant="outline"
                            onClick={() => setEditing(null)}
                         >
                            Cancel
                         </Button>
-                     </>
+                     </form>
                   ) : (
                      <>
                         <span className="flex-1">{c.name}</span>
@@ -199,7 +219,7 @@ export default function CategorySettings() {
                      onClick={() =>
                         toDelete && remove.mutate({ id: toDelete.id })
                      }
-                     className="dark:bg-destructive dark:text-error-foreground dark:hover:bg-destructive-hover"
+                     className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
                   >
                      {remove.isPending ? 'Deleting...' : 'Delete'}
                   </Button>

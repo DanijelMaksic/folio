@@ -30,7 +30,7 @@ export function SuggestionNotifications() {
                      {approved ? (
                         <Check className="mt-0.5 size-5 shrink-0 text-primary" />
                      ) : (
-                        <X className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+                        <X className="mt-0.5 size-5 shrink-0 text-error" />
                      )}
 
                      <div className="min-w-0 flex-1 text-sm">

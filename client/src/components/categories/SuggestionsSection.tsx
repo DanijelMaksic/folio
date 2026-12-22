@@ -49,8 +49,9 @@ export default function SuggestionsSection() {
                   </Button>
                   <Button
                      size="sm"
-                     variant="outline"
+                     variant="destructive"
                      onClick={() => setRejecting(s)}
+                     className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                   >
                      Reject
                   </Button>
