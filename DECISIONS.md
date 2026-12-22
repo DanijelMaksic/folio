@@ -735,6 +735,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Included OAuth via Google
 
+- Contributor can suggest a category, and editor can approve or reject the suggestion
+
 - **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

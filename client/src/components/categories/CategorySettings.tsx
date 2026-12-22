@@ -11,9 +11,10 @@ import {
    DialogTitle,
 } from '@/components/ui/dialog';
 import { isEditor } from '@shared';
-import { useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useSession } from '@/lib/auth-client';
 import SectionHeading from '@/components/shared/SectionHeading';
+import SuggestionsSection from '@/components/categories/SuggestionsSection';
 
 type Cat = {
    id: string;
@@ -25,7 +26,6 @@ type Cat = {
 export default function CategorySettings() {
    const utils = trpc.useUtils();
    const { data: categories = [], isLoading } = trpc.categories.list.useQuery();
-   const navigate = useNavigate();
    const { data: session } = useSession();
 
    const [newName, setNewName] = useState('');
@@ -67,11 +67,12 @@ export default function CategorySettings() {
    });
 
    if (!isEditor(session?.user.globalRole)) {
-      navigate('/');
-      return null;
+      return <Navigate to="/" replace />;
    }
 
    if (isLoading) return <div>Loading...</div>;
+
+   if (!categories.length) return <div>No categories yet</div>;
 
    return (
       <div className="max-w-2xl mx-auto py-8 px-6 space-y-6 mb-10">
@@ -95,6 +96,8 @@ export default function CategorySettings() {
          </div>
 
          {error && <p className="text-sm text-error">{error}</p>}
+
+         <SuggestionsSection />
 
          <SectionHeading title="Categories" count={categories.length} />
 
@@ -136,7 +139,7 @@ export default function CategorySettings() {
                      <>
                         <span className="flex-1">{c.name}</span>
                         <span className="text-sm text-muted-foreground">
-                           {c.documentCount} docs · {c.collectionCount}{' '}
+                           {c.documentCount} docs • {c.collectionCount}{' '}
                            collections
                         </span>
                         <Button

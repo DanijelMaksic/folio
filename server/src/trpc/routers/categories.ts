@@ -5,11 +5,12 @@ import {
    approveSuggestionSchema,
    createCategorySchema,
    deleteCategorySchema,
+   dismissSuggestionSchema,
    rejectSuggestionSchema,
    updateCategorySchema,
 } from '@folio/shared';
 import { TRPCError } from '@trpc/server';
-import { and, asc, count, eq, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNull, ne, sql } from 'drizzle-orm';
 import { protectedProcedure } from '@/trpc/trpc.js';
 import {
    isContributor,
@@ -183,6 +184,8 @@ export const categoriesRouter = router({
                   userId: ctx.user.id,
                })
                .returning();
+
+            console.log(row);
             return row;
          } catch (e) {
             if ((e as { code?: string }).code === '23505')

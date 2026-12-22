@@ -31,4 +31,18 @@ export const rejectSuggestionSchema = z.object({
 
 export const dismissSuggestionSchema = z.object({ id: z.string() });
 
+export const approveSuggestionFormSchema = z.object({
+   name: categoryNameSchema,
+});
+
+export const rejectSuggestionFormSchema = z.object({
+   reason: z.string().trim().max(SUGGESTION_REASON_MAX),
+});
+
+export type ApproveSuggestionFormInput = z.infer<
+   typeof approveSuggestionFormSchema
+>;
+export type RejectSuggestionFormInput = z.infer<
+   typeof rejectSuggestionFormSchema
+>;
 export type SuggestCategoryInput = z.infer<typeof suggestCategorySchema>;

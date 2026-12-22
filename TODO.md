@@ -1,7 +1,6 @@
 ## Things to add
 
 - "Needs review" page count
-- Contributor being able to suggest a category
 - New E2E and unit tests
 - Border color follows the cursor (cursor has primary color radius on hover)
 
@@ -13,6 +12,7 @@
 - Disable filters when there is just one doc/col
 - Eye button on password field disappears when clicking away
 - Note error style in dark mode
+- Pre-focus OTP field
 
 ## Things to refactor
 

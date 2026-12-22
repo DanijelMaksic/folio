@@ -7,6 +7,10 @@ import { RejectedList } from '@/components/dashboard/RejectedList';
 import { RecentDocuments } from '@/components/dashboard/RecentDocuments';
 import { isEditor } from '@shared';
 import RoleRequestCard from '@/components/role-management/RoleRequestCard';
+import {
+   SuggestCategoryCard,
+   SuggestionNotifications,
+} from '@/components/dashboard/CategorySuggestions';
 
 export default function Dashboard() {
    const { data: session, isPending } = useSession();
@@ -48,7 +52,7 @@ export default function Dashboard() {
             />
          )}
 
-         {isEditor(user?.globalRole) && (
+         {isEditor(user?.globalRole) ? (
             <Link
                to="/category-settings"
                className="rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted flex flex-col gap-1 dark:bg-muted hover:border-primary dark:hover:border-primary"
@@ -59,7 +63,11 @@ export default function Dashboard() {
                   collections
                </p>
             </Link>
+         ) : (
+            <SuggestCategoryCard />
          )}
+
+         <SuggestionNotifications />
 
          <section aria-labelledby="stats-heading" className="space-y-3">
             <h2 id="stats-heading" className="text-lg font-medium">
