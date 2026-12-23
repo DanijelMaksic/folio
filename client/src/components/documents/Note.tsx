@@ -161,12 +161,12 @@ function Note({ note }: { note: NoteData }) {
                   <div className="flex items-center justify-between gap-3">
                      <div className="flex justify-between text-sm self-start gap-3">
                         <span
-                           className={`${length <= NOTE_MAX_LENGTH ? 'text-muted-foreground' : 'text-destructive'} tabular-nums`}
+                           className={`${length <= NOTE_MAX_LENGTH ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
                         >
                            {length}/{NOTE_MAX_LENGTH}
                         </span>
 
-                        <span className="text-destructive">
+                        <span className="text-error">
                            {errors.content?.message ?? errors.root?.message}
                         </span>
                      </div>

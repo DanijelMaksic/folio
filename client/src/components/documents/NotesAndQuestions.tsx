@@ -125,7 +125,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                   onSubmit={handleSubmit(({ content }) =>
                      create.mutate({ pageId, content }),
                   )}
-                  className={`my-8 rounded-md flex-1 bg-secondary dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
+                  className={`my-8 rounded-md flex-1 bg-secondary border dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
                >
                   <Textarea
                      rows={expanded ? 3 : 1}
@@ -133,19 +133,17 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                      aria-invalid={!!errors.content}
                      onFocus={() => setExpanded(true)}
                      {...register('content')}
-                     className="max-h-66 overflow-y-auto wrap-anywhere bg-background dark:bg-input/30"
+                     className="max-h-66 overflow-y-auto wrap-anywhere bg-background border-none shadow-sm dark:bg-input/30"
                   />
 
                   {expanded && (
                      <div className="flex justify-between gap-2 my-3 mx-4 ">
-                        <div className="flex flex-col">
-                           {noteLength > 900 && (
-                              <span
-                                 className={`${noteLength <= NOTE_MAX_LENGTH ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
-                              >
-                                 {noteLength}/{NOTE_MAX_LENGTH}
-                              </span>
-                           )}
+                        <div className="flex justify-between text-sm self-start gap-3">
+                           <span
+                              className={`${noteLength <= NOTE_MAX_LENGTH ? 'text-muted-foreground' : 'text-error'} tabular-nums`}
+                           >
+                              {noteLength}/{NOTE_MAX_LENGTH}
+                           </span>
 
                            <span className="text-error">
                               {errors.content?.message ?? errors.root?.message}

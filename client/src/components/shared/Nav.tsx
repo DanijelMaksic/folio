@@ -127,6 +127,7 @@ function Nav() {
                               {user.image ? (
                                  <img
                                     src={user.image}
+                                    referrerPolicy="no-referrer"
                                     alt=""
                                     className="size-7 rounded-full object-cover border "
                                  />
