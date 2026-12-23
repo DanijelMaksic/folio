@@ -49,6 +49,7 @@ export default function CategorySettings() {
       },
       onError: (e) => setError(e.message),
    });
+
    const update = trpc.categories.update.useMutation({
       onSuccess: () => {
          setEditing(null);
@@ -57,6 +58,7 @@ export default function CategorySettings() {
       },
       onError: (e) => setError(e.message),
    });
+
    const remove = trpc.categories.delete.useMutation({
       onSuccess: () => {
          setToDelete(null);
@@ -78,31 +80,33 @@ export default function CategorySettings() {
       <div className="max-w-2xl mx-auto py-8 px-6 space-y-6 mb-10">
          <h1 className="text-2xl font-semibold">Category settings</h1>
 
-         <form
-            onSubmit={(e) => {
-               e.preventDefault();
-               if (create.isPending || newName.trim().length < 2) return;
-               create.mutate({ name: newName });
-            }}
-            className="flex gap-2"
-         >
-            <Input
-               value={newName}
-               onChange={(e) => setNewName(e.target.value)}
-               placeholder="New category name"
-               maxLength={40}
-               className="bg-background"
-            />
-            <Button
-               type="submit"
-               disabled={create.isPending || newName.trim().length < 2}
-               className="dark:font-semibold"
+         <div className="flex flex-col gap-3">
+            <form
+               onSubmit={(e) => {
+                  e.preventDefault();
+                  if (create.isPending || newName.trim().length < 2) return;
+                  create.mutate({ name: newName });
+               }}
+               className="flex gap-2"
             >
-               Add
-            </Button>
-         </form>
+               <Input
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                  placeholder="New category name"
+                  maxLength={40}
+                  className="bg-background"
+               />
+               <Button
+                  type="submit"
+                  disabled={create.isPending || newName.trim().length < 2}
+                  className="dark:font-semibold"
+               >
+                  Add
+               </Button>
+            </form>
 
-         {error && <p className="text-sm text-error">{error}</p>}
+            {error && <p className="text-sm text-error">{error}</p>}
+         </div>
 
          <SuggestionsSection />
 

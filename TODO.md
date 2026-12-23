@@ -7,7 +7,6 @@
 
 - Fix E2E tests
 - When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page
-- When adding category that already exists, unfriendly UX error appears
 - Disable filters when there is just one doc/col
 
 ## Things to refactor

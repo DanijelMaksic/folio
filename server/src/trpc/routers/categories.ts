@@ -43,6 +43,11 @@ function notifySuggester(
    })().catch((e) => console.error('Suggestion notification failed:', e));
 }
 
+function isUniqueViolation(e: unknown) {
+   const err = e as { code?: string; cause?: { code?: string } };
+   return err.code === '23505' || err.cause?.code === '23505';
+}
+
 export const categoriesRouter = router({
    list: publicProcedure.query(() =>
       db
@@ -77,12 +82,17 @@ export const categoriesRouter = router({
                .returning();
             return row;
          } catch (e) {
-            if ((e as { code?: string }).code === '23505')
+            if (isUniqueViolation(e))
                throw new TRPCError({
                   code: 'CONFLICT',
                   message: 'Category already exists',
                });
-            throw e;
+
+            console.error(e);
+            throw new TRPCError({
+               code: 'INTERNAL_SERVER_ERROR',
+               message: 'Something went wrong. Try again.',
+            });
          }
       }),
 
@@ -110,12 +120,16 @@ export const categoriesRouter = router({
                });
             return row;
          } catch (e) {
-            if ((e as { code?: string }).code === '23505')
+            if (isUniqueViolation(e))
                throw new TRPCError({
                   code: 'CONFLICT',
                   message: 'Category already exists',
                });
-            throw e;
+            console.error(e);
+            throw new TRPCError({
+               code: 'INTERNAL_SERVER_ERROR',
+               message: 'Something went wrong. Try again.',
+            });
          }
       }),
 
@@ -188,12 +202,16 @@ export const categoriesRouter = router({
             console.log(row);
             return row;
          } catch (e) {
-            if ((e as { code?: string }).code === '23505')
+            if (isUniqueViolation(e))
                throw new TRPCError({
                   code: 'CONFLICT',
-                  message: 'This category has already been suggested',
+                  message: 'Category already exists',
                });
-            throw e;
+            console.error(e);
+            throw new TRPCError({
+               code: 'INTERNAL_SERVER_ERROR',
+               message: 'Something went wrong. Try again.',
+            });
          }
       }),
 
@@ -259,12 +277,16 @@ export const categoriesRouter = router({
                   .where(eq(categorySuggestions.id, claimed.id));
                return { category: created, suggestion: claimed };
             } catch (e) {
-               if ((e as { code?: string }).code === '23505')
+               if (isUniqueViolation(e))
                   throw new TRPCError({
                      code: 'CONFLICT',
                      message: 'Category already exists',
                   });
-               throw e;
+               console.error(e);
+               throw new TRPCError({
+                  code: 'INTERNAL_SERVER_ERROR',
+                  message: 'Something went wrong. Try again.',
+               });
             }
          });
 
