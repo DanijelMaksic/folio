@@ -19,6 +19,7 @@ import { session as sessionTable, user } from '@/db/schema/auth.js';
 import { roleRequests } from '@/db/schema/roleRequests.js';
 import { syncTwoFactorRow } from '@/lib/two-factor.js';
 import { roleChanges } from '@/db/schema/roleChanges.js';
+import { alias } from 'drizzle-orm/pg-core';
 
 export const adminRouter = router({
    setUserRole: adminProcedure
@@ -323,20 +324,29 @@ export const adminRouter = router({
                ? desc(roleChanges.createdAt)
                : asc(roleChanges.createdAt);
 
+         const actor = alias(user, 'actor');
+         const target = alias(user, 'target');
+
          const [results, [{ total }]] = await Promise.all([
             db
                .select({
                   id: roleChanges.id,
                   actorId: roleChanges.actorId,
                   targetId: roleChanges.targetId,
-                  actorUsername: roleChanges.actorUsername,
-                  targetUsername: roleChanges.targetUsername,
+                  actorUsername: sql<
+                     string | null
+                  >`coalesce(${actor.username}, ${roleChanges.actorUsername})`,
+                  targetUsername: sql<
+                     string | null
+                  >`coalesce(${target.username}, ${roleChanges.targetUsername})`,
                   oldRole: roleChanges.oldRole,
                   newRole: roleChanges.newRole,
                   source: roleChanges.source,
                   createdAt: roleChanges.createdAt,
                })
                .from(roleChanges)
+               .leftJoin(actor, eq(actor.id, roleChanges.actorId))
+               .leftJoin(target, eq(target.id, roleChanges.targetId))
                .where(where)
                .limit(input.limit)
                .offset(offset)

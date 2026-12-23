@@ -8,13 +8,7 @@ import {
    DropdownMenuItem,
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-   ArrowUpDown,
-   Check,
-   ChevronDown,
-   ClipboardList,
-   ScrollText,
-} from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown, ClipboardList } from 'lucide-react';
 import AppPagination from '@/components/shared/AppPagination';
 import RoleChangeTypeFilter from '@/components/role-management/RoleChangeTypeFilter';
 import {
@@ -36,6 +30,31 @@ const SORT_LABELS: Record<RoleChangesSort, string> = {
 export type RoleChangeType = 'all' | 'promotion' | 'demotion';
 
 const VALID_ROLES: RoleChangeType[] = ['all', 'promotion', 'demotion'];
+
+function UserRef({
+   id,
+   username,
+}: {
+   id: string | null;
+   username: string | null;
+}) {
+   if (id && username) {
+      return (
+         <Link
+            to={`/users/${username}`}
+            className="font-medium hover:underline underline-offset-4 text-primary"
+         >
+            {username}
+         </Link>
+      );
+   }
+
+   return (
+      <span className="font-medium text-muted-foreground">
+         {username ? `${username} (deleted)` : 'Deleted user'}
+      </span>
+   );
+}
 
 function AuditLogTab() {
    const [searchParams, setSearchParams] = useSearchParams();
@@ -116,7 +135,7 @@ function AuditLogTab() {
                <RoleChangeTypeFilter onSetType={handleSetType} type={type} />
 
                <div
-                  className={`flex items-center gap-2.5 ${!data.roleChanges ? 'opacity-50 pointer-events-none' : ''}`}
+                  className={`flex items-center gap-2.5 ${!data?.roleChanges.length ? 'opacity-50 pointer-events-none' : ''}`}
                >
                   <span className="pl-3">
                      <ArrowUpDown className="text-stone-500" size={20} />
@@ -171,12 +190,7 @@ function AuditLogTab() {
                         className="border-t py-3 last:border-b flex items-center gap-3 justify-between"
                      >
                         <div className="flex items-center gap-1.5">
-                           <Link
-                              to={`/users/${c.actorUsername}`}
-                              className="font-medium hover:underline underline-offset-4 text-primary"
-                           >
-                              {c.actorUsername ?? 'Deleted user'}
-                           </Link>
+                           <UserRef id={c.actorId} username={c.actorUsername} />
                            {(c.oldRole === 'contributor' &&
                               c.newRole === 'editor') ||
                            (c.oldRole === 'editor' && c.newRole === 'admin') ? (
@@ -184,12 +198,10 @@ function AuditLogTab() {
                            ) : (
                               <span>demoted</span>
                            )}
-                           <Link
-                              to={`/users/${c.targetUsername}`}
-                              className="font-medium hover:underline underline-offset-4 text-primary"
-                           >
-                              {c.targetUsername ?? 'Deleted user'}
-                           </Link>
+                           <UserRef
+                              id={c.targetId}
+                              username={c.targetUsername}
+                           />
                            <span>from</span>
                            <span className="border border-border rounded-full px-2.5">
                               {c.oldRole}

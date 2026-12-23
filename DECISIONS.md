@@ -762,3 +762,5 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 - Tooltip styles being inverted (dark mode styles are active in light mode)
 
 - When navigating, scroll position is saved, so the user has to scroll up. Fixed by adding `<ScrollToTop />` to the `<Layout />` component
+
+- When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page. Fixed by joining the `user` table on `actorId` and `targetId` in `listRoleChanges`, so the log shows each person's current username, with the username stored at the time of the change as a fallback (coalesce) for deleted users. The audit log component links to a profile only when the user id still exists, and shows the saved name as plain text, marked `"(deleted)"`, otherwise.
