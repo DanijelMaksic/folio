@@ -9,8 +9,6 @@
 - When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page
 - When adding category that already exists, unfriendly UX error appears
 - Disable filters when there is just one doc/col
-- Pre-focus OTP field
-- Make icons for sort and filter clickable as labels which point to dropdown
 
 ## Things to refactor
 

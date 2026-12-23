@@ -20,9 +20,13 @@ function PasswordInput({
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? 'Hide password' : 'Show password'}
             aria-pressed={visible}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-primary focus-visible:text-primary focus-visible:outline-none"
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-stone-500 hover:text-primary focus-visible:text-primary focus-visible:outline-none"
          >
-            {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            {visible ? (
+               <EyeOff className="size-5" />
+            ) : (
+               <Eye className="size-5" />
+            )}
          </button>
       </div>
    );

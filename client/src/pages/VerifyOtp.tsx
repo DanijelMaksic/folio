@@ -68,6 +68,7 @@ export default function VerifyOtp() {
                      maxLength={6}
                      placeholder="000000"
                      value={code}
+                     autoFocus
                      onChange={(e) => setCode(e.target.value)}
                      required
                   />
