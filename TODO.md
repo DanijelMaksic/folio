@@ -6,7 +6,6 @@
 ## Things to fix
 
 - Fix E2E tests
-- Disable filters when there is just one doc/col
 
 ## Things to refactor
 

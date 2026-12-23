@@ -1,30 +1,51 @@
 import { Link } from 'react-router-dom';
+import { useSession } from '@/lib/auth-client';
+import HERO_IMAGE from '@/assets/hero.jpg';
 
 function Hero() {
+   const { data: session } = useSession();
+
    return (
-      <section className="max-w-5xl flex flex-col gap-6 mb-46 text-center items-center">
-         <h1 className="text-5xl mt-40 font-semibold">
-            Read and transcribe historical documents
-         </h1>
+      <section className="relative isolate w-full overflow-hidden">
+         <img
+            src={HERO_IMAGE}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 -z-10 size-full object-cover grayscale"
+         />
+         <span
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-teal-950/80 dark:bg-teal-950/82"
+         />
 
-         <p className="text-muted-foreground text-xl px-24">
-            Join a community of volunteers transcribing historical documents, so
-            anyone can read, search and discover them.
-         </p>
+         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 py-40 text-center">
+            <h1 className="font-serif text-5xl font-semibold text-white text-shadow-md">
+               Read and transcribe historical documents
+            </h1>
 
-         <div className="flex items-center gap-5 mt-8">
-            <Link
-               to="/documents"
-               className="bg-primary text-lg px-4 py-[0.6rem] dark:font-medium rounded-md text-primary-foreground hover:bg-primary/80 transition"
-            >
-               Browse documents
-            </Link>
-            <Link
-               to="sign-in"
-               className="border-2 border-stone-400 dark:border-stone-600 text-lg px-4 py-2 rounded-md hover:border-primary! transition hover:text-primary-hover dark:hover:text-primary"
-            >
-               Sign in
-            </Link>
+            <p className="max-w-2xl text-xl text-stone-200 text-shadow-md">
+               Join a community of volunteers transcribing historical documents,
+               so anyone can read, search and discover them.
+            </p>
+
+            <div className="mt-8 flex items-center gap-5">
+               <Link
+                  to="/documents"
+                  className="rounded-md bg-white px-4 py-[0.6rem] text-lg font-medium text-teal-900 transition hover:bg-stone-200"
+               >
+                  Browse documents
+               </Link>
+
+               {!session && (
+                  <Link
+                     to="/sign-in"
+                     state={{ card: 'sign-up' }}
+                     className="rounded-md border-2 border-teal-200 bg-teal-950/60 px-4 py-2 text-lg font-medium text-white backdrop-blur-sm transition hover:bg-teal-200 hover:text-teal-900"
+                  >
+                     Create an account
+                  </Link>
+               )}
+            </div>
          </div>
       </section>
    );
