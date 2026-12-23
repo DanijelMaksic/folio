@@ -20,7 +20,7 @@ function HowItWorks() {
          className="max-w-5xl px-16 py-12 bg-background dark:bg-muted dark:shadow-none rounded-md shadow-lg"
       >
          <h2 id="how-it-works" className="font-serif text-3xl font-semibold">
-            How it works
+            How the process works
          </h2>
 
          <ol className="mt-8 grid gap-14 md:grid-cols-3">

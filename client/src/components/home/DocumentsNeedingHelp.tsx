@@ -16,7 +16,7 @@ function DocumentsNeedingHelp() {
    return (
       <section
          aria-labelledby="needs-help"
-         className="w-full py-16 bg-background dark:bg-transparent dark:border-y shadow-md"
+         className="w-full py-16 bg-background dark:bg-muted/50 shadow-md"
       >
          <div className="max-w-5xl mx-auto">
             <div className="flex items-baseline justify-between gap-4">

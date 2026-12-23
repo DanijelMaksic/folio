@@ -4,6 +4,7 @@ import { SignIn } from '@/components/SignIn';
 import SignUp from '@/components/SignUp';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import HERO_IMAGE from '@/assets/hero.jpg';
 
 export function AuthenticationPage() {
    const location = useLocation();
@@ -13,6 +14,13 @@ export function AuthenticationPage() {
 
    return (
       <div className="min-h-screen flex items-center justify-center">
+         <img
+            src={HERO_IMAGE}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 opacity-15 dark:opacity-3 -z-10 size-full object-cover grayscale"
+         />
+
          <div
             className={`flex flex-col items-center gap-8 ${card === 'sign-in' ? 'mb-26' : 'mb-0'}`}
          >

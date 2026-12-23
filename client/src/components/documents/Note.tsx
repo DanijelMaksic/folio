@@ -68,6 +68,7 @@ function Note({ note }: { note: NoteData }) {
    const canEdit = isAuthor && isContributor(role);
    const canDelete = isAuthor || isEditor(role);
    const name = note.authorName ?? 'Deleted user';
+   const username = note.authorUsername;
    const edited =
       !!note.updatedAt &&
       new Date(note.updatedAt).getTime() > new Date(note.createdAt).getTime();
@@ -85,7 +86,7 @@ function Note({ note }: { note: NoteData }) {
       <div className="flex gap-3">
          {avatar ? (
             <div>
-               <Link to={`/users/${name}`}>
+               <Link to={`/users/${username}`}>
                   <img
                      src={avatar}
                      referrerPolicy="no-referrer"
@@ -96,7 +97,7 @@ function Note({ note }: { note: NoteData }) {
             </div>
          ) : (
             <Link
-               to={`/users/${name}`}
+               to={`/users/${username}`}
                className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase hover:border-primary transition"
             >
                {name[0]}
@@ -104,13 +105,13 @@ function Note({ note }: { note: NoteData }) {
          )}
 
          <div
-            className={`border dark:border-input/0 rounded-md bg-background dark:bg-input/30 flex-1 pt-3 pb-6 px-6 ${isEditing ? 'pt-5' : 'pt-3'}`}
+            className={`flex flex-col ${canEdit ? '' : 'gap-1'} border dark:border-input/0 rounded-md bg-background dark:bg-input/30 flex-1 pt-3 pb-6 px-6 ${isEditing ? 'pt-5' : 'pt-3'}`}
          >
             <div
                className={`flex items-center gap-1.5 text-sm ${isEditing ? 'mb-2' : ''}`}
             >
                <Link
-                  to={`/users/${name}`}
+                  to={`/users/${username}`}
                   className="font-semibold hover:underline underline-offset-4 hover:text-primary"
                >
                   {name}
