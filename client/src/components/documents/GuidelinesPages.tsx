@@ -79,11 +79,11 @@ export const GUIDELINES_PAGES: GuidePage[] = [
             content: (
                <>
                   <p>
-                     In order to transcribe, you first need to sign up. Once you
-                     create an account a 'Transcribe' tab will appear above each
-                     page, where a transcription panel will be displayed. Type
-                     into the text field and save your work. Every saved version
-                     is kept in the 'My Revisions' tab.
+                     In order to transcribe, you first need to sign up. After
+                     creating an account, you can then access the transcription
+                     panel in page's 'Transcribe' tab. Type into the text field
+                     and save your work. Every saved version is kept in the 'My
+                     Revisions' tab.
                   </p>
                   <p className="pt-3">
                      After you transcribe the page, you can submit it. An editor

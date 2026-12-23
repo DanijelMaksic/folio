@@ -21,15 +21,27 @@ export function OverviewStats({ stats, isLoading }: Props) {
       decided > 0 ? Math.round((stats.approved / decided) * 100) : null;
 
    const items = [
-      { label: 'Documents', value: stats.documentsUploaded },
-      { label: 'Drafts', value: stats.drafts },
+      {
+         label:
+            stats.documentsUploaded === 1
+               ? 'Document uploaded'
+               : 'Documents uploaded',
+         value: stats.documentsUploaded,
+      },
+      { label: stats.drafts === 1 ? 'Draft' : 'Drafts', value: stats.drafts },
+      {
+         label:
+            stats.totalTranscriptions === 1
+               ? 'Transcription'
+               : 'Transcriptions',
+         value: stats.totalTranscriptions,
+      },
       { label: 'Awaiting review', value: stats.submitted },
       {
          label: 'Approved',
          value: stats.approved,
          hint: rate !== null ? `${rate}% approval rate` : undefined,
       },
-      { label: 'Transcriptions', value: stats.totalTranscriptions },
       { label: 'Rejected', value: stats.rejected },
    ];
 

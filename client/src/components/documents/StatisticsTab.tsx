@@ -21,11 +21,17 @@ function StatisticsTab({ documentId }: { documentId: string }) {
          approved={stats.transcribedPages}
          needsReview={stats.submittedPages}
          items={[
-            { label: 'Total pages', value: stats.totalPages },
+            {
+               label: stats.totalPages === 1 ? 'Page' : 'Pages',
+               value: stats.totalPages,
+            },
             { label: 'Transcribed', value: stats.transcribedPages },
             { label: 'Awaiting review', value: stats.submittedPages },
             { label: 'Not started', value: stats.notStartedPages },
-            { label: 'Contributors', value: stats.contributors },
+            {
+               label: stats.contributors === 1 ? 'Contributor' : 'Contributors',
+               value: stats.contributors,
+            },
          ]}
       />
    );
