@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DeleteProfileFormInput, deleteProfileFormSchema } from '@shared';
 import { DRAFT_PREFIX } from '@/hooks/useLocalDraft';
+import PasswordInput from '@/components/shared/PasswordInput';
 
 function clearLocalData() {
    localStorage.removeItem('folio-viewer');
@@ -133,9 +134,8 @@ function DeleteProfileModal({
                      <Label htmlFor="delete-password">
                         Enter your password to confirm
                      </Label>
-                     <Input
+                     <PasswordInput
                         id="delete-password"
-                        type="password"
                         autoComplete="current-password"
                         aria-invalid={!!errors.password}
                         {...register('password')}

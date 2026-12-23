@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import PasswordInput from '@/components/shared/PasswordInput';
 
 type ChangePasswordValues = {
    currentPassword: string;
@@ -104,9 +105,8 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
             >
                <div className="space-y-2">
                   <Label htmlFor="current-password">Current password</Label>
-                  <Input
+                  <PasswordInput
                      id="current-password"
-                     type="password"
                      autoComplete="current-password"
                      placeholder="••••••••"
                      aria-invalid={!!errors.currentPassword}
@@ -129,9 +129,8 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
 
                <div className="space-y-2">
                   <Label htmlFor="new-password">New password</Label>
-                  <Input
+                  <PasswordInput
                      id="new-password"
-                     type="password"
                      autoComplete="new-password"
                      placeholder="••••••••"
                      aria-invalid={!!errors.newPassword}
@@ -156,9 +155,8 @@ function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalProps) {
 
                <div className="space-y-2">
                   <Label htmlFor="confirm-password">Confirm new password</Label>
-                  <Input
+                  <PasswordInput
                      id="confirm-password"
-                     type="password"
                      autoComplete="new-password"
                      placeholder="••••••••"
                      aria-invalid={!!errors.confirmPassword}

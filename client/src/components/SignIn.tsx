@@ -10,6 +10,7 @@ import { zodResolver } from '@/lib/zod-resolver';
 import { SignInInput, signInSchema } from '@shared';
 import { Checkbox } from '@/components/ui/checkbox';
 import { GoogleButton } from '@/components/shared/GoogleButton';
+import PasswordInput from '@/components/shared/PasswordInput';
 
 interface Props {
    openSignUpCard: () => void;
@@ -118,10 +119,9 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
                </div>
                <div className="space-y-2">
                   <Label htmlFor="password">Password</Label>
-                  <Input
+                  <PasswordInput
                      id="password"
                      aria-invalid={!!errors.password}
-                     type="password"
                      {...register('password')}
                      placeholder="••••••••"
                      required

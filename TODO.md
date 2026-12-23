@@ -9,7 +9,6 @@
 - When admin promotes someone, and that someone changes username, in audit log the old username is displayed and leads to 404 page
 - When adding category that already exists, unfriendly UX error appears
 - Disable filters when there is just one doc/col
-- Eye button on password field disappears when clicking away, and dark mode styling is off
 - Pre-focus OTP field
 - Make icons for sort and filter clickable as labels which point to dropdown
 

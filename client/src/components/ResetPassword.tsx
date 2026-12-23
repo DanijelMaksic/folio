@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { ResetPasswordInput, resetPasswordSchema } from '@shared';
 import Logo from '@/components/shared/Logo';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import PasswordInput from '@/components/shared/PasswordInput';
 
 export function ResetPassword() {
    const [error, setError] = useState<string | null>(null);
@@ -86,9 +87,8 @@ export function ResetPassword() {
                      >
                         <div className="space-y-2">
                            <Label htmlFor="new-password">New password</Label>
-                           <Input
+                           <PasswordInput
                               id="new-password"
-                              type="password"
                               autoComplete="new-password"
                               placeholder="••••••••"
                               aria-invalid={!!errors.newPassword}

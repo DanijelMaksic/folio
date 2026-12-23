@@ -8,6 +8,7 @@ import { zodResolver } from '@/lib/zod-resolver';
 import { useForm } from 'react-hook-form';
 import { SignUpInput, signUpSchema } from '@shared';
 import { GoogleButton } from '@/components/shared/GoogleButton';
+import PasswordInput from '@/components/shared/PasswordInput';
 
 export default function SignUp({
    openSignInCard,
@@ -143,10 +144,9 @@ export default function SignUp({
                </div>
                <div className="space-y-2">
                   <Label htmlFor="password">Password</Label>
-                  <Input
+                  <PasswordInput
                      id="password"
                      aria-invalid={!!errors.password}
-                     type="password"
                      placeholder="••••••••"
                      required
                      {...register('password')}
