@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EditModal from '@/components/shared/EditModal';
+import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
 import { trpc } from '@/lib/trpc';
 import { Document, isEditor } from '@shared';
+import { Feather } from 'lucide-react';
 
-const displayName = (name?: string | null) => name ?? 'Deleted user';
+const linkStyle = 'text-primary underline-offset-4 hover:underline';
 
 function AboutTab({ document }: { document: Document }) {
    const { description } = document;
@@ -39,108 +41,96 @@ function AboutTab({ document }: { document: Document }) {
       { enabled: !!document.collectionId },
    );
 
-   const { data: stats } = trpc.documents.getStats.useQuery({
-      id: document.id,
-   });
-
-   const details: { label: string; value: React.ReactNode }[] = [
-      {
-         label: 'Description',
-         value: description ? (
-            <div className="space-y-2">
-               <p className="whitespace-pre-wrap">{description}</p>
-            </div>
-         ) : canEdit ? (
-            <span className="text-muted-foreground">
-               No description yet.{' '}
-               <button
-                  type="button"
-                  onClick={() => setIsEditOpen(true)}
-                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
-               >
-                  Write one now.
-               </button>
-            </span>
-         ) : (
-            <span className="text-muted-foreground">
-               No description provided.
-            </span>
-         ),
-      },
-      {
-         label: 'Uploaded by',
-         value: document.uploaderUsername ? (
-            <Link
-               to={`/users/${document.uploaderUsername}`}
-               className="text-primary hover:underline underline-offset-4"
-            >
-               {displayName(document.uploaderName)}
-            </Link>
-         ) : (
-            displayName(document.uploaderName)
-         ),
-      },
-      {
-         label: 'Upload date',
-         value: new Date(document.createdAt).toLocaleDateString(undefined, {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-         }),
-      },
-      { label: 'Pages', value: stats ? stats.totalPages : '—' },
-      {
-         label: 'Category',
-         value: stats ? (
-            document?.categoryName === null ? (
-               '—'
-            ) : (
-               <Link
-                  to={`/documents/?cat=${document.categorySlug}`}
-                  className="text-primary hover:underline underline-offset-4"
-               >
-                  {document.categoryName}
-               </Link>
-            )
-         ) : (
-            document?.categoryName
-         ),
-      },
-      {
-         label: 'Collection',
-         value: document.collectionId ? (
-            <Link
-               to={`/collections/${document.collectionId}`}
-               className="text-primary hover:underline underline-offset-4"
-            >
-               {collection?.title ?? 'View collection'}
-            </Link>
-         ) : (
-            <span className="text-muted-foreground">Not in a collection</span>
-         ),
-      },
-      {
-         label: 'Transcribed',
-         value: stats
-            ? `${stats.percent}% (${stats.transcribedPages} of ${stats.totalPages} pages)`
-            : '—',
-      },
-   ];
+   const uploaderName = document.uploaderName ?? 'Deleted user';
+   const uploadDate = new Date(document.createdAt).toLocaleDateString(
+      undefined,
+      { year: 'numeric', month: 'long', day: 'numeric' },
+   );
 
    return (
-      <div className="space-y-6">
-         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3 text-sm">
-            {details.map(({ label, value }) => (
-               <div key={label} className="contents">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd>{value}</dd>
+      <div className="grid grid-cols-2">
+         <div className="flex flex-col gap-4">
+            {description ? (
+               <p className="whitespace-pre-wrap wrap-break-word font-serif text-[1rem] leading-relaxed text-stone-800/90 dark:text-stone-300">
+                  {description}
+               </p>
+            ) : (
+               <div className="flex flex-col items-center space-y-1">
+                  <Feather
+                     size={120}
+                     strokeWidth={1}
+                     className="text-stone-400 dark:text-stone-600 mt-6"
+                  />
+                  <p className="font-medium text-[1rem] text-stone-500">
+                     No description provided
+                  </p>
+
+                  {canEdit && (
+                     <>
+                        <p className="text-[1rem] text-stone-500">
+                           Explain what this document is about, when it’s from
+                           and why it matters.
+                        </p>
+
+                        <Button
+                           type="button"
+                           variant="outline"
+                           size="sm"
+                           className="mt-3"
+                           onClick={() => setIsEditOpen(true)}
+                        >
+                           Write description
+                        </Button>
+                     </>
+                  )}
                </div>
-            ))}
-         </dl>
+            )}
+
+            <div className="space-y-1 border-t pt-4 text-sm text-muted-foreground">
+               {document.categoryName && (
+                  <p>
+                     Category:{' '}
+                     <Link
+                        to={`/documents?cat=${document.categorySlug}`}
+                        className={linkStyle}
+                     >
+                        {document.categoryName}
+                     </Link>
+                  </p>
+               )}
+
+               <p>
+                  Uploaded by{' '}
+                  {document.uploaderUsername ? (
+                     <Link
+                        to={`/users/${document.uploaderUsername}`}
+                        className={linkStyle}
+                     >
+                        {uploaderName}
+                     </Link>
+                  ) : (
+                     uploaderName
+                  )}{' '}
+                  on {uploadDate}
+               </p>
+
+               {document.collectionId && (
+                  <p>
+                     Part of{' '}
+                     <Link
+                        to={`/collections/${document.collectionId}`}
+                        className={linkStyle}
+                     >
+                        {collection?.title ?? 'a collection'}
+                     </Link>
+                  </p>
+               )}
+            </div>
+         </div>
 
          {isEditOpen && (
             <EditModal
-               heading="Edit Document"
+               heading="Edit document"
                serverError={serverError}
                initialTitle={document.title}
                initialDescription={document.description ?? ''}

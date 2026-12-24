@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Feather } from 'lucide-react';
 import EditModal from '@/components/shared/EditModal';
+import { Button } from '@/components/ui/button';
 import { useSession } from '@/lib/auth-client';
 import { trpc } from '@/lib/trpc';
 import { Collection, isEditor } from '@shared';
-import { Link } from 'react-router-dom';
 
-const displayName = (name?: string | null) => name ?? 'Deleted user';
+const linkStyle = 'text-primary underline-offset-4 hover:underline';
 
 function AboutTab({ collection }: { collection: Collection }) {
    const { description } = collection;
@@ -35,87 +37,87 @@ function AboutTab({ collection }: { collection: Collection }) {
       },
    });
 
-   const details: { label: string; value: React.ReactNode }[] = [
-      {
-         label: 'Description',
-         value: description ? (
-            <div className="space-y-2">
-               <p className="whitespace-pre-wrap">{description}</p>
-            </div>
-         ) : canEdit ? (
-            <span className="text-muted-foreground">
-               No description yet.{' '}
-               <button
-                  type="button"
-                  onClick={() => setIsEditOpen(true)}
-                  className="text-primary underline underline-offset-4 hover:text-primary-hover transition-opacity"
-               >
-                  Write one now.
-               </button>
-            </span>
-         ) : (
-            <span className="text-muted-foreground">
-               No description provided.
-            </span>
-         ),
-      },
-      {
-         label: 'Created by',
-         value: collection.creatorUsername ? (
-            <Link
-               to={`/users/${collection.creatorUsername}`}
-               className="text-primary hover:underline underline-offset-4"
-            >
-               {displayName(collection.creatorName)}
-            </Link>
-         ) : (
-            displayName(collection.creatorName)
-         ),
-      },
-      {
-         label: 'Created',
-         value: new Date(collection.createdAt).toLocaleDateString(undefined, {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-         }),
-      },
-
-      {
-         label: 'Category',
-         value:
-            collection?.categoryName === null ? (
-               '—'
-            ) : (
-               <Link
-                  to={`/collections/?cat=${collection.categorySlug}`}
-                  className="text-primary hover:underline underline-offset-4"
-               >
-                  {collection.categoryName}
-               </Link>
-            ),
-      },
-   ];
+   const creatorName = collection.creatorName ?? 'Deleted user';
+   const createdDate = new Date(collection.createdAt).toLocaleDateString(
+      undefined,
+      { year: 'numeric', month: 'long', day: 'numeric' },
+   );
 
    return (
-      <div className="space-y-6">
-         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3 text-sm">
-            {details.map(({ label, value }) => (
-               <div key={label} className="contents">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd>{value}</dd>
+      <div className="grid grid-cols-2">
+         <div className="flex flex-col gap-4">
+            {description ? (
+               <p className="whitespace-pre-wrap wrap-break-word font-serif text-[1rem] leading-relaxed text-stone-800/90 dark:text-stone-300">
+                  {description}
+               </p>
+            ) : (
+               <div className="flex flex-col items-center space-y-1">
+                  <Feather
+                     size={120}
+                     strokeWidth={1}
+                     className="text-stone-400 dark:text-stone-600 mt-6"
+                  />
+                  <p className="font-medium text-[1rem] text-stone-500">
+                     No description provided
+                  </p>
+                  {canEdit && (
+                     <>
+                        <p className="text-sm text-stone-500">
+                           Explain what this collection is about and why it
+                           matters.
+                        </p>
+                        <Button
+                           type="button"
+                           variant="outline"
+                           size="sm"
+                           className="mt-3"
+                           onClick={() => setIsEditOpen(true)}
+                        >
+                           Write description
+                        </Button>
+                     </>
+                  )}
                </div>
-            ))}
-         </dl>
+            )}
+
+            <div className="space-y-1 border-t pt-4 text-sm text-muted-foreground">
+               {collection.categoryName && (
+                  <p>
+                     Category:{' '}
+                     <Link
+                        to={`/collections?cat=${collection.categorySlug}`}
+                        className={linkStyle}
+                     >
+                        {collection.categoryName}
+                     </Link>
+                  </p>
+               )}
+
+               <p>
+                  Created by{' '}
+                  {collection.creatorUsername ? (
+                     <Link
+                        to={`/users/${collection.creatorUsername}`}
+                        className={linkStyle}
+                     >
+                        {creatorName}
+                     </Link>
+                  ) : (
+                     creatorName
+                  )}{' '}
+                  on {createdDate}
+               </p>
+            </div>
+         </div>
 
          {isEditOpen && (
             <EditModal
-               heading="Edit Collection"
+               heading="Edit collection"
                serverError={serverError}
                initialTitle={collection.title}
                initialDescription={collection.description ?? ''}
-               isPending={editCollection.isPending}
                hasDescription={true}
+               isPending={editCollection.isPending}
                onEdit={(values) =>
                   editCollection.mutate({ id: collection.id, ...values })
                }
