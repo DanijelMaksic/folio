@@ -6,3 +6,4 @@ drizzle/
 test-results/
 client/.env
 server/.env
+server/alias-commands.text

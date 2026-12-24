@@ -4,8 +4,8 @@ UPDATE "user" SET two_factor_enabled = 'false' WHERE email = 'name@email.com';
 
 UPDATE "user" SET email_verified = 'true' WHERE email = 'name@email.com';
 
-DELETE FROM "user" WHERE email = 'kuroko.taiga70@gmail.com';
+DELETE FROM "user" WHERE email = 'name@email.com;
 
 UPDATE collections
 SET "featured_at" = now()
-WHERE title = 'Ionic collection';
+WHERE title = 'Name collection';
