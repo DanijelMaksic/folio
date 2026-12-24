@@ -63,7 +63,7 @@ function CollectionTabs({
          value={tab}
          onValueChange={(value) => onTabChange(String(value))}
       >
-         <div className="flex justify-between items-center gap-3">
+         <div className="flex justify-between items-center gap-3 mb-2 mt-3">
             <TabsList>
                <TabsTrigger value="documents">Documents</TabsTrigger>
                <TabsTrigger value="about">About</TabsTrigger>
@@ -79,7 +79,6 @@ function CollectionTabs({
                displayedDocuments={displayedDocuments}
                search={search}
                status={status}
-               tab={tab}
                page={page}
                totalPages={totalPages}
                onPageChange={onPageChange}

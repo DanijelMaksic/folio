@@ -8,4 +8,4 @@ DELETE FROM "user" WHERE email = 'kuroko.taiga70@gmail.com';
 
 UPDATE collections
 SET "featured_at" = now()
-WHERE title = 'Dickens Master Collection';
+WHERE title = 'Ionic collection';

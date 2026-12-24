@@ -48,7 +48,7 @@ export function CollectionCard({
       >
          <span className="absolute inset-0 z-30 rounded-xl ring-3 ring-inset ring-transparent group-hover:ring-primary pointer-events-none transition" />
 
-         <div className="flex justify-between">
+         <div className="grid grid-cols-[auto_0.3fr]">
             <div className="flex flex-col justify-between w-full">
                <div className="z-20 space-y-0.5 px-8 py-5">
                   <div className="space-x-2 text-sm text-muted-foreground">
@@ -139,7 +139,7 @@ export function CollectionCard({
                <img
                   src={detail(coverImageUrl, 450)}
                   alt=""
-                  className="h-90 min-w-70 object-cover"
+                  className="h-90 min-w-74 object-cover"
                />
             ) : (
                <div className="h-90 min-w-70 bg-stone-300 dark:bg-stone-800 flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">

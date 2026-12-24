@@ -1,11 +1,15 @@
-import { DisplayedDocument } from '@/components/collections/CollectionTabs';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
 import { ClearFilters } from '@/components/shared/ClearFilters';
 import { DocumentStatusType } from '@/pages/Documents';
+import { AppRouter } from '@server/trpc/router';
 import { Collection } from '@shared';
 import { FunnelX, Layers, SearchX } from 'lucide-react';
 import { ReactElement } from 'react';
+import type { inferRouterOutputs } from '@trpc/server';
+
+export type DisplayedDocument =
+   inferRouterOutputs<AppRouter>['documents']['list']['documents'][number];
 
 interface Props {
    isLoadingDocs: boolean;

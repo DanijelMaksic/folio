@@ -285,7 +285,8 @@ function CollectionDetails() {
                onClearAll={handleClearAll}
                isProgressSort={isProgressSort}
             >
-               <div className="flex items-center justify-end gap-3 mt-1 mb-4">
+               <div className="flex items-center justify-end gap-3">
+                  {' '}
                   {showControls && (
                      <>
                         <SearchBar
@@ -336,7 +337,6 @@ function CollectionDetails() {
                         </div>
                      </>
                   )}
-
                   <ActionsMenu
                      show={canTranscribe && (isMyCollection || editor)}
                      onAddDocuments={() => setIsPickerOpen(true)}
