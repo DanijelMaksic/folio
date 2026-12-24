@@ -1,8 +1,27 @@
-import { CollectionTabsProps } from '@/components/collections/CollectionTabs';
+import { DisplayedDocument } from '@/components/collections/CollectionTabs';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 import AppPagination from '@/components/shared/AppPagination';
 import { ClearFilters } from '@/components/shared/ClearFilters';
+import { DocumentStatusType } from '@/pages/Documents';
+import { Collection } from '@shared';
 import { FunnelX, Layers, SearchX } from 'lucide-react';
+import { ReactElement } from 'react';
+
+interface Props {
+   isLoadingDocs: boolean;
+   displayedDocuments: DisplayedDocument[] | undefined;
+   search: string;
+   status: DocumentStatusType;
+   page: number;
+   collection: Collection;
+   totalPages: number;
+   onPageChange: (page: number) => void;
+   children?: ReactElement;
+   isEditorOrMe: boolean;
+   onAddDocuments: () => void;
+   onClearAll: () => void;
+   isProgressSort: boolean;
+}
 
 function CollectionDocumentsTab({
    isLoadingDocs,
@@ -16,7 +35,7 @@ function CollectionDocumentsTab({
    onAddDocuments,
    onClearAll,
    isProgressSort,
-}: CollectionTabsProps) {
+}: Props) {
    return (
       <div className="space-y-4">
          {isLoadingDocs ? (

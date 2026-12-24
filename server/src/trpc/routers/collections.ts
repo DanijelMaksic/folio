@@ -6,6 +6,7 @@ import {
    createCollectionSchema,
    isContributor,
    isEditor,
+   listActivitySchema,
    listCollectionsSchema,
    updateCollectionSchema,
 } from '@folio/shared';
@@ -28,6 +29,8 @@ import { getCollectionProgress } from '@/lib/transcription-progress.js';
 import { categories } from '@/db/schema/categories.js';
 import { assertCategoryExists } from '@/trpc/routers/documents.js';
 import { documents } from '@/db/schema/documents.js';
+import { getActivity } from '@/lib/activity.js';
+import { documentVisibility } from '@/lib/document-visibility.js';
 
 export const collectionsRouter = router({
    create: protectedProcedure
@@ -207,6 +210,19 @@ export const collectionsRouter = router({
             totalPages: Math.ceil(Number(total) / input.limit),
          };
       }),
+
+   listActivity: publicProcedure
+      .input(listActivitySchema)
+      .query(({ ctx, input }) =>
+         getActivity(
+            and(
+               eq(documents.collectionId, input.id),
+               eq(documents.status, 'ready'),
+               documentVisibility(ctx.user),
+            ),
+            input.page,
+         ),
+      ),
 
    getById: publicProcedure
       .input(

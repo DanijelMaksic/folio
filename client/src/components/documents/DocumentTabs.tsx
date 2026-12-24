@@ -24,7 +24,7 @@ export interface DocumentTabsProps {
    documentId: string | undefined;
    currentPage: number;
    totalPages: number;
-   tab: string;
+   tab: 'pages' | 'about' | 'statistics';
    document: Document;
    onPageChange: (newNumber: number) => void;
    children: ReactElement;

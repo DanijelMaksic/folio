@@ -6,7 +6,7 @@ import { ReactElement } from 'react';
 import { Collection } from '@shared';
 import { DocumentStatusType } from '@/pages/Documents';
 
-interface DisplayedDocument {
+export interface DisplayedDocument {
    id: string;
    createdAt: string;
    updatedAt: string;
@@ -28,8 +28,10 @@ export interface CollectionTabsProps {
    search: string;
    status: DocumentStatusType;
    page: number;
+   tab: 'documents' | 'about' | 'statistics';
    collection: Collection;
    totalPages: number;
+   onTabChange: (tab: string) => void;
    onPageChange: (page: number) => void;
    children?: ReactElement;
    isEditorOrMe: boolean;
@@ -44,8 +46,10 @@ function CollectionTabs({
    search,
    status,
    collection,
+   tab,
    page,
    totalPages,
+   onTabChange,
    onPageChange,
    children,
    isEditorOrMe,
@@ -54,7 +58,11 @@ function CollectionTabs({
    isProgressSort,
 }: CollectionTabsProps) {
    return (
-      <Tabs defaultValue="documents">
+      <Tabs
+         defaultValue="documents"
+         value={tab}
+         onValueChange={(value) => onTabChange(String(value))}
+      >
          <div className="flex justify-between items-center gap-3">
             <TabsList>
                <TabsTrigger value="documents">Documents</TabsTrigger>
@@ -71,6 +79,7 @@ function CollectionTabs({
                displayedDocuments={displayedDocuments}
                search={search}
                status={status}
+               tab={tab}
                page={page}
                totalPages={totalPages}
                onPageChange={onPageChange}

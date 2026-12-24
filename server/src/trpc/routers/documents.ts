@@ -12,6 +12,7 @@ import cloudinary from '@/lib/cloudinary.js';
 import { TRPCError } from '@trpc/server';
 import {
    isEditor,
+   listActivitySchema,
    listDocumentsSchema,
    updateDocumentSchema,
    uploadDocumentSchema,
@@ -22,6 +23,7 @@ import { pdfQueue } from '@/lib/queue.js';
 import { escapeLike } from '@/lib/search.js';
 import { documentVisibility } from '@/lib/document-visibility.js';
 import { getDocumentProgress } from '@/lib/transcription-progress.js';
+import { getActivity } from '@/lib/activity.js';
 
 export async function assertCategoryExists(categoryId?: string | null) {
    if (!categoryId) return;
@@ -332,6 +334,15 @@ export const documentsRouter = router({
             totalPages: Math.ceil(Number(total) / input.limit),
          };
       }),
+
+   listActivity: publicProcedure
+      .input(listActivitySchema)
+      .query(({ ctx, input }) =>
+         getActivity(
+            and(eq(documents.id, input.id), documentVisibility(ctx.user)),
+            input.page,
+         ),
+      ),
 
    getById: publicProcedure
       .input(z.object({ id: z.string() }))

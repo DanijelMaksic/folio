@@ -1,5 +1,8 @@
 import StatsView from '@/components/shared/StatsView';
 import { trpc } from '@/lib/trpc';
+import { useState } from 'react';
+import { keepPreviousData } from '@tanstack/react-query';
+import ActivityList from '@/components/shared/ActivityList';
 
 function StatisticsTab({ collectionId }: { collectionId: string }) {
    const {
@@ -9,6 +12,13 @@ function StatisticsTab({ collectionId }: { collectionId: string }) {
    } = trpc.collections.getStats.useQuery(
       { id: collectionId },
       { enabled: !!collectionId },
+   );
+
+   const [activityPage, setActivityPage] = useState(1);
+
+   const { data: activity } = trpc.collections.listActivity.useQuery(
+      { id: collectionId, page: activityPage },
+      { placeholderData: keepPreviousData },
    );
 
    if (isPending) return <p className="text-muted-foreground">Loading...</p>;
@@ -47,7 +57,15 @@ function StatisticsTab({ collectionId }: { collectionId: string }) {
                value: stats.contributors,
             },
          ]}
-      />
+      >
+         {' '}
+         <ActivityList
+            data={activity}
+            page={activityPage}
+            onPageChange={setActivityPage}
+            showDocumentTitle
+         />
+      </StatsView>
    );
 }
 

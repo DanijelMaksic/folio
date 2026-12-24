@@ -2,6 +2,7 @@
 
 - New E2E and unit tests
 - Border color follows the cursor (cursor has primary color radius on hover)
+- Aria label tooltip on transcription progress in stats tab
 
 ## Things to fix
 

@@ -282,7 +282,8 @@ function DocumentPages() {
    if (!document) return <p>Document not found</p>;
 
    const isReady = document.status === 'ready';
-   const showControls = isReady && (!!pages.length || hasActiveFilter);
+   const showControls =
+      isReady && tab === 'pages' && (!!pages.length || hasActiveFilter);
 
    return (
       <div className="max-w-full mx-auto pt-3 pb-12 px-20 mb-6">
@@ -356,15 +357,13 @@ function DocumentPages() {
                >
                   <div className="flex items-center justify-center gap-3">
                      {showControls && (
-                        <SearchBar
-                           placeholder="Search pages..."
-                           value={inputValue}
-                           onChange={setInputValue}
-                        />
-                     )}
-
-                     {showControls && (
                         <>
+                           <SearchBar
+                              placeholder="Search pages..."
+                              value={inputValue}
+                              onChange={setInputValue}
+                           />
+
                            <TranscriptionFilter
                               onSetStatus={handleSetStatus}
                               status={status}
@@ -408,16 +407,16 @@ function DocumentPages() {
                         </>
                      )}
 
-                     {(isMyDocument || editor) && isReady && (
-                        <ActionsMenu
-                           show={canTranscribe && (isMyDocument || editor)}
-                           onEdit={() => setIsEditOpen(true)}
-                           onDelete={() => setIsDeleteOpen(true)}
-                           onAddPages={() => setIsAddPagesOpen(true)}
-                           onSaveToCollection={handleCollectionOpen}
-                           inCollection={inCollection}
-                        />
-                     )}
+                     <ActionsMenu
+                        show={
+                           canTranscribe && isReady && (isMyDocument || editor)
+                        }
+                        onEdit={() => setIsEditOpen(true)}
+                        onDelete={() => setIsDeleteOpen(true)}
+                        onAddPages={() => setIsAddPagesOpen(true)}
+                        onSaveToCollection={handleCollectionOpen}
+                        inCollection={inCollection}
+                     />
                   </div>
                </DocumentTabs>
             )}

@@ -739,6 +739,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Added "Needs review" page count to the completion bar
 
+- Added 'Recent activity' section to statistics tab
+
 - **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

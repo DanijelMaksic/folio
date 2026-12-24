@@ -55,19 +55,21 @@ function AboutTab({ document }: { document: Document }) {
                   {description}
                </p>
             ) : (
-               <div className="flex flex-col items-center space-y-1">
+               <div
+                  className={`flex flex-col items-center space-y-1 ${canEdit ? '' : 'mb-6'}`}
+               >
                   <Feather
                      size={120}
-                     strokeWidth={1}
-                     className="text-stone-400 dark:text-stone-600 mt-6"
+                     strokeWidth={0.9}
+                     className={`text-stone-400 dark:text-stone-600 ${canEdit ? '' : 'mt-2'}`}
                   />
-                  <p className="font-medium text-[1rem] text-stone-500">
+                  <p className="font-medium text-sm text-stone-500">
                      No description provided
                   </p>
 
                   {canEdit && (
                      <>
-                        <p className="text-[1rem] text-stone-500">
+                        <p className="text-sm text-stone-500">
                            Explain what this document is about, when it’s from
                            and why it matters.
                         </p>

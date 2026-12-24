@@ -14,5 +14,10 @@ export const listUserVersionsSchema = z.object({
    search: z.string().optional(),
 });
 
+export const listActivitySchema = z.object({
+   id: z.string(),
+   page: z.number().int().min(1).default(1),
+});
+
 export type ListVersionInput = z.infer<typeof listVersionsSchema>;
 export type ListUserVersionInput = z.infer<typeof listUserVersionsSchema>;

@@ -57,7 +57,7 @@ function AboutTab({ collection }: { collection: Collection }) {
                      strokeWidth={1}
                      className="text-stone-400 dark:text-stone-600 mt-6"
                   />
-                  <p className="font-medium text-[1rem] text-stone-500">
+                  <p className="font-medium text-sm text-stone-500">
                      No description provided
                   </p>
                   {canEdit && (

@@ -53,6 +53,10 @@ const VALID_STATUSES: DocumentStatusType[] = [
    'completed',
 ];
 
+const TABS = ['documents', 'about', 'statistics'] as const;
+
+type Tab = (typeof TABS)[number];
+
 function CollectionDetails() {
    const [serverError, setServerError] = useState('');
    const [deleteError, setDeleteError] = useState('');
@@ -77,6 +81,11 @@ function CollectionDetails() {
    const [page, setPage] = useState(1);
 
    const utils = trpc.useUtils();
+
+   const rawTab = searchParams.get('tab');
+   const tab: Tab = TABS.includes(rawTab as Tab)
+      ? (rawTab as Tab)
+      : 'documents';
 
    const rawSort = searchParams.get('sort') as DocumentSort | null;
    const sort: DocumentSort =
@@ -216,6 +225,18 @@ function CollectionDetails() {
       });
    };
 
+   function handleTabChange(value: string) {
+      setSearchParams(
+         (prev) => {
+            const next = new URLSearchParams(prev);
+            if (value === 'documents') next.delete('tab');
+            else next.set('tab', value);
+            return next;
+         },
+         { replace: true },
+      );
+   }
+
    const handleSave = () => {
       const ids = Object.keys(toggled);
       updateDocuments.mutate({
@@ -239,7 +260,9 @@ function CollectionDetails() {
 
    if (!collection) return <p>Collection not found</p>;
 
-   const showControls = displayedDocuments?.length! > 0 || hasActiveFilter;
+   const showControls =
+      (displayedDocuments?.length! > 0 && tab === 'documents') ||
+      hasActiveFilter;
 
    return (
       <div className="max-w-full pt-3 pb-12 px-20 mb-6 mt-2">
@@ -252,6 +275,8 @@ function CollectionDetails() {
                status={status}
                displayedDocuments={displayedDocuments}
                collection={collection}
+               onTabChange={handleTabChange}
+               tab={tab}
                page={page}
                totalPages={totalPages}
                onPageChange={setPage}
