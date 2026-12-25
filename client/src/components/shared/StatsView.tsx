@@ -34,6 +34,7 @@ function StatsView({
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuetext={summary}
+                  title={summary}
                   className="flex h-2 w-full overflow-hidden rounded-full dark:bg-muted-foreground/20 bg-background shadow-sm"
                >
                   <div

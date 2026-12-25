@@ -3,6 +3,7 @@ import { protectedProcedure, publicProcedure, router } from '@/trpc/trpc.js';
 import {
    categories,
    documents,
+   notes,
    pages,
    transcriptions,
 } from '@/db/schema/index.js';

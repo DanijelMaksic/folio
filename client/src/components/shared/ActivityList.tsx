@@ -3,7 +3,12 @@ import { History } from 'lucide-react';
 import type { inferRouterOutputs } from '@trpc/server';
 import { Button } from '@/components/ui/button';
 import { AppRouter } from '@server/trpc/router';
-import { timeAgo } from '@/lib/helpers';
+import { formatDate, timeAgo } from '@/lib/helpers';
+import {
+   Tooltip,
+   TooltipContent,
+   TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 type Activity = inferRouterOutputs<AppRouter>['documents']['listActivity'];
 
@@ -93,12 +98,19 @@ function ActivityList({
                            </>
                         )}
                      </p>
-                     <time
-                        dateTime={item.approvedAt}
-                        className="shrink-0 text-muted-foreground"
-                     >
-                        {timeAgo(item.approvedAt)}
-                     </time>
+
+                     <Tooltip>
+                        <TooltipTrigger
+                           render={
+                              <span className="text-muted-foreground">
+                                 {timeAgo(item.approvedAt)}
+                              </span>
+                           }
+                        />
+                        <TooltipContent>
+                           <span>{formatDate(item.approvedAt)}</span>
+                        </TooltipContent>
+                     </Tooltip>
                   </div>
                   <p className="text-muted-foreground">
                      Approved by{' '}

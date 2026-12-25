@@ -42,6 +42,7 @@ function StatisticsTab({ documentId }: { documentId: string }) {
                label: stats.contributors === 1 ? 'Contributor' : 'Contributors',
                value: stats.contributors,
             },
+            { label: stats.notes === 1 ? 'Note' : 'Notes', value: stats.notes },
          ]}
       >
          {' '}

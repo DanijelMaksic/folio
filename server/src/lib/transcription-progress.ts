@@ -1,5 +1,6 @@
 import { db } from '@/db/index.js';
 import { documents } from '@/db/schema/documents.js';
+import { notes } from '@/db/schema/notes.js';
 import { pages } from '@/db/schema/pages.js';
 import { eq, sql, count, and } from 'drizzle-orm';
 
@@ -35,6 +36,12 @@ export async function getDocumentProgress(documentId: string) {
       .from(pages)
       .where(eq(pages.documentId, documentId));
 
+   const [notesRow] = await db
+      .select({ value: count() })
+      .from(notes)
+      .innerJoin(pages, eq(notes.pageId, pages.id))
+      .where(eq(pages.documentId, documentId));
+
    const totalPages = row?.totalPages ?? 0;
    const transcribedPages = row?.transcribedPages ?? 0;
    const submittedPages = row?.submittedPages ?? 0;
@@ -43,6 +50,7 @@ export async function getDocumentProgress(documentId: string) {
       totalPages,
       transcribedPages,
       submittedPages,
+      notes: notesRow.value,
       notStartedPages: totalPages - transcribedPages - submittedPages,
       contributors: row?.contributors ?? 0,
       percent:
