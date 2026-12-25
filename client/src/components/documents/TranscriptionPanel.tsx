@@ -270,11 +270,11 @@ function TranscriptionPanel({
 
    return (
       <div
-         className={`bg-background dark:bg-muted rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 shadow-lg ${
+         className={`@container bg-background dark:bg-muted rounded-md px-4 py-3 flex-1 h-full flex flex-col gap-3 shadow-lg ${
             focusMode ? 'min-h-0' : ''
          }`}
       >
-         <div className="flex gap-6 justify-between items-center shrink-0">
+         <div className="grid grid-cols-[auto_auto] justify-between gap-6 @max-lg:grid-cols-1 @max-lg:gap-3 items-center">
             <div className="flex items-center gap-6">
                <div className="text-lg font-medium pt-1 flex items-center gap-3">
                   <span>Transcription</span>

@@ -55,9 +55,9 @@ function AboutTab({ collection }: { collection: Collection }) {
                   <Feather
                      size={120}
                      strokeWidth={1}
-                     className="text-stone-400 dark:text-stone-600 mt-6"
+                     className={`text-stone-400 dark:text-stone-600 ${canEdit ? '' : 'mt-2'}`}
                   />
-                  <p className="font-medium text-sm text-stone-500">
+                  <p className="font-medium text-sm text-stone-500 mb-6">
                      No description provided
                   </p>
                   {canEdit && (

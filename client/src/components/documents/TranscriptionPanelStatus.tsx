@@ -15,22 +15,25 @@ function TranscriptionPanelStatus({
    rejectionReason: string | null;
 }) {
    return (
-      <div className="text-sm text-muted-foreground capitalize flex gap-2">
-         <div className="italic self-end">
-            <span>Status: </span>
-            <span
-               data-testid="transcription-status"
-               className={
-                  status === 'rejected' ? 'text-error dark:text-red-400' : ''
-               }
-            >
-               {status}
-            </span>
+      <div className="text-sm text-muted-foreground capitalize flex gap-2 @max-lg:justify-end">
+         <div className="italic self-end flex items-center gap-3">
+            <div>
+               <span>Status: </span>
+               <span
+                  data-testid="transcription-status"
+                  className={
+                     status === 'rejected' ? 'text-error dark:text-red-400' : ''
+                  }
+               >
+                  {status}
+               </span>
+            </div>
+
             {status === 'rejected' && rejectionReason && (
                <Button
                   variant="destructive"
                   onClick={onReasonOpen}
-                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200 not-italic ml-3"
+                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200 not-italic"
                >
                   View reason
                </Button>
