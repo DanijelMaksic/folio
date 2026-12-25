@@ -44,7 +44,7 @@ export default function RejectSuggestionModal({
    const rejectMutation = trpc.categories.rejectSuggestion.useMutation({
       onSuccess: () => {
          utils.categories.listSuggestions.invalidate();
-         utils.dashboard.getOverview.invalidate(); // CONFIRM
+         utils.dashboard.getOverview.invalidate();
          onClose();
       },
    });

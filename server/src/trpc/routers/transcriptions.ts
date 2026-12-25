@@ -375,7 +375,7 @@ export const transcriptionsRouter = router({
                ? [asc(transcriptions.updatedAt), asc(transcriptions.id)]
                : [desc(transcriptions.updatedAt), desc(transcriptions.id)];
 
-         const queue = await db
+         const query = db
             .select({
                id: transcriptions.id,
                pageId: transcriptions.pageId,
@@ -394,7 +394,7 @@ export const transcriptionsRouter = router({
             .where(eq(transcriptions.status, 'submitted'))
             .orderBy(...order);
 
-         return queue;
+         return input.limit ? query.limit(input.limit) : query;
       }),
 
    approve: protectedProcedure

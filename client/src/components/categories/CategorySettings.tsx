@@ -74,11 +74,13 @@ export default function CategorySettings() {
    if (isLoading) return <div>Loading...</div>;
 
    return (
-      <div className="space-y-6">
+      <div className="space-y-8">
          <h1 className="text-2xl font-semibold">Category settings</h1>
 
          {isEditor(user?.globalRole) ? (
             <div className="flex flex-col gap-3">
+               <h3 className="text-xl font-medium">Add a category</h3>
+
                <form
                   onSubmit={(e) => {
                      e.preventDefault();
@@ -111,105 +113,111 @@ export default function CategorySettings() {
 
          <SuggestionsSection />
 
-         <SectionHeading title="Categories" count={categories.length} />
-
          {categories.length === 0 && (
             <p className="text-muted-foreground">No categories yet</p>
          )}
 
-         <ul className="divide-y border rounded-md bg-background dark:bg-input/20">
-            {categories.map((c) => (
-               <li
-                  key={c.id}
-                  className="flex items-center justify-between gap-3 p-3"
-               >
-                  {editing?.id === c.id ? (
-                     <form
-                        className="flex flex-1 items-center gap-3"
-                        onSubmit={(e) => {
-                           e.preventDefault();
-                           if (
-                              update.isPending ||
-                              editing.name.trim().length < 2
-                           )
-                              return;
-                           update.mutate(editing);
-                        }}
-                     >
-                        <Input
-                           value={editing.name}
-                           onChange={(e) =>
-                              setEditing({ id: c.id, name: e.target.value })
-                           }
-                           maxLength={40}
-                           className="h-8"
-                           autoFocus
-                        />
-                        <Button
-                           size="sm"
-                           type="submit"
-                           className="dark:font-semibold"
-                           disabled={
-                              update.isPending || editing.name.trim().length < 2
-                           }
-                        >
-                           Save
-                        </Button>
-                        <Button
-                           size="sm"
-                           type="button"
-                           variant="outline"
-                           onClick={() => setEditing(null)}
-                        >
-                           Cancel
-                        </Button>
-                     </form>
-                  ) : (
-                     <>
-                        <Link
-                           to={`/documents?cat=${c.slug}`}
-                           className="hover:text-primary underline-offset-4 hover:underline"
-                        >
-                           {c.name}
-                        </Link>
+         <div className="flex flex-col gap-4">
+            <SectionHeading title="Categories" count={categories.length} />
 
-                        <div className="flex items-center gap-6">
-                           <span className="text-sm text-muted-foreground">
-                              {c.documentCount} docs • {c.collectionCount}{' '}
-                              collections
-                           </span>
-                           {isEditor(user?.globalRole) ? (
-                              <div className="flex items-center gap-3">
-                                 {' '}
-                                 <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => {
-                                       setError('');
-                                       setEditing({ id: c.id, name: c.name });
-                                    }}
-                                 >
-                                    Rename
-                                 </Button>
-                                 <Button
-                                    size="sm"
-                                    variant="destructive"
-                                    onClick={() => {
-                                       setError('');
-                                       setToDelete(c);
-                                    }}
-                                    className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
-                                 >
-                                    Delete
-                                 </Button>
-                              </div>
-                           ) : null}
-                        </div>
-                     </>
-                  )}
-               </li>
-            ))}
-         </ul>
+            <ul className="divide-y border rounded-md bg-background dark:bg-input/20">
+               {categories.map((c) => (
+                  <li
+                     key={c.id}
+                     className="flex items-center justify-between gap-3 p-3"
+                  >
+                     {editing?.id === c.id ? (
+                        <form
+                           className="flex flex-1 items-center gap-3"
+                           onSubmit={(e) => {
+                              e.preventDefault();
+                              if (
+                                 update.isPending ||
+                                 editing.name.trim().length < 2
+                              )
+                                 return;
+                              update.mutate(editing);
+                           }}
+                        >
+                           <Input
+                              value={editing.name}
+                              onChange={(e) =>
+                                 setEditing({ id: c.id, name: e.target.value })
+                              }
+                              maxLength={40}
+                              className="h-8"
+                              autoFocus
+                           />
+                           <Button
+                              size="sm"
+                              type="submit"
+                              className="dark:font-semibold"
+                              disabled={
+                                 update.isPending ||
+                                 editing.name.trim().length < 2
+                              }
+                           >
+                              Save
+                           </Button>
+                           <Button
+                              size="sm"
+                              type="button"
+                              variant="outline"
+                              onClick={() => setEditing(null)}
+                           >
+                              Cancel
+                           </Button>
+                        </form>
+                     ) : (
+                        <>
+                           <Link
+                              to={`/documents?cat=${c.slug}`}
+                              className="hover:text-primary underline-offset-4 hover:underline"
+                           >
+                              {c.name}
+                           </Link>
+
+                           <div className="flex items-center gap-6">
+                              <span className="text-sm text-muted-foreground">
+                                 {c.documentCount} docs • {c.collectionCount}{' '}
+                                 collections
+                              </span>
+                              {isEditor(user?.globalRole) ? (
+                                 <div className="flex items-center gap-3">
+                                    {' '}
+                                    <Button
+                                       size="sm"
+                                       variant="outline"
+                                       onClick={() => {
+                                          setError('');
+                                          setEditing({
+                                             id: c.id,
+                                             name: c.name,
+                                          });
+                                       }}
+                                    >
+                                       Rename
+                                    </Button>
+                                    <Button
+                                       size="sm"
+                                       variant="destructive"
+                                       onClick={() => {
+                                          setError('');
+                                          setToDelete(c);
+                                       }}
+                                       className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
+                                    >
+                                       Delete
+                                    </Button>
+                                 </div>
+                              ) : null}
+                           </div>
+                        </>
+                     )}
+                  </li>
+               ))}
+            </ul>
+         </div>
 
          <Dialog
             open={!!toDelete}

@@ -126,7 +126,7 @@ export const adminRouter = router({
                ? desc(roleRequests.createdAt)
                : asc(roleRequests.createdAt);
 
-         const rows = await db
+         const query = db
             .select({
                id: roleRequests.id,
                userId: roleRequests.userId,
@@ -145,6 +145,8 @@ export const adminRouter = router({
             .innerJoin(user, eq(roleRequests.userId, user.id))
             .where(eq(roleRequests.status, 'pending'))
             .orderBy(order, asc(roleRequests.id));
+
+         const rows = await (input.limit ? query.limit(input.limit) : query);
 
          return rows.map((r) => ({
             ...r,

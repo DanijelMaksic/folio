@@ -42,7 +42,7 @@ export default function ApproveSuggestionModal({
       onSuccess: () => {
          utils.categories.listSuggestions.invalidate();
          utils.categories.list.invalidate();
-         utils.dashboard.getOverview.invalidate(); // CONFIRM
+         utils.dashboard.getOverview.invalidate();
          onClose();
       },
    });

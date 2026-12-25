@@ -44,7 +44,7 @@ export function RecentDocuments({ documents, isLoading }: Props) {
    }
 
    return (
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-5 gap-3">
          {documents.map((doc) => (
             <Link
                key={doc.id}

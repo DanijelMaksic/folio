@@ -5,12 +5,9 @@ import { OverviewStats } from '@/components/dashboard/OverviewStats';
 import { AttentionCards } from '@/components/dashboard/AttentionCards';
 import { RejectedList } from '@/components/dashboard/RejectedList';
 import { RecentDocuments } from '@/components/dashboard/RecentDocuments';
-import { isEditor } from '@shared';
 import RoleRequestCard from '@/components/role-management/RoleRequestCard';
-import {
-   SuggestCategoryCard,
-   SuggestionNotifications,
-} from '@/components/dashboard/CategorySuggestions';
+import { SuggestionNotifications } from '@/components/dashboard/CategorySuggestions';
+import { isEditor } from '@shared';
 
 export default function Dashboard() {
    const { data: session, isPending } = useSession();
@@ -19,6 +16,8 @@ export default function Dashboard() {
    const overview = trpc.dashboard.getOverview.useQuery(undefined, {
       enabled: !!session?.user,
    });
+
+   const editor = isEditor(user.globalRole);
 
    if (isPending) return null;
 
@@ -33,7 +32,7 @@ export default function Dashboard() {
                <h1 className="text-2xl font-semibold">
                   Welcome back, {user?.name || 'there'}
                </h1>
-               <p className="text-sm text-muted-foreground">
+               <p className="text-[1rem] text-muted-foreground">
                   Here's what's happening in your workspace.
                </p>
             </div>
@@ -74,7 +73,7 @@ export default function Dashboard() {
             />
          </section>
 
-         <RoleRequestCard globalRole={user?.globalRole!} />
+         {!editor && <RoleRequestCard globalRole={user?.globalRole!} />}
 
          <section aria-labelledby="docs-heading" className="space-y-3">
             <div className="flex items-center justify-between">

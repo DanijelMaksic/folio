@@ -50,9 +50,10 @@ export const rejectSchema = z.object({
       .max(1000, 'Reason cannot be longer than 1000 characters'),
 });
 
-export const listQueueSchema = z
-   .object({ sort: z.enum(['oldest', 'newest']).default('oldest') })
-   .default({ sort: 'oldest' });
+export const listQueueSchema = z.object({
+   sort: z.enum(['oldest', 'newest']).default('oldest'),
+   limit: z.number().int().min(1).max(50).optional(),
+});
 
 export const queueItemSchema = z.object({
    id: z.string(),

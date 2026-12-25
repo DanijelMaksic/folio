@@ -211,6 +211,7 @@ export const adminRoleRequestSchema = roleRequestSchema.extend({
 
 export const listRoleRequestsSchema = z.object({
    sort: z.enum(['newest', 'oldest']).default('oldest'),
+   limit: z.number().int().min(1).max(50).optional(),
 });
 
 export const listRoleChangesSchema = z.object({

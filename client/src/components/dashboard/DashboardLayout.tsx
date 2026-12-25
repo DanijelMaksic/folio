@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
    FileCheck,
    LayoutDashboard,
@@ -24,12 +24,6 @@ function DashboardLayout() {
          show: true,
       },
       {
-         to: '/dashboard/settings',
-         label: 'Profile settings',
-         icon: UserRound,
-         show: true,
-      },
-      {
          to: '/dashboard/review',
          label: 'Review queue',
          icon: FileCheck,
@@ -48,12 +42,20 @@ function DashboardLayout() {
          show: admin,
       },
       {
+         to: '/dashboard/settings',
+         label: 'Profile settings',
+         icon: UserRound,
+         show: true,
+      },
+      {
          to: '/sign-out',
          label: 'Sign out',
          icon: LogOut,
          show: true,
       },
    ];
+
+   const { pathname } = useLocation();
 
    return (
       <div className="mx-18 flex flex-col gap-6 lg:flex-row">
@@ -82,7 +84,10 @@ function DashboardLayout() {
          </aside>
 
          <div className="min-w-0 flex-1 pt-8 pb-16">
-            <div className="mx-auto max-w-4xl">
+            <div
+               className={`mr-auto ml-12 ${pathname === '/dashboard' ? '' : 'max-w-3xl'}`}
+            >
+               {' '}
                <Outlet />
             </div>
          </div>

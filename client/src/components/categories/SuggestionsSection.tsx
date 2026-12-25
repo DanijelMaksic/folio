@@ -5,11 +5,13 @@ import SectionHeading from '@/components/shared/SectionHeading';
 import ApproveSuggestionModal from '@/components/categories/ApproveSuggestionModal';
 import RejectSuggestionModal from '@/components/categories/RejectSuggestionModal';
 import { timeAgo } from '@/lib/helpers';
+import { Link } from 'react-router-dom';
 
 export type PendingSuggestion = {
    id: string;
-   name: string;
+   categoryName: string;
    username: string | null;
+   name: string | null;
 };
 
 export default function SuggestionsSection() {
@@ -21,22 +23,40 @@ export default function SuggestionsSection() {
    if (suggestions.length === 0) return null;
 
    return (
-      <section aria-labelledby="suggestions-heading" className="space-y-3">
+      <section aria-labelledby="suggestions-heading" className="space-y-4">
          <SectionHeading title="Suggestions" count={suggestions.length} />
 
          <ul className="divide-y rounded-md border bg-background dark:bg-input/20">
             {suggestions.map((s) => (
-               <li key={s.id} className="flex items-start gap-3 p-3">
+               <li
+                  key={s.id}
+                  className={`flex ${s.reason ? 'items-start' : 'items-center'}  gap-3 p-3`}
+               >
                   <div className="min-w-0 flex-1">
-                     <p className="font-medium wrap-anywhere">{s.name}</p>
-                     <p className="text-sm text-muted-foreground">
-                        Suggested by{' '}
-                        {s.username ? `@${s.username}` : 'a deleted user'}{' '}
-                        {timeAgo(s.createdAt)}
-                     </p>
+                     <div className="flex items-center gap-2 text-sm">
+                        <p className="font-medium wrap-anywhere bg-primary text-primary-foreground rounded-full px-3 py-0.5">
+                           {s.categoryName}
+                        </p>
+                        <span className="text-muted-foreground"> {' • '}</span>
+                        <div className="text-muted-foreground">
+                           Suggested by{' '}
+                           {s.username ? (
+                              <Link
+                                 className="text-primary underline-offset-4 hover:underline"
+                                 to={`/users/${s.username}`}
+                              >
+                                 {s.name}
+                              </Link>
+                           ) : (
+                              'a deleted user'
+                           )}{' '}
+                           {timeAgo(s.createdAt)}
+                        </div>
+                     </div>
+
                      {s.reason && (
-                        <p className="mt-1 text-sm whitespace-pre-wrap wrap-anywhere">
-                           {s.reason}
+                        <p className="mt-3 ml-1 mb-1 text-[1rem] whitespace-pre-wrap wrap-anywhere">
+                           Reason: {s.reason}
                         </p>
                      )}
                   </div>

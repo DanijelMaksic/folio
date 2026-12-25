@@ -219,10 +219,11 @@ export const categoriesRouter = router({
       db
          .select({
             id: categorySuggestions.id,
-            name: categorySuggestions.name,
+            categoryName: categorySuggestions.name,
             reason: categorySuggestions.reason,
             createdAt: categorySuggestions.createdAt,
             username: user.username,
+            name: user.name,
          })
          .from(categorySuggestions)
          .leftJoin(user, eq(categorySuggestions.userId, user.id))

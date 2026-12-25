@@ -34,7 +34,7 @@ export function SuggestionNotifications() {
                      )}
 
                      <div className="min-w-0 flex-1 text-sm">
-                        <p className="font-medium">
+                        <p className="font-medium text-[1rem]">
                            {approved
                               ? 'Your category suggestion was approved'
                               : 'Your category suggestion was rejected'}
@@ -42,9 +42,9 @@ export function SuggestionNotifications() {
                         <p className="text-muted-foreground wrap-anywhere">
                            {approved
                               ? renamed
-                                 ? `"${n.name}" was added as "${finalName}". You can now use it by editing your documents and collections.`
-                                 : `"${finalName}" is now available. You can use it by editing your documents and collections.`
-                              : `"${n.name}" was not added.`}
+                                 ? `Category "${n.name}" was added as "${finalName}". You can now use it by editing your documents and collections.`
+                                 : `Category "${finalName}" is now available. You can use it by editing your documents and collections.`
+                              : `Category "${n.name}" was not added.`}
                            {!approved && n.rejectionReason && (
                               <> Reason: {n.rejectionReason}</>
                            )}
