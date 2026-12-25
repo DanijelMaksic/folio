@@ -13,7 +13,7 @@ export function RejectedList({ items }: Props) {
                   data-testid="rejected-item"
                   className="block"
                >
-                  <div className="text-sm font-medium flex items-center justify-between gap-3">
+                  <div className="text-sm font-medium flex items-center justify-between gap-3 ">
                      <span className="text-[1rem]">
                         {item.documentTitle} · Page {item.pageNumber}
                      </span>
@@ -21,7 +21,7 @@ export function RejectedList({ items }: Props) {
                         Transcription rejected
                      </span>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">
+                  <p className="text-sm text-muted-foreground my-2">
                      {item.rejectionReason ? (
                         <div>
                            <span className="font-medium">

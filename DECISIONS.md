@@ -757,6 +757,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Removed default Microsoft Edge eye icon on password inputs, and used custom `PasswordInput.tsx` component with Lucide icon for eye button
 
+- Move `/settings`, `/review-queue`, `category-settings` and `/role-management` to dashboard as sub routes
+
 **Issues resolved:**
 
 - Signed out user can upload a document through empty placeholder

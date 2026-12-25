@@ -33,7 +33,7 @@ function TranscriptionPanelStatus({
                <Button
                   variant="destructive"
                   onClick={onReasonOpen}
-                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200 not-italic"
+                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200 not-italic h-8"
                >
                   View reason
                </Button>

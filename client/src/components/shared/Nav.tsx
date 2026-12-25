@@ -155,17 +155,19 @@ function Nav() {
                               Profile
                            </DropdownMenuItem>
                            <DropdownMenuItem
-                              onClick={() => navigate('/settings')}
+                              onClick={() => navigate('/dashboard/settings')}
                            >
                               <Settings className="text-muted-foreground" />
-                              Settings
+                              Profile settings
                            </DropdownMenuItem>
                            {isEditor(user.globalRole) && (
                               <>
                                  <DropdownMenuSeparator />
 
                                  <DropdownMenuItem
-                                    onClick={() => navigate('/review')}
+                                    onClick={() =>
+                                       navigate('/dashboard/review')
+                                    }
                                  >
                                     <ListChecks className="text-muted-foreground" />
                                     Review queue
@@ -173,18 +175,18 @@ function Nav() {
 
                                  <DropdownMenuItem
                                     onClick={() =>
-                                       navigate('/category-settings')
+                                       navigate('/dashboard/categories')
                                     }
                                  >
                                     <Tag className="text-muted-foreground" />
-                                    Category settings
+                                    Categories
                                  </DropdownMenuItem>
                               </>
                            )}
 
                            {isAdmin && (
                               <DropdownMenuItem
-                                 onClick={() => navigate('/role-management')}
+                                 onClick={() => navigate('/dashboard/roles')}
                               >
                                  <KeyRound className="text-muted-foreground" />
                                  Role management

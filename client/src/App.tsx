@@ -1,4 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+   BrowserRouter,
+   Navigate,
+   Route,
+   Routes,
+   useLocation,
+} from 'react-router-dom';
 import { useSession } from './lib/auth-client';
 import VerifyOtp from '@/pages/VerifyOtp';
 import Documents from '@/pages/Documents';
@@ -14,17 +20,41 @@ import ReviewPage from '@/pages/ReviewPage';
 import Dashboard from '@/pages/Dashboard';
 import UserPage from '@/pages/UserPage';
 import Settings from '@/pages/Settings';
-import RoleManagementPage from '@/pages/RoleManagementPage';
 import CategorySettings from '@/components/categories/CategorySettings';
 import { AuthenticationPage } from '@/pages/AuthenticatonPage';
 import { ResetPassword } from '@/components/ResetPassword';
 import Guide from '@/pages/Guide';
+import DashboardLayout from '@/components/dashboard/DashboardLayout';
+import { isEditor } from '@shared';
+import RoleManagement from '@/components/role-management/RoleManagement';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
    const { data: session, isPending } = useSession();
    if (isPending) return <p>Loading...</p>;
    if (!session) return <Navigate to="/sign-in" replace />;
    return <>{children}</>;
+}
+
+function RoleRoute({
+   allow,
+   children,
+}: {
+   allow: 'editor' | 'admin';
+   children: React.ReactNode;
+}) {
+   const { data: session, isPending } = useSession();
+   if (isPending) return <p>Loading...</p>;
+
+   const role = session?.user.globalRole;
+   const allowed =
+      allow === 'admin' ? role === 'admin' : !!role && isEditor(role);
+
+   return allowed ? <>{children}</> : <Navigate to="/dashboard" replace />;
+}
+
+function Redirect({ to }: { to: string }) {
+   const { search } = useLocation();
+   return <Navigate to={{ pathname: to, search }} replace />;
 }
 
 export default function App() {
@@ -54,15 +84,6 @@ export default function App() {
                <Route path="/guide" element={<Guide />} />
 
                <Route
-                  path="/review"
-                  element={
-                     <ProtectedRoute>
-                        <ReviewQueue />
-                     </ProtectedRoute>
-                  }
-               />
-
-               <Route
                   path="/review/:id/pages/:pageNumber"
                   element={
                      <ProtectedRoute>
@@ -72,41 +93,57 @@ export default function App() {
                />
 
                <Route
-                  path="/settings"
-                  element={
-                     <ProtectedRoute>
-                        <Settings />
-                     </ProtectedRoute>
-                  }
-               />
-
-               <Route
                   path="/dashboard"
                   element={
                      <ProtectedRoute>
-                        <Dashboard />
+                        <DashboardLayout />
                      </ProtectedRoute>
                   }
-               />
+               >
+                  <Route index element={<Dashboard />} />
+                  <Route path="settings" element={<Settings />} />
+                  <Route
+                     path="review"
+                     element={
+                        <RoleRoute allow="editor">
+                           <ReviewQueue />
+                        </RoleRoute>
+                     }
+                  />
+                  <Route
+                     path="categories"
+                     element={
+                        <RoleRoute allow="editor">
+                           <CategorySettings />
+                        </RoleRoute>
+                     }
+                  />
+                  <Route
+                     path="roles"
+                     element={
+                        <RoleRoute allow="admin">
+                           <RoleManagement />
+                        </RoleRoute>
+                     }
+                  />
+               </Route>
 
                <Route
-                  path="/role-management"
-                  element={
-                     <ProtectedRoute>
-                        <RoleManagementPage />
-                     </ProtectedRoute>
-                  }
+                  path="/settings"
+                  element={<Redirect to="/dashboard/settings" />}
                />
-
+               <Route
+                  path="/review"
+                  element={<Redirect to="/dashboard/review" />}
+               />
                <Route
                   path="/category-settings"
-                  element={
-                     <ProtectedRoute>
-                        <CategorySettings />
-                     </ProtectedRoute>
-                  }
+                  element={<Redirect to="/dashboard/categories" />}
                />
-
+               <Route
+                  path="/role-management"
+                  element={<Redirect to="/dashboard/roles" />}
+               />
                <Route path="/users/:username" element={<UserPage />} />
 
                <Route path="*" element={<PageNotFound />} />

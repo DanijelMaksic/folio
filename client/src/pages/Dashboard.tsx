@@ -45,12 +45,34 @@ export default function Dashboard() {
             </p>
          )}
 
+         {data && data.rejectedTranscriptions.length > 0 && (
+            <section aria-labelledby="rejected-heading" className="space-y-3">
+               <h2 id="rejected-heading" className="text-lg font-medium">
+                  Needs your attention
+               </h2>
+
+               <RejectedList items={data.rejectedTranscriptions} />
+            </section>
+         )}
+
+         <SuggestionNotifications />
+
          {data && (
             <AttentionCards
                reviewQueueCount={data.reviewQueueCount}
                pendingRoleRequestCount={data.pendingRoleRequestCount}
             />
          )}
+
+         <section aria-labelledby="stats-heading" className="space-y-3">
+            <h2 id="stats-heading" className="text-lg font-medium">
+               Your activity
+            </h2>
+            <OverviewStats
+               stats={data?.stats ?? null}
+               isLoading={overview.isLoading}
+            />
+         </section>
 
          {isEditor(user?.globalRole) ? (
             <Link
@@ -65,27 +87,6 @@ export default function Dashboard() {
             </Link>
          ) : (
             <SuggestCategoryCard />
-         )}
-
-         <SuggestionNotifications />
-
-         <section aria-labelledby="stats-heading" className="space-y-3">
-            <h2 id="stats-heading" className="text-lg font-medium">
-               Your activity
-            </h2>
-            <OverviewStats
-               stats={data?.stats ?? null}
-               isLoading={overview.isLoading}
-            />
-         </section>
-
-         {data && data.rejectedTranscriptions.length > 0 && (
-            <section aria-labelledby="rejected-heading" className="space-y-3">
-               <h2 id="rejected-heading" className="text-lg font-medium">
-                  Needs your attention
-               </h2>
-               <RejectedList items={data.rejectedTranscriptions} />
-            </section>
          )}
 
          <RoleRequestCard globalRole={user?.globalRole!} />

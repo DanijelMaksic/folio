@@ -19,7 +19,7 @@ function Footer() {
    const account = user
       ? [
            { to: `/users/${user.username}`, label: 'Profile' },
-           { to: '/settings', label: 'Settings' },
+           { to: '/dashboard/settings', label: 'Settings' },
         ]
       : [
            { to: '/sign-in', label: 'Sign in' },
