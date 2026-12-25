@@ -27,7 +27,7 @@ export default function Dashboard() {
    const data = overview.data;
 
    return (
-      <div className="mx-auto max-w-3xl space-y-8 px-4 py-8 mb-10.5">
+      <div className="space-y-8">
          <header className="flex flex-wrap items-center justify-between gap-4">
             <div>
                <h1 className="text-2xl font-semibold">
@@ -73,21 +73,6 @@ export default function Dashboard() {
                isLoading={overview.isLoading}
             />
          </section>
-
-         {isEditor(user?.globalRole) ? (
-            <Link
-               to="/category-settings"
-               className="rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted flex flex-col gap-1 dark:bg-muted hover:border-primary dark:hover:border-primary"
-            >
-               <h3 className="text-xl font-medium">Category settings</h3>
-               <p className="text-muted-foreground text-sm">
-                  Add, rename or delete the categories used for documents and
-                  collections
-               </p>
-            </Link>
-         ) : (
-            <SuggestCategoryCard />
-         )}
 
          <RoleRequestCard globalRole={user?.globalRole!} />
 

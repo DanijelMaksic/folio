@@ -37,7 +37,7 @@ function Settings() {
    const memberSince = dateFormatter.format(new Date(user.createdAt));
 
    return (
-      <div className="max-w-3xl mx-auto px-6 pt-12 pb-18.5">
+      <>
          <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-6">
                <ProfileAvatar image={user.image} displayName={displayName} />
@@ -83,7 +83,7 @@ function Settings() {
             username={user.username ?? ''}
             hasPassword={hasPassword}
          />
-      </div>
+      </>
    );
 }
 

@@ -1,7 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
 import { trpc } from '../lib/trpc';
-import { useSession } from '../lib/auth-client';
-import { isEditor } from '@folio/shared';
 import QueueItem from '@/pages/QueueItem';
 import { ArrowUpDown, Check, ChevronDown, ClipboardCheck } from 'lucide-react';
 import {
@@ -22,7 +20,6 @@ const SORT_LABELS: Record<ItemSort, string> = {
 };
 
 export default function ReviewQueue() {
-   const { data: session } = useSession();
    const [searchParams, setSearchParams] = useSearchParams();
 
    const rawSort = searchParams.get('sort') as ItemSort | null;
@@ -43,74 +40,68 @@ export default function ReviewQueue() {
       { sort },
       { placeholderData: (prev) => prev },
    );
+   const isEmpty = !queue?.length;
 
-   if (!isEditor(session?.user?.globalRole)) {
-      return <div>403 Forbidden</div>;
-   }
+   return (
+      <div className="space-y-6">
+         <div className="flex items-center justify-between gap-3">
+            <h1 className="text-2xl font-semibold">Review queue</h1>
 
-   if (isLoading) {
-      return <p className="p-6 text-muted-foreground">Loading queue...</p>;
-   }
+            {!isEmpty && (
+               <div className="flex items-center gap-2.5">
+                  <ArrowUpDown className="text-stone-500" size={20} />
 
-   if (!queue || queue.length === 0) {
-      return (
-         <div className="max-w-3xl mx-auto py-8 px-2">
-            <h1 className="text-2xl font-semibold mb-4">Review Queue</h1>
+                  <DropdownMenu modal={false}>
+                     <DropdownMenuTrigger
+                        render={
+                           <Button
+                              variant="outline"
+                              className="justify-between min-w-24"
+                           >
+                              {SORT_LABELS[sort]}
+                              <ChevronDown className="size-4 text-muted-foreground" />
+                           </Button>
+                        }
+                     />
+                     <DropdownMenuContent align="end">
+                        {SORTS.map((s) => (
+                           <DropdownMenuItem
+                              key={s}
+                              onClick={() => handleSetSort(s)}
+                           >
+                              {SORT_LABELS[s]}
+                              {s === sort && (
+                                 <Check className="ml-auto size-4" />
+                              )}
+                           </DropdownMenuItem>
+                        ))}
+                     </DropdownMenuContent>
+                  </DropdownMenu>
+               </div>
+            )}
+         </div>
 
-            <div className="text-stone-500 flex flex-col items-center border rounded-md py-10 bg-muted dark:border-none">
+         {isLoading ? (
+            <p className="text-muted-foreground">Loading queue...</p>
+         ) : isEmpty ? (
+            <div className="flex flex-col items-center gap-1 py-10 text-center">
                <ClipboardCheck
                   size={90}
                   strokeWidth={1.2}
-                  className="text-stone-400 dark:text-stone-700 mb-1"
+                  className="text-stone-400 dark:text-stone-700"
                />
-               <span>No transcriptions awaiting review</span>
+               <p className="font-medium">No transcriptions pending review</p>
+               <p className="text-sm text-muted-foreground">
+                  New submissions will appear here
+               </p>
             </div>
-         </div>
-      );
-   }
-
-   return (
-      <div className="max-w-3xl mx-auto py-8 px-4 mb-10">
-         <div className="flex items-center justify-between gap-3">
-            <h1 className="text-2xl font-semibold mb-6">Review Queue</h1>
-
-            <div className="flex items-center gap-2.5 self-start">
-               <span className="pl-3">
-                  <ArrowUpDown className="text-stone-500" size={20} />
-               </span>
-
-               <DropdownMenu modal={false}>
-                  <DropdownMenuTrigger
-                     render={
-                        <Button
-                           variant="outline"
-                           className="justify-between min-w-24"
-                        >
-                           {SORT_LABELS[sort]}
-                           <ChevronDown className="size-4 text-muted-foreground" />
-                        </Button>
-                     }
-                  />
-                  <DropdownMenuContent align="end">
-                     {SORTS.map((s) => (
-                        <DropdownMenuItem
-                           key={s}
-                           onClick={() => handleSetSort(s)}
-                        >
-                           {SORT_LABELS[s]}
-                           {s === sort && <Check className="ml-auto size-4" />}
-                        </DropdownMenuItem>
-                     ))}
-                  </DropdownMenuContent>
-               </DropdownMenu>
+         ) : (
+            <div className="flex flex-col gap-4">
+               {queue!.map((item) => (
+                  <QueueItem key={item.id} item={item} />
+               ))}
             </div>
-         </div>
-
-         <div className="flex flex-col gap-4">
-            {queue.map((item) => (
-               <QueueItem key={item.id} item={item} />
-            ))}
-         </div>
+         )}
       </div>
    );
 }

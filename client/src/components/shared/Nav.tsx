@@ -172,17 +172,15 @@ function Nav() {
                                     <ListChecks className="text-muted-foreground" />
                                     Review queue
                                  </DropdownMenuItem>
-
-                                 <DropdownMenuItem
-                                    onClick={() =>
-                                       navigate('/dashboard/categories')
-                                    }
-                                 >
-                                    <Tag className="text-muted-foreground" />
-                                    Categories
-                                 </DropdownMenuItem>
                               </>
                            )}
+
+                           <DropdownMenuItem
+                              onClick={() => navigate('/dashboard/categories')}
+                           >
+                              <Tag className="text-muted-foreground" />
+                              Categories
+                           </DropdownMenuItem>
 
                            {isAdmin && (
                               <DropdownMenuItem

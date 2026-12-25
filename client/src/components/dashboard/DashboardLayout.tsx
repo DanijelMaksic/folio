@@ -39,7 +39,7 @@ function DashboardLayout() {
          to: '/dashboard/categories',
          label: 'Categories',
          icon: Tags,
-         show: editor,
+         show: true,
       },
       {
          to: '/dashboard/roles',
@@ -81,8 +81,10 @@ function DashboardLayout() {
             </nav>
          </aside>
 
-         <div className="mx-9">
-            <Outlet />
+         <div className="min-w-0 flex-1 pt-8 pb-16">
+            <div className="mx-auto max-w-4xl">
+               <Outlet />
+            </div>
          </div>
       </div>
    );

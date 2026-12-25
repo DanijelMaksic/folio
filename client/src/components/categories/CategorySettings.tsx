@@ -10,11 +10,12 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
-import { isEditor } from '@shared';
-import { Navigate } from 'react-router-dom';
-import { useSession } from '@/lib/auth-client';
 import SectionHeading from '@/components/shared/SectionHeading';
 import SuggestionsSection from '@/components/categories/SuggestionsSection';
+import { SuggestCategoryCard } from '@/components/dashboard/CategorySuggestions';
+import { isEditor } from '@shared';
+import { useSession } from '@/lib/auth-client';
+import { Link } from 'react-router-dom';
 
 type Cat = {
    id: string;
@@ -25,8 +26,10 @@ type Cat = {
 
 export default function CategorySettings() {
    const utils = trpc.useUtils();
-   const { data: categories = [], isLoading } = trpc.categories.list.useQuery();
    const { data: session } = useSession();
+   const user = session?.user;
+
+   const { data: categories = [], isLoading } = trpc.categories.list.useQuery();
 
    const [newName, setNewName] = useState('');
    const [editing, setEditing] = useState<{ id: string; name: string } | null>(
@@ -68,45 +71,43 @@ export default function CategorySettings() {
       onError: (e) => setError(e.message),
    });
 
-   if (!isEditor(session?.user.globalRole)) {
-      return <Navigate to="/" replace />;
-   }
-
    if (isLoading) return <div>Loading...</div>;
 
-   if (!categories.length) return <div>No categories yet</div>;
-
    return (
-      <div className="max-w-2xl mx-auto py-8 px-6 space-y-6 mb-10">
+      <div className="space-y-6">
          <h1 className="text-2xl font-semibold">Category settings</h1>
 
-         <div className="flex flex-col gap-3">
-            <form
-               onSubmit={(e) => {
-                  e.preventDefault();
-                  if (create.isPending || newName.trim().length < 2) return;
-                  create.mutate({ name: newName });
-               }}
-               className="flex gap-2"
-            >
-               <Input
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="New category name"
-                  maxLength={40}
-                  className="bg-background"
-               />
-               <Button
-                  type="submit"
-                  disabled={create.isPending || newName.trim().length < 2}
-                  className="dark:font-semibold"
+         {isEditor(user?.globalRole) ? (
+            <div className="flex flex-col gap-3">
+               <form
+                  onSubmit={(e) => {
+                     e.preventDefault();
+                     if (create.isPending || newName.trim().length < 2) return;
+                     create.mutate({ name: newName });
+                  }}
+                  className="flex gap-2"
                >
-                  Add
-               </Button>
-            </form>
+                  <Input
+                     value={newName}
+                     onChange={(e) => setNewName(e.target.value)}
+                     placeholder="New category name"
+                     maxLength={40}
+                     className="bg-background"
+                  />
+                  <Button
+                     type="submit"
+                     disabled={create.isPending || newName.trim().length < 2}
+                     className="dark:font-semibold"
+                  >
+                     Add
+                  </Button>
+               </form>
 
-            {error && <p className="text-sm text-error">{error}</p>}
-         </div>
+               {error && <p className="text-sm text-error">{error}</p>}
+            </div>
+         ) : (
+            <SuggestCategoryCard />
+         )}
 
          <SuggestionsSection />
 
@@ -118,7 +119,10 @@ export default function CategorySettings() {
 
          <ul className="divide-y border rounded-md bg-background dark:bg-input/20">
             {categories.map((c) => (
-               <li key={c.id} className="flex items-center gap-3 p-3">
+               <li
+                  key={c.id}
+                  className="flex items-center justify-between gap-3 p-3"
+               >
                   {editing?.id === c.id ? (
                      <form
                         className="flex flex-1 items-center gap-3"
@@ -138,6 +142,7 @@ export default function CategorySettings() {
                               setEditing({ id: c.id, name: e.target.value })
                            }
                            maxLength={40}
+                           className="h-8"
                            autoFocus
                         />
                         <Button
@@ -161,32 +166,45 @@ export default function CategorySettings() {
                      </form>
                   ) : (
                      <>
-                        <span className="flex-1">{c.name}</span>
-                        <span className="text-sm text-muted-foreground">
-                           {c.documentCount} docs • {c.collectionCount}{' '}
-                           collections
-                        </span>
-                        <Button
-                           size="sm"
-                           variant="outline"
-                           onClick={() => {
-                              setError('');
-                              setEditing({ id: c.id, name: c.name });
-                           }}
+                        <Link
+                           to={`/documents?cat=${c.slug}`}
+                           className="hover:text-primary underline-offset-4 hover:underline"
                         >
-                           Rename
-                        </Button>
-                        <Button
-                           size="sm"
-                           variant="destructive"
-                           onClick={() => {
-                              setError('');
-                              setToDelete(c);
-                           }}
-                           className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
-                        >
-                           Delete
-                        </Button>
+                           {c.name}
+                        </Link>
+
+                        <div className="flex items-center gap-6">
+                           <span className="text-sm text-muted-foreground">
+                              {c.documentCount} docs • {c.collectionCount}{' '}
+                              collections
+                           </span>
+                           {isEditor(user?.globalRole) ? (
+                              <div className="flex items-center gap-3">
+                                 {' '}
+                                 <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                       setError('');
+                                       setEditing({ id: c.id, name: c.name });
+                                    }}
+                                 >
+                                    Rename
+                                 </Button>
+                                 <Button
+                                    size="sm"
+                                    variant="destructive"
+                                    onClick={() => {
+                                       setError('');
+                                       setToDelete(c);
+                                    }}
+                                    className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
+                                 >
+                                    Delete
+                                 </Button>
+                              </div>
+                           ) : null}
+                        </div>
                      </>
                   )}
                </li>

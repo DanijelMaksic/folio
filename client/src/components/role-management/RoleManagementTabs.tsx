@@ -11,7 +11,7 @@ export interface RoleManagementTabsProps {
 
 function RoleManagementTabs({ tab, onTabChange }: RoleManagementTabsProps) {
    return (
-      <div className="">
+      <>
          <Tabs
             defaultValue="requests"
             value={tab}
@@ -54,7 +54,7 @@ function RoleManagementTabs({ tab, onTabChange }: RoleManagementTabsProps) {
                <AuditLogTab />
             </TabsContent>
          </Tabs>
-      </div>
+      </>
    );
 }
 

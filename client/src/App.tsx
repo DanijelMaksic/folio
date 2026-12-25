@@ -110,14 +110,7 @@ export default function App() {
                         </RoleRoute>
                      }
                   />
-                  <Route
-                     path="categories"
-                     element={
-                        <RoleRoute allow="editor">
-                           <CategorySettings />
-                        </RoleRoute>
-                     }
-                  />
+                  <Route path="categories" element={<CategorySettings />} />
                   <Route
                      path="roles"
                      element={

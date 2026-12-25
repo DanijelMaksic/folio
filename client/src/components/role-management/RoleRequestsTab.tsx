@@ -123,7 +123,7 @@ function RoleRequestsTab() {
                count={data?.length}
             ></SectionHeading>
 
-            {data && (
+            {!!data.length && (
                <div
                   className={`flex items-center gap-2.5 ${!data?.length ? 'opacity-50 pointer-events-none' : ''}`}
                >
