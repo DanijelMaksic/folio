@@ -60,13 +60,7 @@ export default function SuggestionsSection() {
                         </p>
                      )}
                   </div>
-                  <Button
-                     size="sm"
-                     className="dark:font-semibold"
-                     onClick={() => setApproving(s)}
-                  >
-                     Approve
-                  </Button>
+
                   <Button
                      size="sm"
                      variant="destructive"
@@ -74,6 +68,14 @@ export default function SuggestionsSection() {
                      className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
                   >
                      Reject
+                  </Button>
+
+                  <Button
+                     size="sm"
+                     className="dark:font-semibold"
+                     onClick={() => setApproving(s)}
+                  >
+                     Approve
                   </Button>
                </li>
             ))}

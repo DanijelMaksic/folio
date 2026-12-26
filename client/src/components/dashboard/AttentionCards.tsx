@@ -53,12 +53,11 @@ function PreviewCard({
 
 function ReviewPreview({ count }: { count: number }) {
    const { data: session } = useSession();
+   const navigate = useNavigate();
    const { data = [] } = trpc.transcriptions.listQueue.useQuery({
       sort: 'oldest',
       limit: 3,
    });
-
-   const navigate = useNavigate();
 
    return (
       <PreviewCard
@@ -170,6 +169,9 @@ function ReviewPreview({ count }: { count: number }) {
 }
 
 function RoleRequestPreview({ count }: { count: number }) {
+   const { data: session } = useSession();
+   const navigate = useNavigate();
+
    const { data = [] } = trpc.admin.listRoleRequests.useQuery({
       sort: 'newest',
       limit: 3,
@@ -183,21 +185,44 @@ function RoleRequestPreview({ count }: { count: number }) {
          to="/dashboard/roles"
       >
          {data.map((request) => (
-            <li key={request.id} className={rowStyle}>
-               <span className="min-w-0">
-                  <Link
-                     to={`/users/${request.username}`}
-                     className="block truncate font-medium hover:text-primary"
-                  >
-                     {request.name}
-                  </Link>
-                  <span className="capitalize text-muted-foreground">
-                     Wants to be {request.requestedRole}
-                  </span>
-               </span>
-               <span className="shrink-0 text-muted-foreground">
-                  {timeAgo(request.createdAt)}
-               </span>
+            <li
+               key={request.id}
+               className={`${rowStyle}dark:bg-input/50 bg-accent border border-stone-200 dark:border-none px-4 rounded-md`}
+            >
+               <div className="flex flex-col">
+                  <div className="flex items-center gap-1">
+                     <Link
+                        to={`/users/${request.username}`}
+                        className="truncate font-medium hover:text-primary hover:underline underline-offset-4"
+                     >
+                        {request.name}
+                     </Link>
+                     <span className="text-muted-foreground">
+                        wants to be {request.requestedRole}
+                     </span>
+                  </div>
+
+                  <Tooltip>
+                     <TooltipTrigger
+                        render={
+                           <span className="text-muted-foreground text-sm w-fit">
+                              {timeAgo(request.createdAt)}
+                           </span>
+                        }
+                     />
+                     <TooltipContent>
+                        <span>{formatDate(request.createdAt)}</span>
+                     </TooltipContent>
+                  </Tooltip>
+               </div>
+
+               <Button
+                  onClick={() => navigate(`/dashboard/roles`)}
+                  disabled={session?.user.id === request.userId}
+                  className="dark:font-semibold"
+               >
+                  Review
+               </Button>
             </li>
          ))}
       </PreviewCard>

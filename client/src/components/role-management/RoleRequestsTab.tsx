@@ -13,10 +13,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ArrowUpDown, Check, ChevronDown, UserRoundCheck } from 'lucide-react';
 import SectionHeading from '@/components/shared/SectionHeading';
-import ApproveTranscriptionModal from '@/components/documents/ApproveTranscriptionModal';
 import ApproveRoleRequestModal from '@/components/documents/ApproveRequestModal';
 
-const dateFormatter = new Intl.DateTimeFormat(undefined, {
+export const dateFormatter = new Intl.DateTimeFormat(undefined, {
    dateStyle: 'medium',
    timeStyle: 'short',
 });
@@ -230,7 +229,7 @@ function RoleRequestsTab() {
                            </span>
                         </p>
 
-                        <blockquote className="whitespace-pre-wrap break-words rounded-md dark:bg-background/80 p-3 text-sm bg-secondary">
+                        <blockquote className="whitespace-pre-wrap break-words dark:bg-input/50 bg-accent border border-stone-200 dark:border-none px-4 py-3 rounded-md">
                            {request.message}
                         </blockquote>
 
