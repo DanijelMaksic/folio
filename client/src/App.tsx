@@ -63,11 +63,10 @@ export default function App() {
          <Routes>
             <Route path="/sign-in" element={<AuthenticationPage />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/verify-otp" element={<VerifyOtp />} />
 
             <Route element={<Layout />}>
                <Route path="/" element={<Home />} />
-
-               <Route path="/verify-otp" element={<VerifyOtp />} />
 
                <Route path="/documents" element={<Documents />} />
 

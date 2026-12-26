@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import HERO_IMAGE from '@/assets/hero.jpg';
 
 const COOLDOWN_SECONDS = 60;
 
@@ -53,6 +54,13 @@ export default function VerifyOtp() {
 
    return (
       <div className="min-h-screen flex items-center justify-center">
+         <img
+            src={HERO_IMAGE}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 opacity-15 dark:opacity-3 -z-10 size-full object-cover grayscale"
+         />
+
          <Card className="w-full max-w-sm shadow-2xl">
             <CardHeader>
                <CardTitle className="text-2xl">Check your email</CardTitle>

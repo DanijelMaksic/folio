@@ -14,7 +14,7 @@ function FeaturedCollections() {
 
    const { detail } = useCloudinaryUrl();
 
-   if (!collection) return <div>No featured collections</div>;
+   if (!collection) return null;
 
    const { coverImageUrl, creatorName, categoryName, title, description, id } =
       collection;
