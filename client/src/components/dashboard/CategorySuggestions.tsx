@@ -25,7 +25,7 @@ export function SuggestionNotifications() {
                return (
                   <li
                      key={n.id}
-                     className="flex items-center gap-3 rounded-lg border dark:border-none dark:bg-muted p-4"
+                     className="flex items-center gap-3 rounded-lg border dark:border-none bg-background dark:bg-muted p-4"
                   >
                      {approved ? (
                         <Check className="mt-0.5 size-5 shrink-0 text-primary" />
@@ -76,7 +76,7 @@ export function SuggestCategoryCard() {
          <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex w-full flex-col gap-1 rounded-lg border p-4 text-left transition-colors hover:border-primary hover:bg-muted dark:border-muted dark:bg-muted dark:hover:border-primary dark:hover:bg-background"
+            className="flex w-full flex-col gap-1 text-left rounded-lg border p-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted dark:bg-muted bg-background hover:border-primary dark:hover:border-primary"
          >
             <h3 className="text-xl font-medium">Suggest a category</h3>
             <p className="text-sm text-muted-foreground">

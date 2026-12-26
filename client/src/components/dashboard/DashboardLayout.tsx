@@ -1,20 +1,31 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-   FileCheck,
+   KeyRound,
    LayoutDashboard,
+   ListChecks,
    LogOut,
-   Tags,
-   UserRound,
+   Settings,
+   Tag,
    UsersRound,
 } from 'lucide-react';
-import { useSession } from '@/lib/auth-client';
+import { signOut, useSession } from '@/lib/auth-client';
 import { isEditor } from '@shared';
+import { useEffect, useRef } from 'react';
+import { DRAFT_PREFIX } from '@/hooks/useLocalDraft';
 
 function DashboardLayout() {
    const { data: session } = useSession();
    const role = session?.user.globalRole;
    const editor = !!role && isEditor(role);
    const admin = role === 'admin';
+   const { pathname } = useLocation();
+   const navigate = useNavigate();
+
+   const scrollRef = useRef<HTMLDivElement>(null);
+
+   useEffect(() => {
+      scrollRef.current?.scrollTo(0, 0);
+   }, [pathname]);
 
    const links = [
       {
@@ -26,47 +37,40 @@ function DashboardLayout() {
       {
          to: '/dashboard/review',
          label: 'Review queue',
-         icon: FileCheck,
+         icon: ListChecks,
          show: editor,
       },
       {
          to: '/dashboard/categories',
          label: 'Categories',
-         icon: Tags,
+         icon: Tag,
          show: true,
       },
       {
          to: '/dashboard/roles',
          label: 'Role management',
-         icon: UsersRound,
+         icon: KeyRound,
          show: admin,
       },
       {
          to: '/dashboard/settings',
          label: 'Profile settings',
-         icon: UserRound,
-         show: true,
-      },
-      {
-         to: '/sign-out',
-         label: 'Sign out',
-         icon: LogOut,
+         icon: Settings,
          show: true,
       },
    ];
 
-   const { pathname } = useLocation();
-
    return (
-      <div className="mx-18 flex flex-col gap-6 lg:flex-row">
-         <aside className="shrink-0 pt-8 lg:w-56 lg:border-r lg:pr-4">
-            <p className="mb-3 px-3 text-sm font-medium text-muted-foreground">
-               Dashboard
-            </p>
-            <nav
-               aria-label="Dashboard"
-               className="flex flex-wrap gap-1 lg:flex-col"
-            >
+      <div className="flex h-full flex-col lg:flex-row">
+         <aside
+            aria-label="Dashboard"
+            className="ml-18 shrink-0 overflow-y-auto py-8 lg:w-56 lg:border-r lg:pr-4 grid grid-rows-[1fr_auto]"
+         >
+            <nav className="flex flex-col gap-1">
+               <h4 className="mb-3 px-3 text-sm font-medium text-muted-foreground">
+                  Dashboard
+               </h4>
+
                {links
                   .filter((link) => link.show)
                   .map(({ to, label, icon: Icon }) => (
@@ -74,23 +78,41 @@ function DashboardLayout() {
                         key={to}
                         to={to}
                         end={to === '/dashboard'}
-                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent aria-[current=page]:bg-primary/10 aria-[current=page]:font-medium aria-[current=page]:text-primary"
+                        className="group flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-background dark:hover:bg-accent aria-[current=page]:bg-primary/10 aria-[current=page]:font-medium aria-[current=page]:text-primary"
                      >
-                        <Icon className="size-4" />
+                        <Icon className="size-4 text-muted-foreground group-aria-[current=page]:text-primary" />{' '}
                         {label}
                      </NavLink>
                   ))}
             </nav>
+
+            <button
+               type="button"
+               onClick={() =>
+                  signOut().then(() => {
+                     Object.keys(localStorage)
+                        .filter((k) => k.startsWith(DRAFT_PREFIX))
+                        .forEach((k) => localStorage.removeItem(k));
+                     navigate('/');
+                  })
+               }
+               className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
+            >
+               <LogOut className="size-4 text-muted-foreground" />
+               Sign out
+            </button>
          </aside>
 
-         <div className="min-w-0 flex-1 pt-8 pb-16">
+         <section
+            ref={scrollRef}
+            className="min-h-0 min-w-0 flex-1 overflow-y-auto"
+         >
             <div
-               className={`mr-auto ml-12 ${pathname === '/dashboard' ? '' : 'max-w-3xl'}`}
+               className={`pt-8 pr-18 pb-16 pl-12 ${pathname === '/dashboard' ? 'max-w-7xl' : 'max-w-4xl'}`}
             >
-               {' '}
                <Outlet />
             </div>
-         </div>
+         </section>
       </div>
    );
 }

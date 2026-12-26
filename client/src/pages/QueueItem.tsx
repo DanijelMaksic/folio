@@ -37,7 +37,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
    });
 
    return (
-      <Card key={item.id} className="dark:ring-0">
+      <Card key={item.id} className="dark:ring-0 bg-background dark:bg-muted">
          <CardHeader>
             <CardTitle className="text-lg">
                <Link

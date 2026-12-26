@@ -26,7 +26,7 @@ export default function SuggestionsSection() {
       <section aria-labelledby="suggestions-heading" className="space-y-4">
          <SectionHeading title="Suggestions" count={suggestions.length} />
 
-         <ul className="divide-y rounded-md border bg-background dark:bg-input/20">
+         <ul className="divide-y rounded-md border bg-background dark:bg-muted dark:border-none">
             {suggestions.map((s) => (
                <li
                   key={s.id}

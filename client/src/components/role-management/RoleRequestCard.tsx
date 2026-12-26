@@ -29,7 +29,7 @@ function RoleRequestCard({ globalRole }: RoleRequestCardProps) {
 
    if (latest?.status === 'pending') {
       return (
-         <div className="flex items-center gap-4 rounded-xl border p-4 sm:max-w-xs">
+         <div className="flex items-center gap-4 rounded-xl border bg-background dark:bg-muted dark:border-none p-4 sm:max-w-xs">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
                <Clock className="size-5" />
             </div>

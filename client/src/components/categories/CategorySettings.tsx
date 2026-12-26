@@ -120,11 +120,11 @@ export default function CategorySettings() {
          <div className="flex flex-col gap-4">
             <SectionHeading title="Categories" count={categories.length} />
 
-            <ul className="divide-y border rounded-md bg-background dark:bg-input/20">
+            <ul className="divide-y border rounded-md bg-background dark:bg-muted dark:border-none dark:px-3">
                {categories.map((c) => (
                   <li
                      key={c.id}
-                     className="flex items-center justify-between gap-3 p-3"
+                     className="flex items-center justify-between gap-3 p-3 dark:px-0"
                   >
                      {editing?.id === c.id ? (
                         <form

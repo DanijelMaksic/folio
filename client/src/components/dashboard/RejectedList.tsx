@@ -5,7 +5,7 @@ type Props = { items: DashboardOverview['rejectedTranscriptions'] };
 
 export function RejectedList({ items }: Props) {
    return (
-      <ul className="divide-y rounded-lg border px-6 py-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted flex flex-col gap-1 dark:bg-muted hover:border-primary dark:hover:border-primary">
+      <ul className="divide-y rounded-lg border px-6 py-4 transition-colors hover:bg-muted dark:hover:bg-background dark:border-muted flex flex-col gap-1 dark:bg-muted bg-background hover:border-primary dark:hover:border-primary">
          {items.map((item) => (
             <li key={item.id}>
                <Link

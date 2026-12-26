@@ -2,31 +2,31 @@ import Footer from '@/components/shared/Footer';
 import Header from '@/components/shared/Header';
 import ScrollToTop from '@/components/shared/ScrollToTop';
 import { useViewerStore } from '@/store/useViewerStore';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 
 function Layout() {
    const focusMode = useViewerStore((s) => s.focusMode);
+   const { pathname } = useLocation();
+   const isDashboard =
+      pathname === '/dashboard' || pathname.startsWith('/dashboard/');
+   const fixedHeight = focusMode || isDashboard;
 
    return (
       <div
          className={
-            focusMode
+            fixedHeight
                ? 'flex h-dvh flex-col overflow-hidden'
-               : 'flex flex-col min-h-screen'
+               : 'flex min-h-screen flex-col'
          }
       >
          <ScrollToTop />
          {!focusMode && <Header />}
          <main
-            className={
-               focusMode
-                  ? 'min-h-0 flex-1'
-                  : 'flex-1 bg-secondary dark:bg-background  '
-            }
+            className={`flex-1 ${fixedHeight ? 'min-h-0' : ''} ${focusMode ? '' : 'bg-secondary dark:bg-background'}`}
          >
             <Outlet />
          </main>
-         {!focusMode && <Footer />}
+         {!fixedHeight && <Footer />}
       </div>
    );
 }

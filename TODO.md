@@ -2,7 +2,6 @@
 
 - New E2E and unit tests
 - Border color follows the cursor (cursor has primary color radius on hover)
-- Aria label tooltip on transcription progress in stats tab
 
 ## Things to fix
 
@@ -23,3 +22,4 @@
 - Add line-clamp-x where manual title slicing is used
 - Change all isPending var names to isLoading, or the other way around
 - Use inferred types instead of custom zod schema (like for Document)
+- Sign out button logic can be refactored into `useSignOut` hook since the logic is located in two places: `DashboardLayout.tsx` and `Nav.tsx`

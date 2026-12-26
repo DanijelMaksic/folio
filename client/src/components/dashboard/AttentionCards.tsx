@@ -26,7 +26,7 @@ function PreviewCard({
    return (
       <section
          data-testid={testId}
-         className="flex flex-col rounded-lg shadow-md bg-card p-4"
+         className="flex flex-col rounded-lg bg-background border dark:border-none dark:bg-muted p-4"
       >
          <h2 className="font-medium">
             {title} <span className="text-muted-foreground">({count})</span>
