@@ -11,7 +11,9 @@ function DocumentsNeedingHelp() {
 
    const documents = data?.documents.slice(0, 5) ?? [];
 
-   if (!isLoading && documents.length === 0) return null;
+   if (documents.length === 0) return null;
+
+   if (isLoading) return <p>Loading...</p>;
 
    return (
       <section

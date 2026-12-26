@@ -381,9 +381,11 @@ export const transcriptionsRouter = router({
                pageId: transcriptions.pageId,
                userId: user.id,
                pageNumber: pages.pageNumber,
+               pageTitle: pages.title,
                documentId: documents.id,
                documentTitle: documents.title,
                contributorUsername: user.username,
+               contributorName: user.name,
                status: transcriptions.status,
                updatedAt: transcriptions.updatedAt,
             })

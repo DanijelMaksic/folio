@@ -6,7 +6,8 @@ import { trpc } from '@/lib/trpc';
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
 
 function FeaturedCollections() {
-   const { data: collections = [] } = trpc.collections.listFeatured.useQuery();
+   const { data: collections = [], isLoading } =
+      trpc.collections.listFeatured.useQuery();
    const [index, setIndex] = useState(0);
 
    const totalDocuments = collections.length;
@@ -15,6 +16,8 @@ function FeaturedCollections() {
    const { detail } = useCloudinaryUrl();
 
    if (!collection) return null;
+
+   if (isLoading) return <p>Loading...</p>;
 
    const { coverImageUrl, creatorName, categoryName, title, description, id } =
       collection;

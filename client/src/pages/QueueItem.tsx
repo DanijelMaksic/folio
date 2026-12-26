@@ -1,11 +1,6 @@
-import {
-   Card,
-   CardContent,
-   CardHeader,
-   CardTitle,
-} from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { trpc } from '../lib/trpc';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { trpc } from '@/lib/trpc';
 import { useNavigate } from 'react-router-dom';
 import { useSession } from '@/lib/auth-client';
 import { Link } from 'react-router-dom';
@@ -36,6 +31,8 @@ function QueueItem({ item }: { item: QueueItemProps }) {
       pageId: item.pageId,
    });
 
+   const isOwn = session?.user.id === item.userId;
+
    return (
       <Card key={item.id} className="dark:ring-0 bg-background dark:bg-muted">
          <CardHeader>
@@ -61,15 +58,19 @@ function QueueItem({ item }: { item: QueueItemProps }) {
          </CardHeader>
          <CardContent className="flex items-center justify-between">
             <div className="flex flex-col gap-0.5 text-sm text-muted-foreground">
-               <p>
-                  Contributor:{' '}
-                  <Link
-                     to={`/users/${item.contributorUsername}`}
-                     className="font-medium text-primary hover:underline underline-offset-4"
-                  >
-                     {item.contributorUsername}
-                  </Link>
-               </p>
+               {isOwn ? (
+                  <p>Your submission</p>
+               ) : (
+                  <p>
+                     Contributor:{' '}
+                     <Link
+                        to={`/users/${item.contributorUsername}`}
+                        className="font-medium text-primary hover:underline underline-offset-4"
+                     >
+                        {item.contributorUsername}
+                     </Link>
+                  </p>
+               )}
                <p>
                   Submitted:{' '}
                   <Tooltip>
@@ -87,7 +88,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
                </p>
             </div>
 
-            {session?.user.id === item.userId ? (
+            {isOwn ? (
                <Tooltip>
                   <TooltipTrigger
                      render={
