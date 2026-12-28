@@ -191,7 +191,7 @@ function AddPagesModal({ documentId, onSuccess, onClose }: AddPagesModalProps) {
                >
                   <Paperclip className="w-4 h-4 mr-2" />
                   {selectedFiles.length === 0
-                     ? 'Attach file'
+                     ? 'Attach files'
                      : 'Add another page'}
                </Button>
             </div>

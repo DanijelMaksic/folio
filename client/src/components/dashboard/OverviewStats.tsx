@@ -4,61 +4,89 @@ type Props = { stats: ContributionStats | null; isLoading: boolean };
 
 export function OverviewStats({ stats, isLoading }: Props) {
    if (isLoading || !stats) {
-      return (
-         <div className="grid grid-cols-3 gap-3">
-            {Array.from({ length: 4 }).map((_, i) => (
-               <div
-                  key={i}
-                  className="h-20 animate-pulse rounded-lg border bg-muted"
-               />
-            ))}
-         </div>
-      );
+      return <div className="h-40 animate-pulse rounded-lg border bg-muted" />;
    }
 
-   const decided = stats.approved + stats.rejected;
-   const rate =
-      decided > 0 ? Math.round((stats.approved / decided) * 100) : null;
-
-   const items = [
-      {
-         label:
-            stats.documentsUploaded === 1
-               ? 'Document uploaded'
-               : 'Documents uploaded',
-         value: stats.documentsUploaded,
-      },
-      { label: stats.drafts === 1 ? 'Draft' : 'Drafts', value: stats.drafts },
-      {
-         label:
-            stats.totalTranscriptions === 1
-               ? 'Transcription'
-               : 'Transcriptions',
-         value: stats.totalTranscriptions,
-      },
-      { label: 'Awaiting review', value: stats.submitted },
+   const segments = [
       {
          label: 'Approved',
          value: stats.approved,
-         hint: rate !== null ? `${rate}% approval rate` : undefined,
+         color: 'bg-primary dark:bg-primary/60',
       },
-      { label: 'Rejected', value: stats.rejected },
+      {
+         label: 'Awaiting review',
+         value: stats.submitted,
+         color: 'bg-status-submitted/70',
+      },
+      {
+         label: stats.drafts === 1 ? 'Draft' : 'Drafts',
+         value: stats.drafts,
+         color: 'bg-muted-foreground/40',
+      },
+      {
+         label: 'Rejected',
+         value: stats.rejected,
+         color: 'bg-status-rejected/80',
+      },
    ];
 
+   const total = segments.reduce((sum, s) => sum + s.value, 0);
+
    return (
-      <dl className="grid grid-cols-3 gap-3">
-         {items.map((item) => (
-            <div
-               key={item.label}
-               className="rounded-lg border p-4 bg-background dark:bg-muted dark:border-muted"
-            >
-               <dt className="text-xs text-muted-foreground">{item.label}</dt>
-               <dd className="text-2xl font-semibold">{item.value}</dd>
-               {item.hint && (
-                  <p className="text-xs text-muted-foreground">{item.hint}</p>
-               )}
+      <div className="space-y-4 rounded-lg border bg-background p-5 dark:border-none dark:bg-muted">
+         <div className="flex flex-wrap items-end justify-between gap-4">
+            <p>
+               <span className="text-4xl font-semibold tabular-nums">
+                  {total}
+               </span>{' '}
+               <span className="text-muted-foreground ml-1">
+                  {total === 1 ? 'transcription' : 'transcriptions'}
+               </span>
+            </p>
+            <p className="text-sm text-muted-foreground">
+               {stats.documentsUploaded}{' '}
+               {stats.documentsUploaded === 1 ? 'document' : 'documents'}{' '}
+               uploaded
+            </p>
+         </div>
+
+         {total === 0 ? (
+            <div>
+               <p className="font-medium">No transcriptions yet</p>
+               <p className="text-sm text-muted-foreground">
+                  Your progress will appear here
+               </p>
             </div>
-         ))}
-      </dl>
+         ) : (
+            <>
+               <div
+                  aria-hidden="true"
+                  className="flex h-3 gap-0.75 overflow-hidden rounded-full"
+               >
+                  {segments
+                     .filter((s) => s.value > 0)
+                     .map((s) => (
+                        <span
+                           key={s.label}
+                           className={s.color}
+                           style={{ flexGrow: s.value }}
+                        />
+                     ))}
+               </div>
+
+               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  {segments.map((s) => (
+                     <li key={s.label} className="flex items-center gap-2">
+                        <span className={`size-2.5 rounded-full ${s.color}`} />
+                        <span className="text-muted-foreground">{s.label}</span>
+                        <span className="font-medium tabular-nums">
+                           {s.value}
+                        </span>
+                     </li>
+                  ))}
+               </ul>
+            </>
+         )}
+      </div>
    );
 }

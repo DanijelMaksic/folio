@@ -16,9 +16,21 @@ function StatsView({
    children,
 }: StatsViewProps) {
    const percent = total > 0 ? Math.round((approved / total) * 100) : 0;
-   const reviewPercent =
-      total > 0 ? Math.round((needsReview / total) * 100) : 0;
    const summary = `${approved} of ${total} pages approved${needsReview > 0 ? `, ${needsReview} awaiting review` : ''}`;
+
+   const segments = [
+      {
+         key: 'approved',
+         value: approved,
+         color: 'bg-primary dark:bg-primary/60',
+      },
+      { key: 'review', value: needsReview, color: 'bg-status-submitted/70' },
+      {
+         key: 'notDone',
+         value: Math.max(total - approved - needsReview, 0),
+         color: 'bg-muted-foreground/30',
+      },
+   ];
 
    return (
       <div className="grid grid-cols-[1fr_0fr_1fr] gap-10">
@@ -35,17 +47,20 @@ function StatsView({
                   aria-valuemax={100}
                   aria-valuetext={summary}
                   title={summary}
-                  className="flex h-2 w-full overflow-hidden rounded-full dark:bg-muted-foreground/20 bg-background shadow-sm"
+                  className="flex h-3 w-full gap-0.75 overflow-hidden rounded-full"
                >
-                  <div
-                     className="h-full bg-primary dark:bg-primary/60 transition-all"
-                     style={{ width: `${percent}%` }}
-                  />
-                  {reviewPercent > 0 && (
-                     <div
-                        className="h-full bg-status-submitted/70 transition-all"
-                        style={{ width: `${reviewPercent}%` }}
-                     />
+                  {total === 0 ? (
+                     <span className="flex-1 bg-muted-foreground/30" />
+                  ) : (
+                     segments
+                        .filter((s) => s.value > 0)
+                        .map((s) => (
+                           <span
+                              key={s.key}
+                              className={`${s.color} transition-all`}
+                              style={{ flexGrow: s.value }}
+                           />
+                        ))
                   )}
                </div>
 
