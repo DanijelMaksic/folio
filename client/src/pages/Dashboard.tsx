@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { FileX2 } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { useSession } from '@/lib/auth-client';
@@ -10,10 +10,12 @@ import RoleRequestCard from '@/components/role-management/RoleRequestCard';
 import { SuggestionNotifications } from '@/components/dashboard/CategorySuggestions';
 import { isEditor } from '@shared';
 import { ContinueTranscribing } from '@/components/dashboard/ContinueTranscribing';
+import { Button } from '@/components/ui/button';
 
 export default function Dashboard() {
    const { data: session, isPending } = useSession();
    const user = session?.user;
+   const navigate = useNavigate();
 
    const overview = trpc.dashboard.getOverview.useQuery(undefined, {
       enabled: !!user,
@@ -54,8 +56,8 @@ export default function Dashboard() {
    );
 
    return (
-      <div className="space-y-8">
-         <header className="flex flex-col gap-1">
+      <div className="space-y-10">
+         <header className="flex flex-col gap-1 mb-8">
             <h1 className="text-3xl font-semibold">
                Welcome back, {user.name || 'there'}
             </h1>
@@ -111,26 +113,27 @@ export default function Dashboard() {
             />
          </section>
 
-         <section aria-labelledby="docs-heading" className="space-y-3">
-            <div className="flex items-center justify-between">
-               <h2 id="docs-heading" className="text-xl font-medium">
-                  Your recent documents
-               </h2>
-               {!!data?.recentDocuments.length && (
-                  <Link
-                     to={`/users/${user.username}`}
-                     className="text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+         {!!data?.recentDocuments.length && (
+            <section aria-labelledby="docs-heading" className="space-y-3">
+               <div className="flex items-center justify-between">
+                  <h2 id="docs-heading" className="text-xl font-medium">
+                     Your recent documents
+                  </h2>
+
+                  <Button
+                     variant="outline"
+                     onClick={() => navigate(`/users/${user.username}`)}
                   >
                      View all
-                  </Link>
-               )}
-            </div>
+                  </Button>
+               </div>
 
-            <RecentDocuments
-               documents={data?.recentDocuments ?? []}
-               isLoading={overview.isLoading}
-            />
-         </section>
+               <RecentDocuments
+                  documents={data?.recentDocuments ?? []}
+                  isLoading={overview.isLoading}
+               />
+            </section>
+         )}
       </div>
    );
 }

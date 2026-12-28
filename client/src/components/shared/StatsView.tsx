@@ -82,7 +82,10 @@ function StatsView({
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                {items.map(({ label, value }) => (
-                  <div key={label} className="rounded-lg border p-4">
+                  <div
+                     key={label}
+                     className="rounded-lg border dark:border-none bg-background dark:bg-muted p-4"
+                  >
                      <div className="text-2xl font-semibold tabular-nums">
                         {value}
                      </div>

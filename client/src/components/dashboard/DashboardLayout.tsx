@@ -105,7 +105,7 @@ function DashboardLayout() {
 
          <section
             ref={scrollRef}
-            className="min-h-0 min-w-0 flex-1 overflow-y-auto"
+            className="min-h-0 min-w-0 flex-1 overflow-y-auto pb-20"
          >
             <div
                className={`pt-8 pr-18 pb-16 pl-12 ${pathname === '/dashboard' ? 'max-w-7xl' : 'max-w-4xl'}`}
