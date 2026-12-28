@@ -15,6 +15,7 @@ export const dashboardRejectedSchema = z.object({
    documentId: z.string(),
    documentTitle: z.string(),
    pageNumber: z.number().int(),
+   pageTitle: z.string(),
    rejectionReason: z.string().nullable(),
    updatedAt: z.string(),
 });

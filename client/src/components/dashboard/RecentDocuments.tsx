@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { DashboardOverview } from '@folio/shared';
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
-import { Files, Library } from 'lucide-react';
+import { Files } from 'lucide-react';
 import NoDocuments from '@/components/shared/NoDocuments';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
 import { useState } from 'react';
@@ -67,7 +67,7 @@ export function RecentDocuments({ documents, isLoading }: Props) {
                               strokeWidth={1.2}
                               className="text-stone-400/50 dark:text-stone-700"
                            />
-                           <span className="font-bold text-sm uppercase text-stone-500/50 dark:text-stone-600">
+                           <span className="font-bold uppercase text-stone-500/50 dark:text-stone-600">
                               No pages
                            </span>
                         </div>
@@ -76,8 +76,8 @@ export function RecentDocuments({ documents, isLoading }: Props) {
                   <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/15 dark:group-hover:bg-black/30" />
                </div>
                <div className="p-2">
-                  <p className="truncate text-sm font-medium">{doc.title}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="truncate font-medium">{doc.title}</p>
+                  <p className="text-sm text-muted-foreground">
                      {doc.status === 'processing'
                         ? 'Processing…'
                         : `${doc.pageCount} ${doc.pageCount === 1 ? 'page' : 'pages'}`}

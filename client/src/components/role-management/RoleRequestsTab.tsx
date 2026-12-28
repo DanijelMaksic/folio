@@ -161,14 +161,14 @@ function RoleRequestsTab() {
          </div>
 
          {data.length === 0 ? (
-            <div className="rounded-lg p-10 text-center text-stone-500 flex flex-col items-center">
+            <div className="rounded-lg p-10 text-center text-stone-500 flex flex-col text-[1rem] items-center">
                <UserRoundCheck
                   size={90}
                   strokeWidth={1.4}
                   className="text-stone-400 dark:text-stone-700 mb-1"
                />
                <p className="font-medium">No pending requests</p>
-               <p className="">New role requests will show up here</p>
+               <p className="text-sm">New role requests will show up here</p>
             </div>
          ) : (
             <ul className="space-y-4 dark:bg-input/30 rounded-lg bg-background">

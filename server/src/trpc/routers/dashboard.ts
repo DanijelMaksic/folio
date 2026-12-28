@@ -57,6 +57,7 @@ export const dashboardRouter = router({
                      documentId: documents.id,
                      documentTitle: documents.title,
                      pageNumber: pages.pageNumber,
+                     pageTitle: pages.title,
                      rejectionReason: transcriptions.rejectionReason,
                      updatedAt: transcriptions.updatedAt,
                   })

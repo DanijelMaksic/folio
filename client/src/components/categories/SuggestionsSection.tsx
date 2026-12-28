@@ -9,14 +9,15 @@ import { Link } from 'react-router-dom';
 
 export type PendingSuggestion = {
    id: string;
-   categoryName: string;
+   name: string;
    username: string | null;
-   name: string | null;
+   profileName: string | null;
 };
 
 export default function SuggestionsSection() {
    const { data: suggestions = [] } =
       trpc.categories.listSuggestions.useQuery();
+
    const [approving, setApproving] = useState<PendingSuggestion | null>(null);
    const [rejecting, setRejecting] = useState<PendingSuggestion | null>(null);
 
@@ -35,7 +36,7 @@ export default function SuggestionsSection() {
                   <div className="min-w-0 flex-1">
                      <div className="flex items-center gap-2 text-sm">
                         <p className="font-medium wrap-anywhere bg-primary text-primary-foreground rounded-full px-3 py-0.5">
-                           {s.categoryName}
+                           {s.name}
                         </p>
                         <span className="text-muted-foreground"> {' • '}</span>
                         <div className="text-muted-foreground">
@@ -45,7 +46,7 @@ export default function SuggestionsSection() {
                                  className="text-primary underline-offset-4 hover:underline"
                                  to={`/users/${s.username}`}
                               >
-                                 {s.name}
+                                 {s.profileName}
                               </Link>
                            ) : (
                               'a deleted user'

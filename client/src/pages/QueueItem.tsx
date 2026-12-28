@@ -21,6 +21,7 @@ interface QueueItemProps {
    pageId: string;
    documentTitle: string;
    contributorUsername: string;
+   contributorName: string;
 }
 
 function QueueItem({ item }: { item: QueueItemProps }) {
@@ -67,7 +68,7 @@ function QueueItem({ item }: { item: QueueItemProps }) {
                         to={`/users/${item.contributorUsername}`}
                         className="font-medium text-primary hover:underline underline-offset-4"
                      >
-                        {item.contributorUsername}
+                        {item.contributorName}
                      </Link>
                   </p>
                )}

@@ -29,7 +29,7 @@ function RoleRequestCard({ globalRole }: RoleRequestCardProps) {
 
    if (latest?.status === 'pending') {
       return (
-         <div className="flex items-center gap-4 rounded-xl border bg-background dark:bg-muted dark:border-none p-4 sm:max-w-xs">
+         <div className="flex items-center gap-4 rounded-xl border bg-background dark:bg-muted dark:border-none p-4">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
                <Clock className="size-5" />
             </div>
@@ -50,7 +50,7 @@ function RoleRequestCard({ globalRole }: RoleRequestCardProps) {
 
    return (
       <>
-         <div className="flex items-center gap-6 rounded-lg border dark:border-none p-8 dark:bg-muted">
+         <div className="flex items-center gap-6 bg-background rounded-lg border dark:border-none p-8 dark:bg-muted">
             <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                <Sparkles className="size-8" />
             </div>
@@ -63,7 +63,7 @@ function RoleRequestCard({ globalRole }: RoleRequestCardProps) {
                   </p>
                   {wasRejected && latest.rejectionReason && (
                      <p className="mt-1 text-sm text-muted-foreground">
-                        {latest.rejectionReason}
+                        Reason: {latest.rejectionReason}
                      </p>
                   )}
                </div>

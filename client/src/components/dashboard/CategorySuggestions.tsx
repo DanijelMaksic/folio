@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, X } from 'lucide-react';
+import { Bell, Check, X } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import SuggestCategoryModal from '@/components/categories/SuggestCategoryModal';
@@ -12,10 +12,35 @@ export function SuggestionNotifications() {
       onSuccess: () => utils.categories.myNotifications.invalidate(),
    });
 
-   if (items.length === 0) return null;
+   if (items.length === 0)
+      return (
+         <section
+            aria-labelledby="suggestion-notifications"
+            className="flex flex-col rounded-lg bg-background border dark:border-none dark:bg-muted p-4 space-y-3 h-full"
+         >
+            <h2 id="suggestion-notifications" className="text-xl font-medium">
+               Suggestion notifications
+            </h2>
+            <div className="flex flex-1 flex-col items-center justify-center text-stone-500 p-10 text-center">
+               <Bell
+                  size={90}
+                  strokeWidth={1.2}
+                  className="mb-1 text-stone-400 dark:text-stone-700"
+               />
+               <p className="font-medium">No new notifications</p>
+            </div>{' '}
+         </section>
+      );
 
    return (
-      <section aria-label="Category suggestions" className="space-y-2">
+      <section
+         aria-labelledby="suggestion-notifications"
+         className="flex flex-col rounded-lg bg-background border dark:border-none dark:bg-muted p-4 space-y-3"
+      >
+         <h2 id="suggestion-notifications" className="text-xl font-medium">
+            Suggestion notifications
+         </h2>
+
          <ul className="space-y-2">
             {items.map((n) => {
                const approved = n.status === 'approved';
@@ -25,12 +50,12 @@ export function SuggestionNotifications() {
                return (
                   <li
                      key={n.id}
-                     className="flex items-center gap-3 rounded-lg border dark:border-none bg-background dark:bg-muted p-4"
+                     className="flex items-center gap-3 rounded-lg border dark:border-none bg-accent dark:bg-input/50 p-4"
                   >
                      {approved ? (
                         <Check className="mt-0.5 size-5 shrink-0 text-primary" />
                      ) : (
-                        <X className="mt-0.5 size-5 shrink-0 text-error" />
+                        <X className="mt-0.5 size-5 shrink-0 text-error self-start mt-3" />
                      )}
 
                      <div className="min-w-0 flex-1 text-sm">
@@ -45,10 +70,12 @@ export function SuggestionNotifications() {
                                  ? `Category "${n.name}" was added as "${finalName}". You can now use it by editing your documents and collections.`
                                  : `Category "${finalName}" is now available. You can use it by editing your documents and collections.`
                               : `Category "${n.name}" was not added.`}
-                           {!approved && n.rejectionReason && (
-                              <> Reason: {n.rejectionReason}</>
-                           )}
-                        </p>
+                        </p>{' '}
+                        {!approved && n.rejectionReason && (
+                           <p className="text-muted-foreground wrap-anywhere rounded-md bg-input/70 px-3 py-1 my-3 w-fit">
+                              Reason: {n.rejectionReason}
+                           </p>
+                        )}
                      </div>
 
                      <Button

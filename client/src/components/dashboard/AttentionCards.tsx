@@ -8,10 +8,13 @@ import {
    TooltipContent,
    TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { ClipboardCheck, LucideIcon, UserRoundCheck } from 'lucide-react';
 
 type Props = {
    reviewQueueCount: number | null;
    pendingRoleRequestCount: number | null;
+   isEditor: boolean;
+   isAdmin: boolean;
 };
 
 const rowStyle = 'flex items-center justify-between gap-3 py-2.5 text-sm';
@@ -21,14 +24,18 @@ function PreviewCard({
    title,
    count,
    to,
+   empty,
    children,
 }: {
    testId: string;
    title: string;
-   count: number;
+   count: number | null;
    to: string;
+   empty: { icon: LucideIcon; title: string; description: string };
    children: React.ReactNode;
 }) {
+   const EmptyIcon = empty.icon;
+
    return (
       <section
          data-testid={testId}
@@ -39,19 +46,33 @@ function PreviewCard({
                {title} <span className="text-muted-foreground">({count})</span>
             </h2>
 
-            <Link
-               to={to}
-               className="text-sm text-primary underline-offset-4 hover:underline"
-            >
-               View all
-            </Link>
+            {!!count && (
+               <Link
+                  to={to}
+                  className="text-sm text-primary underline-offset-4 hover:underline"
+               >
+                  View all
+               </Link>
+            )}
          </div>
-         <ul className="flex flex-col gap-3">{children}</ul>
+         {!count ? (
+            <div className="flex flex-col items-center p-6 text-center text-stone-500">
+               <EmptyIcon
+                  size={90}
+                  strokeWidth={1.2}
+                  className="mb-1 text-stone-400 dark:text-stone-700"
+               />
+               <p className="font-medium">{empty.title}</p>
+               <p className="text-sm">{empty.description}</p>
+            </div>
+         ) : (
+            <ul className="flex flex-col gap-3">{children}</ul>
+         )}
       </section>
    );
 }
 
-function ReviewPreview({ count }: { count: number }) {
+function ReviewPreview({ count }: { count: number | null }) {
    const { data: session } = useSession();
    const navigate = useNavigate();
    const { data = [] } = trpc.transcriptions.listQueue.useQuery({
@@ -64,6 +85,11 @@ function ReviewPreview({ count }: { count: number }) {
          testId="attention-review"
          title="Transcriptions awaiting review"
          count={count}
+         empty={{
+            icon: ClipboardCheck,
+            title: 'No transcriptions pending review',
+            description: 'New submissions will appear here',
+         }}
          to="/dashboard/review?sort=oldest"
       >
          {data.map((item) => {
@@ -168,7 +194,7 @@ function ReviewPreview({ count }: { count: number }) {
    );
 }
 
-function RoleRequestPreview({ count }: { count: number }) {
+function RoleRequestPreview({ count }: { count: number | null }) {
    const { data: session } = useSession();
    const navigate = useNavigate();
 
@@ -182,6 +208,11 @@ function RoleRequestPreview({ count }: { count: number }) {
          testId="attention-roles"
          title="Pending role requests"
          count={count}
+         empty={{
+            icon: UserRoundCheck,
+            title: 'No pending requests',
+            description: 'New role requests will show up here',
+         }}
          to="/dashboard/roles"
       >
          {data.map((request) => (
@@ -232,15 +263,13 @@ function RoleRequestPreview({ count }: { count: number }) {
 export function AttentionCards({
    reviewQueueCount,
    pendingRoleRequestCount,
+   isEditor,
+   isAdmin,
 }: Props) {
-   if (!reviewQueueCount && !pendingRoleRequestCount) return null;
-
    return (
-      <div className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col">
-         {!!reviewQueueCount && <ReviewPreview count={reviewQueueCount} />}
-         {!!pendingRoleRequestCount && (
-            <RoleRequestPreview count={pendingRoleRequestCount} />
-         )}
-      </div>
+      <>
+         {isEditor && <ReviewPreview count={reviewQueueCount} />}
+         {isAdmin && <RoleRequestPreview count={pendingRoleRequestCount} />}
+      </>
    );
 }

@@ -6,6 +6,9 @@
 ## Things to fix
 
 - Fix E2E tests
+- By default, review queue and role requests should be sorted by oldest
+- When signin in via OTP, verify page turns to light mode
+- Upon approving a transcription, remove the review page from browser history
 
 ## Things to refactor
 

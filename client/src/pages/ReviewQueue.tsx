@@ -84,16 +84,14 @@ export default function ReviewQueue() {
          {isLoading ? (
             <p className="text-muted-foreground">Loading queue...</p>
          ) : isEmpty ? (
-            <div className="flex flex-col items-center gap-1 py-10 text-center">
+            <div className="flex flex-col items-center gap-1 py-10 text-center text-stone-500">
                <ClipboardCheck
                   size={90}
                   strokeWidth={1.2}
                   className="text-stone-400 dark:text-stone-700"
                />
                <p className="font-medium">No transcriptions pending review</p>
-               <p className="text-sm text-muted-foreground">
-                  New submissions will appear here
-               </p>
+               <p className="text-sm">New submissions will appear here</p>
             </div>
          ) : (
             <div className="flex flex-col gap-4">

@@ -1,4 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
+import { FileX2 } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { useSession } from '@/lib/auth-client';
 import { OverviewStats } from '@/components/dashboard/OverviewStats';
@@ -14,28 +15,52 @@ export default function Dashboard() {
    const user = session?.user;
 
    const overview = trpc.dashboard.getOverview.useQuery(undefined, {
-      enabled: !!session?.user,
+      enabled: !!user,
    });
-
-   const editor = isEditor(user?.globalRole);
 
    if (isPending) return null;
 
-   if (!session?.user) return <Navigate to="/sign-in" replace />;
+   if (!user) return <Navigate to="/sign-in" replace />;
 
+   const editor = isEditor(user.globalRole);
+   const isAdmin = user.globalRole === 'admin';
    const data = overview.data;
+   const hasRejected = !!data?.rejectedTranscriptions.length;
+
+   const rejectedSection = data && (
+      <section
+         aria-labelledby="rejected-heading"
+         className="flex flex-1 flex-col space-y-3 rounded-lg border bg-background p-4 dark:border-none dark:bg-muted"
+      >
+         <h2 id="rejected-heading" className="text-lg font-medium">
+            Rejected transcriptions
+         </h2>
+
+         {hasRejected ? (
+            <RejectedList items={data.rejectedTranscriptions} />
+         ) : (
+            <div className="flex flex-1 flex-col items-center justify-center text-stone-500 p-10 text-center">
+               <FileX2
+                  size={90}
+                  strokeWidth={1.2}
+                  className="mb-1 text-stone-400 dark:text-stone-700"
+               />
+               <p className="font-medium">No rejected transcriptions</p>
+               <p className="text-sm">Returned work will appear here</p>
+            </div>
+         )}
+      </section>
+   );
 
    return (
       <div className="space-y-8">
-         <header className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-col gap-1">
-               <h1 className="text-3xl font-semibold">
-                  Welcome back, {user?.name || 'there'}
-               </h1>
-               <p className="text-[1rem] text-muted-foreground">
-                  Here's what's happening in your workspace.
-               </p>
-            </div>
+         <header className="flex flex-col gap-1">
+            <h1 className="text-3xl font-semibold">
+               Welcome back, {user.name || 'there'}
+            </h1>
+            <p className="text-[1rem] text-muted-foreground">
+               Here's what's happening in your workspace.
+            </p>
          </header>
 
          {overview.isError && (
@@ -44,23 +69,25 @@ export default function Dashboard() {
             </p>
          )}
 
-         {data && data.rejectedTranscriptions.length > 0 && (
-            <section aria-labelledby="rejected-heading" className="space-y-3">
-               <h2 id="rejected-heading" className="text-lg font-medium">
-                  Needs your attention
-               </h2>
-
-               <RejectedList items={data.rejectedTranscriptions} />
-            </section>
-         )}
-
-         <SuggestionNotifications />
-
          {data && (
-            <AttentionCards
-               reviewQueueCount={data.reviewQueueCount}
-               pendingRoleRequestCount={data.pendingRoleRequestCount}
-            />
+            <div className="grid gap-6 lg:grid-cols-2">
+               <AttentionCards
+                  reviewQueueCount={data.reviewQueueCount}
+                  pendingRoleRequestCount={data.pendingRoleRequestCount}
+                  isEditor={editor}
+                  isAdmin={isAdmin}
+               />
+
+               {(!editor || (isAdmin && hasRejected)) && rejectedSection}
+
+               <div
+                  className={`flex flex-col gap-6 empty:hidden ${isAdmin && !hasRejected ? 'lg:col-span-2' : ''}`}
+               >
+                  <SuggestionNotifications />
+                  {editor && !isAdmin && rejectedSection}
+                  {!editor && <RoleRequestCard globalRole={user.globalRole!} />}
+               </div>
+            </div>
          )}
 
          <section aria-labelledby="stats-heading" className="space-y-3">
@@ -73,17 +100,15 @@ export default function Dashboard() {
             />
          </section>
 
-         {!editor && <RoleRequestCard globalRole={user?.globalRole!} />}
-
          <section aria-labelledby="docs-heading" className="space-y-3">
             <div className="flex items-center justify-between">
                <h2 id="docs-heading" className="text-xl font-medium">
                   Your recent documents
                </h2>
-               {data?.recentDocuments.length! > 0 && (
+               {!!data?.recentDocuments.length && (
                   <Link
-                     to={`/users/${user?.username}`}
-                     className="text-sm text-muted-foreground hover:underline hover:text-primary underline-offset-4"
+                     to={`/users/${user.username}`}
+                     className="text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
                   >
                      View all
                   </Link>
