@@ -20,12 +20,22 @@ export const dashboardRejectedSchema = z.object({
    updatedAt: z.string(),
 });
 
+export const dashboardDraftSchema = z.object({
+   id: z.string(),
+   documentId: z.string(),
+   documentTitle: z.string(),
+   pageNumber: z.number().int(),
+   updatedAt: z.string(),
+   imageUrl: z.string().nullable(),
+});
+
 export const dashboardOverviewSchema = z.object({
    stats: contributionStatsSchema,
    recentDocuments: z.array(dashboardDocumentSchema),
    rejectedTranscriptions: z.array(dashboardRejectedSchema),
    reviewQueueCount: z.number().int().nullable(), // editors+ only
    pendingRoleRequestCount: z.number().int().nullable(), // admins only
+   drafts: z.array(dashboardDraftSchema),
 });
 
 export type DashboardOverview = z.infer<typeof dashboardOverviewSchema>;

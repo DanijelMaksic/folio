@@ -12,6 +12,7 @@ import {
 } from '@folio/shared';
 import { and, desc, eq, ne, sql } from 'drizzle-orm';
 import { TRPCError } from '@trpc/server';
+import { documentVisibility } from '@/lib/document-visibility.js';
 
 const RECENT_LIMIT = 4;
 
@@ -29,7 +30,7 @@ export const dashboardRouter = router({
             });
          }
 
-         const [stats, recentDocs, rejected, queueCount, roleCount] =
+         const [stats, recentDocs, rejected, queueCount, roleCount, drafts] =
             await Promise.all([
                getUserStats(userId),
 
@@ -92,6 +93,28 @@ export const dashboardRouter = router({
                        .from(roleRequests)
                        .where(eq(roleRequests.status, 'pending'))
                   : Promise.resolve(null),
+
+               db
+                  .select({
+                     id: transcriptions.id,
+                     documentId: documents.id,
+                     documentTitle: documents.title,
+                     imageUrl: pages.imageUrl,
+                     pageNumber: pages.pageNumber,
+                     updatedAt: transcriptions.updatedAt,
+                  })
+                  .from(transcriptions)
+                  .innerJoin(pages, eq(pages.id, transcriptions.pageId))
+                  .innerJoin(documents, eq(documents.id, pages.documentId))
+                  .where(
+                     and(
+                        eq(transcriptions.userId, userId),
+                        eq(transcriptions.status, 'draft'),
+                        documentVisibility(ctx.user),
+                     ),
+                  )
+                  .orderBy(desc(transcriptions.updatedAt))
+                  .limit(3),
             ]);
 
          return {
@@ -108,6 +131,10 @@ export const dashboardRouter = router({
             pendingRoleRequestCount: roleCount
                ? (roleCount[0]?.count ?? 0)
                : null,
+            drafts: drafts.map((d) => ({
+               ...d,
+               updatedAt: d.updatedAt.toISOString(),
+            })),
          };
       }),
 });

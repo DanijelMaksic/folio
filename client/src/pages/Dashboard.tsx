@@ -9,6 +9,7 @@ import { RecentDocuments } from '@/components/dashboard/RecentDocuments';
 import RoleRequestCard from '@/components/role-management/RoleRequestCard';
 import { SuggestionNotifications } from '@/components/dashboard/CategorySuggestions';
 import { isEditor } from '@shared';
+import { ContinueTranscribing } from '@/components/dashboard/ContinueTranscribing';
 
 export default function Dashboard() {
    const { data: session, isPending } = useSession();
@@ -69,26 +70,36 @@ export default function Dashboard() {
             </p>
          )}
 
-         {data && (
-            <div className="grid gap-6 lg:grid-cols-2">
-               <AttentionCards
-                  reviewQueueCount={data.reviewQueueCount}
-                  pendingRoleRequestCount={data.pendingRoleRequestCount}
-                  isEditor={editor}
-                  isAdmin={isAdmin}
-               />
+         <section aria-labelledby="updates-heading" className="space-y-3">
+            <h2 id="updates-heading" className="text-xl font-medium">
+               On your desk
+            </h2>
 
-               {(!editor || (isAdmin && hasRejected)) && rejectedSection}
+            {data && (
+               <div className="grid gap-6 lg:grid-cols-2">
+                  <AttentionCards
+                     reviewQueueCount={data.reviewQueueCount}
+                     pendingRoleRequestCount={data.pendingRoleRequestCount}
+                     isEditor={editor}
+                     isAdmin={isAdmin}
+                  />
 
-               <div
-                  className={`flex flex-col gap-6 empty:hidden ${isAdmin && !hasRejected ? 'lg:col-span-2' : ''}`}
-               >
-                  <SuggestionNotifications />
-                  {editor && !isAdmin && rejectedSection}
-                  {!editor && <RoleRequestCard globalRole={user.globalRole!} />}
+                  {(!editor || (isAdmin && hasRejected)) && rejectedSection}
+
+                  <div
+                     className={`flex flex-col gap-6 empty:hidden ${isAdmin && !hasRejected ? 'lg:col-span-2' : ''}`}
+                  >
+                     <SuggestionNotifications />
+                     {editor && !isAdmin && rejectedSection}
+                     {!editor && (
+                        <RoleRequestCard globalRole={user.globalRole!} />
+                     )}
+                  </div>
                </div>
-            </div>
-         )}
+            )}
+         </section>
+
+         {data && <ContinueTranscribing drafts={data.drafts} />}
 
          <section aria-labelledby="stats-heading" className="space-y-3">
             <h2 id="stats-heading" className="text-xl font-medium">
