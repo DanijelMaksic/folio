@@ -4,6 +4,7 @@ import ProfileAvatar from '@/components/settings/ProfileAvatar';
 import ProfileSettings from '@/components/settings/ProfileSettings';
 import RoleRequestCard from '@/components/role-management/RoleRequestCard';
 import { useEffect, useState } from 'react';
+import { SettingsSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
    year: 'numeric',
@@ -22,15 +23,9 @@ function Settings() {
       });
    }, []);
 
-   if (isPending) {
-      return (
-         <div className="max-w-4xl mx-auto px-6 pt-12">
-            <p className="text-muted-foreground">Loading...</p>
-         </div>
-      );
-   }
-
    if (!session) return <Navigate to="/sign-in" replace />;
+
+   if (isPending) return <SettingsSkeleton />;
 
    const { user } = session;
    const displayName = user.name || user.username;

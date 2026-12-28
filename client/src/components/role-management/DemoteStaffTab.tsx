@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/tooltip';
 import RoleFilter from '@/components/role-management/RoleFilter';
 import SectionHeading from '@/components/shared/SectionHeading';
+import { UserListSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 type Staff = {
    id: string;
@@ -85,7 +86,7 @@ function DemoteStaffTab() {
       });
    };
 
-   if (isLoading) return null;
+   if (isLoading) return <UserListSkeleton />;
 
    return (
       <section className="space-y-3">

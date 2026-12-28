@@ -16,6 +16,8 @@ import { SuggestCategoryCard } from '@/components/dashboard/CategorySuggestions'
 import { isEditor } from '@shared';
 import { useSession } from '@/lib/auth-client';
 import { Link } from 'react-router-dom';
+import CategorySelect from '@/components/categories/CategorySelect';
+import { CategoriesSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 type Cat = {
    id: string;
@@ -71,7 +73,7 @@ export default function CategorySettings() {
       onError: (e) => setError(e.message),
    });
 
-   if (isLoading) return <div>Loading...</div>;
+   if (isLoading) return <CategoriesSkeleton />;
 
    return (
       <div className="space-y-8">

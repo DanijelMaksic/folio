@@ -12,6 +12,7 @@ import {
 import { Link } from 'react-router-dom';
 import SectionHeading from '@/components/shared/SectionHeading';
 import { UserRoundX } from 'lucide-react';
+import { UserListSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 type Editor = { id: string; username: string; name: string };
 
@@ -34,7 +35,7 @@ function PromoteAdmins() {
       setSelected(null);
    }
 
-   if (isLoading) return null;
+   if (isLoading) return <UserListSkeleton />;
 
    return (
       <section className="space-y-3">

@@ -17,6 +17,7 @@ import {
    TooltipTrigger,
 } from '@/components/ui/tooltip';
 import SectionHeading from '@/components/shared/SectionHeading';
+import { AuditSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 type RoleChangesSort = 'newest' | 'oldest';
 
@@ -110,18 +111,7 @@ function AuditLogTab() {
       });
    };
 
-   if (isLoading) {
-      return (
-         <div className="space-y-4">
-            {Array.from({ length: 2 }).map((_, i) => (
-               <div
-                  key={i}
-                  className="h-40 animate-pulse rounded-lg border bg-muted/50"
-               />
-            ))}
-         </div>
-      );
-   }
+   if (isLoading) return <AuditSkeleton />;
 
    return (
       <>

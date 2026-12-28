@@ -9,6 +9,7 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import { QueueSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 export type ItemSort = 'newest' | 'oldest';
 
@@ -82,7 +83,7 @@ export default function ReviewQueue() {
          </div>
 
          {isLoading ? (
-            <p className="text-muted-foreground">Loading queue...</p>
+            <QueueSkeleton />
          ) : isEmpty ? (
             <div className="flex flex-col items-center gap-1 py-10 text-center text-stone-500">
                <ClipboardCheck

@@ -22,6 +22,7 @@ import DocTranscribedFilter from '@/components/documents/DocTranscribedFilter';
 import { DocumentStatusType } from '@/pages/Documents';
 import DocumentPicker from '@/components/collections/DocumentPicker';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
+import { CollectionDetailsSkeleton } from '@/components/shared/Skeletons';
 
 type DocumentSort =
    | 'newest'
@@ -256,7 +257,7 @@ function CollectionDetails() {
    const isProgressSort =
       sort === 'most-completed' || sort === 'least-completed';
 
-   if (isLoadingCollection) return <p>Loading...</p>;
+   if (isLoadingCollection) return <CollectionDetailsSkeleton />;
 
    if (!collection) return <p>Collection not found</p>;
 

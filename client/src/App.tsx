@@ -27,10 +27,11 @@ import Guide from '@/pages/Guide';
 import DashboardLayout from '@/components/dashboard/DashboardLayout';
 import { isEditor } from '@shared';
 import RoleManagement from '@/components/role-management/RoleManagement';
+import PageSpinner from '@/components/shared/PageSpinner';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
    const { data: session, isPending } = useSession();
-   if (isPending) return <p>Loading...</p>;
+   if (isPending) return <PageSpinner />;
    if (!session) return <Navigate to="/sign-in" replace />;
    return <>{children}</>;
 }
@@ -43,7 +44,7 @@ function RoleRoute({
    children: React.ReactNode;
 }) {
    const { data: session, isPending } = useSession();
-   if (isPending) return <p>Loading...</p>;
+   if (isPending) return <PageSpinner />;
 
    const role = session?.user.globalRole;
    const allowed =

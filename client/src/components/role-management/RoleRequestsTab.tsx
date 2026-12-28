@@ -14,6 +14,7 @@ import {
 import { ArrowUpDown, Check, ChevronDown, UserRoundCheck } from 'lucide-react';
 import SectionHeading from '@/components/shared/SectionHeading';
 import ApproveRoleRequestModal from '@/components/documents/ApproveRequestModal';
+import { RequestsSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 export const dateFormatter = new Intl.DateTimeFormat(undefined, {
    dateStyle: 'medium',
@@ -86,18 +87,7 @@ function RoleRequestsTab() {
 
    const busy = approve.isPending || reject.isPending;
 
-   if (isLoading) {
-      return (
-         <div className="space-y-4">
-            {Array.from({ length: 2 }).map((_, i) => (
-               <div
-                  key={i}
-                  className="h-40 animate-pulse rounded-lg border bg-muted/50"
-               />
-            ))}
-         </div>
-      );
-   }
+   if (isLoading) return <RequestsSkeleton />;
 
    if (isError || !data) {
       return (

@@ -1,4 +1,4 @@
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { FileX2 } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { useSession } from '@/lib/auth-client';
@@ -10,20 +10,19 @@ import RoleRequestCard from '@/components/role-management/RoleRequestCard';
 import { SuggestionNotifications } from '@/components/dashboard/CategorySuggestions';
 import { isEditor } from '@shared';
 import { ContinueTranscribing } from '@/components/dashboard/ContinueTranscribing';
-import { Button } from '@/components/ui/button';
+import { OverviewSkeleton } from '@/components/dashboard/DashboardSkeletons';
 
 export default function Dashboard() {
    const { data: session, isPending } = useSession();
    const user = session?.user;
-   const navigate = useNavigate();
 
    const overview = trpc.dashboard.getOverview.useQuery(undefined, {
       enabled: !!user,
    });
 
-   if (isPending) return null;
-
    if (!user) return <Navigate to="/sign-in" replace />;
+
+   if (overview.isLoading) return <OverviewSkeleton />;
 
    const editor = isEditor(user.globalRole);
    const isAdmin = user.globalRole === 'admin';
@@ -121,7 +120,7 @@ export default function Dashboard() {
                   </h2>
 
                   <Link
-                     to="/documents?status=in-progress&sort=most-completed"
+                     to={`/users/${user.username}`}
                      className="font-semibold text-primary border border-primary rounded-md px-2 py-1 w-fit hover:bg-primary hover:text-primary-foreground transition"
                   >
                      View all

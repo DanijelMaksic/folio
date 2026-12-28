@@ -1,8 +1,14 @@
 const block = 'rounded-md bg-muted-foreground/15';
 
-export function DocumentGridSkeleton({ count = 8 }: { count?: number }) {
+export function DocumentGridSkeleton({
+   count = 8,
+   className = 'grid-cols-4 gap-3',
+}: {
+   count?: number;
+   className?: string;
+}) {
    return (
-      <div role="status" className="grid grid-cols-4 gap-3">
+      <div role="status" className={`grid ${className}`}>
          <span className="sr-only">Loading documents</span>
          {Array.from({ length: count }, (_, i) => (
             <div
@@ -182,6 +188,23 @@ export function CollectionListSkeleton({ count = 3 }: { count?: number }) {
                <div className="w-74 shrink-0 bg-muted-foreground/15" />
             </div>
          ))}
+      </div>
+   );
+}
+
+export function CollectionDetailsSkeleton() {
+   return (
+      <div className="mb-6 mt-2 max-w-full px-20 pt-3 pb-12">
+         <div aria-hidden="true" className="motion-safe:animate-pulse">
+            <div className={`${block} h-7 w-72`} />
+
+            <div className="my-4 flex justify-between gap-3">
+               <div className={`${block} h-9 w-72`} />
+               <div className={`${block} h-9 w-40`} />
+            </div>
+         </div>
+
+         <DocumentGridSkeleton count={10} className="grid-cols-5 gap-4" />
       </div>
    );
 }
