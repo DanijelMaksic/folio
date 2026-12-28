@@ -18,6 +18,7 @@ import ColTranscribedFilter from '@/components/collections/ColTranscribedFilter'
 import CategorySidebar from '@/components/categories/CategorySidebar';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 import NoResultsMessage from '@/components/shared/NoResultsMessage';
+import { CollectionListSkeleton } from '@/components/shared/Skeletons';
 
 export type CollectionSort =
    | 'newest'
@@ -240,15 +241,11 @@ export default function Collections() {
          </div>
 
          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
-            {isLoading ? (
-               <div>Loading</div>
-            ) : (
-               <CategorySidebar value={category} onChange={handleSetCategory} />
-            )}
+            <CategorySidebar value={category} onChange={handleSetCategory} />
 
             <div>
                {isLoading ? (
-                  <p>Loading...</p>
+                  <CollectionListSkeleton />
                ) : !collections.length ? (
                   <NoResultsMessage
                      search={search}

@@ -50,6 +50,7 @@ import {
 } from 'lucide-react';
 import NotesAndQuestions from '@/components/documents/NotesAndQuestions';
 import { Button } from '@/components/ui/button';
+import { PageDetailsSkeleton } from '@/components/shared/Skeletons';
 
 const imageLeft = (
    <div className="flex items-center gap-2">
@@ -238,7 +239,15 @@ function PageDetails() {
       return () => window.removeEventListener('keydown', onKey);
    }, [page, pageCount, documentId, navigate]);
 
-   if (isLoading) return <p>Loading...</p>;
+   if (isLoading) {
+      return (
+         <PageDetailsSkeleton
+            focusMode={focusMode}
+            imagePosition={imagePosition}
+         />
+      );
+   }
+
    if (!page) return <p>Page not found</p>;
 
    return (

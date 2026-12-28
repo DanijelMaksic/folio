@@ -1,12 +1,9 @@
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
 import { Page } from '@shared';
 import { Check } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
 function PageCard({ page, documentId }: { page: Page; documentId: string }) {
-   const navigate = useNavigate();
-
    const { detail } = useCloudinaryUrl();
 
    return (

@@ -1,0 +1,187 @@
+const block = 'rounded-md bg-muted-foreground/15';
+
+export function DocumentGridSkeleton({ count = 8 }: { count?: number }) {
+   return (
+      <div role="status" className="grid grid-cols-4 gap-3">
+         <span className="sr-only">Loading documents</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="relative h-86 overflow-hidden rounded-xl bg-muted-foreground/15 motion-safe:animate-pulse"
+            >
+               <div className="absolute inset-x-0 bottom-7 space-y-3 px-5 pb-4">
+                  <div className={`${block} h-3 w-1/2`} />
+                  <div className={`${block} h-5 w-4/5`} />
+               </div>
+               <div className="absolute inset-x-0 bottom-0 h-7 bg-muted-foreground/20" />
+            </div>
+         ))}
+      </div>
+   );
+}
+
+const PILL_WIDTHS = [
+   'w-20',
+   'w-28',
+   'w-16',
+   'w-24',
+   'w-32',
+   'w-20',
+   'w-24',
+   'w-16',
+   'w-28',
+   'w-20',
+];
+
+export function CategorySidebarSkeleton() {
+   return (
+      <aside role="status" className="lg:sticky lg:top-24 lg:self-start">
+         <span className="sr-only">Loading categories</span>
+         <div
+            aria-hidden="true"
+            className="flex flex-wrap gap-x-2 gap-y-4 motion-safe:animate-pulse"
+         >
+            {PILL_WIDTHS.map((width, i) => (
+               <div
+                  key={i}
+                  className={`h-7 rounded-full bg-muted-foreground/15 ${width}`}
+               />
+            ))}
+         </div>
+      </aside>
+   );
+}
+
+const layouts = {
+   left: 'flex-row',
+   right: 'flex-row-reverse',
+   top: 'flex-col',
+   bottom: 'flex-col-reverse',
+};
+
+export function PageDetailsSkeleton({
+   focusMode,
+   imagePosition,
+}: {
+   focusMode: boolean;
+   imagePosition: keyof typeof layouts;
+}) {
+   return (
+      <div
+         role="status"
+         className={
+            focusMode
+               ? 'flex h-full flex-col px-6 pt-3 pb-4'
+               : 'mb-3 max-w-full px-20 py-3'
+         }
+      >
+         <span className="sr-only">Loading page</span>
+
+         <div
+            aria-hidden="true"
+            className="flex min-h-0 flex-1 flex-col motion-safe:animate-pulse"
+         >
+            {!focusMode && (
+               <>
+                  <div className={`${block} mt-2 h-4 w-72`} />
+                  <div className={`${block} my-3 h-7 w-56`} />
+               </>
+            )}
+
+            <div className="mb-3 flex justify-between gap-3">
+               <div className={`${block} h-9 w-96`} />
+               <div className="flex gap-3">
+                  <div className={`${block} h-9 w-50`} />
+                  <div className={`${block} h-9 w-28`} />
+                  <div className={`${block} h-9 w-40`} />
+               </div>
+            </div>
+
+            <div
+               className={`flex gap-4 ${layouts[imagePosition]} ${focusMode ? 'min-h-0 flex-1' : 'h-[70vh]'}`}
+            >
+               <div className={`${block} min-h-0 flex-1`} />
+
+               <div className="min-h-0 flex-1 space-y-3 rounded-md border bg-card p-4">
+                  {['w-full', 'w-11/12', 'w-4/5', 'w-full', 'w-2/3'].map(
+                     (width, i) => (
+                        <div key={i} className={`${block} h-4 ${width}`} />
+                     ),
+                  )}
+               </div>
+            </div>
+         </div>
+      </div>
+   );
+}
+
+export function PageGridSkeleton({ count = 10 }: { count?: number }) {
+   return (
+      <div role="status" className="grid grid-cols-5 gap-3">
+         <span className="sr-only">Loading pages</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted-foreground/15 motion-safe:animate-pulse"
+            >
+               <div className="absolute inset-x-0 bottom-0 flex h-8 items-center bg-muted-foreground/20 px-2">
+                  <div className={`${block} h-3 w-2/3`} />
+               </div>
+            </div>
+         ))}
+      </div>
+   );
+}
+
+export function DocumentDetailsSkeleton() {
+   return (
+      <div className="mb-6 max-w-full px-20 pt-3 pb-12">
+         <div aria-hidden="true" className="motion-safe:animate-pulse">
+            <div className={`${block} my-3 h-7 w-72`} />
+
+            <div className="mb-4 flex justify-between gap-3">
+               <div className={`${block} h-9 w-64`} />
+               <div className="flex gap-3">
+                  <div className={`${block} h-9 w-60`} />
+                  <div className={`${block} h-9 w-36`} />
+                  <div className={`${block} h-9 w-40`} />
+               </div>
+            </div>
+         </div>
+
+         <PageGridSkeleton />
+      </div>
+   );
+}
+
+export function CollectionListSkeleton({ count = 3 }: { count?: number }) {
+   return (
+      <div role="status" className="grid grid-cols-1 gap-4">
+         <span className="sr-only">Loading collections</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="flex h-90 overflow-hidden rounded-xl bg-background shadow-md motion-safe:animate-pulse dark:bg-muted"
+            >
+               <div className="flex min-w-0 flex-1 flex-col justify-between">
+                  <div className="space-y-4 px-8 py-5">
+                     <div className={`${block} h-4 w-64 max-w-full`} />
+                     <div className={`${block} h-8 w-1/2`} />
+                     <div className="space-y-2 pt-2">
+                        <div className={`${block} h-4 w-full`} />
+                        <div className={`${block} h-4 w-11/12`} />
+                        <div className={`${block} h-4 w-2/3`} />
+                     </div>
+                  </div>
+                  <div className="h-11 w-full bg-muted-foreground/15" />
+               </div>
+
+               <div className="w-74 shrink-0 bg-muted-foreground/15" />
+            </div>
+         ))}
+      </div>
+   );
+}

@@ -32,6 +32,7 @@ import {
 import { Button } from '@/components/ui/button';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 import CollectionPicker from '@/components/documents/CollectionPicker';
+import { DocumentDetailsSkeleton } from '@/components/shared/Skeletons';
 
 export type SortType = 'asc' | 'desc';
 const SORTS: SortType[] = ['asc', 'desc'];
@@ -278,10 +279,11 @@ function DocumentPages() {
 
    const hasActiveFilter = status !== 'all-pages' || !!search;
 
-   if (isLoadingDocument) return <p>Loading...</p>;
+   if (isLoadingDocument) return <DocumentDetailsSkeleton />;
+
    if (!document) return <p>Document not found</p>;
 
-   const isReady = document.status === 'ready';
+   const isReady = document.status! === 'ready';
    const showControls =
       isReady && tab === 'pages' && (!!pages.length || hasActiveFilter);
 

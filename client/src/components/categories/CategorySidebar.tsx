@@ -1,3 +1,4 @@
+import { CategorySidebarSkeleton } from '@/components/shared/Skeletons';
 import { trpc } from '@/lib/trpc';
 import { cn } from '@/lib/utils';
 
@@ -12,9 +13,14 @@ const TAG_STYLES = {
 };
 
 export default function CategorySidebar({ value, onChange }: Props) {
-   const { data: categories = [] } = trpc.categories.list.useQuery(undefined, {
-      staleTime: 60_000,
-   });
+   const { data: categories = [], isLoading } = trpc.categories.list.useQuery(
+      undefined,
+      {
+         staleTime: 60_000,
+      },
+   );
+
+   if (isLoading) return <CategorySidebarSkeleton />;
 
    return (
       <aside className="lg:sticky lg:top-24 lg:self-start">
