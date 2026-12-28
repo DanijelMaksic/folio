@@ -61,7 +61,7 @@ function DashboardLayout() {
    ];
 
    return (
-      <div className="flex h-full flex-col lg:flex-row">
+      <div className="flex h-full flex-col lg:flex-row dark:border-t">
          <aside
             aria-label="Dashboard"
             className="ml-18 shrink-0 overflow-y-auto py-8 lg:w-56 lg:border-r lg:pr-4 grid grid-rows-[1fr_auto]"

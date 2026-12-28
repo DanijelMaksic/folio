@@ -25,6 +25,11 @@ import { escapeLike } from '@/lib/search.js';
 import { documentVisibility } from '@/lib/document-visibility.js';
 import { getDocumentProgress } from '@/lib/transcription-progress.js';
 import { getActivity } from '@/lib/activity.js';
+import {
+   needsReviewCountSql,
+   pageCountSql,
+   transcribedCountSql,
+} from '@/lib/document-card-columns.js';
 
 export async function assertCategoryExists(categoryId?: string | null) {
    if (!categoryId) return;
@@ -171,32 +176,6 @@ export const documentsRouter = router({
 
          const term = input.search?.trim();
          const pattern = term ? `%${escapeLike(term)}%` : undefined;
-
-         const pageCountSql = sql<number>`(
-          SELECT COUNT(*) FROM ${pages} WHERE ${pages.documentId} = ${documents.id}
-         )`;
-
-         const transcribedCountSql = sql<number>`(
-          SELECT COUNT(*) FROM ${pages} p
-          WHERE p.document_id = ${documents.id}
-          AND EXISTS (
-          SELECT 1 FROM ${transcriptions} t
-          WHERE t.page_id = p.id AND t.status = 'approved'
-            )
-         )`;
-
-         const needsReviewCountSql = sql<number>`(
-          SELECT COUNT(*) FROM ${pages} p
-          WHERE p.document_id = ${documents.id}
-          AND EXISTS (
-             SELECT 1 FROM ${transcriptions} t
-             WHERE t.page_id = p.id AND t.status = 'submitted'
-             )
-          AND NOT EXISTS (
-             SELECT 1 FROM ${transcriptions} t
-             WHERE t.page_id = p.id AND t.status = 'approved'
-             )
-          )`;
 
          const completionSql = sql`(${transcribedCountSql})::numeric / NULLIF(${pageCountSql}, 0)`;
 

@@ -1,8 +1,4 @@
-import { Link } from 'react-router-dom';
 import type { DashboardOverview } from '@folio/shared';
-import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
-import { Files } from 'lucide-react';
-import { useState } from 'react';
 import { DocumentCard } from '@/components/documents/DocumentCard';
 
 type Props = {
@@ -11,13 +7,9 @@ type Props = {
 };
 
 export function RecentDocuments({ documents, isLoading }: Props) {
-   const { detail } = useCloudinaryUrl();
-
-   const [isUploadOpen, setIsUploadOpen] = useState(false);
-
    if (isLoading) {
       return (
-         <div className="grid grid-cols-4 gap-3">
+         <div className="grid grid-cols-5 gap-3">
             {Array.from({ length: 5 }).map((_, i) => (
                <div
                   key={i}

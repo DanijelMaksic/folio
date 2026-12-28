@@ -4,10 +4,21 @@ import { contributionStatsSchema } from './auth.js';
 export const dashboardDocumentSchema = z.object({
    id: z.string(),
    title: z.string(),
-   status: z.string(),
-   pageCount: z.number().int(),
-   coverImageUrl: z.string().nullable(),
+   description: z.string().nullable(),
+   uploadedBy: z.string(),
+   collectionId: z.string().nullable(),
+   status: z.enum(['processing', 'ready', 'failed']),
+   createdAt: z.string(),
    updatedAt: z.string(),
+   categoryId: z.string().nullable(),
+   categoryName: z.string().nullable(),
+   categorySlug: z.string().nullable(),
+   uploaderName: z.string().nullable(),
+   uploaderUsername: z.string().nullable(),
+   coverImageUrl: z.string().nullable(),
+   pageCount: z.number().int(),
+   approvedCount: z.number().int(),
+   needsReviewCount: z.number().int(),
 });
 
 export const dashboardRejectedSchema = z.object({

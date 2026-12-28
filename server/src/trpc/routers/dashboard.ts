@@ -13,8 +13,11 @@ import {
 import { and, desc, eq, ne, sql } from 'drizzle-orm';
 import { TRPCError } from '@trpc/server';
 import { documentVisibility } from '@/lib/document-visibility.js';
+import { documentCardColumns } from '@/lib/document-card-columns.js';
+import { categories } from '@/db/schema/categories.js';
+import { user } from '@/db/schema/auth.js';
 
-const RECENT_LIMIT = 4;
+const RECENT_LIMIT = 5;
 
 export const dashboardRouter = router({
    getOverview: protectedProcedure
@@ -35,20 +38,11 @@ export const dashboardRouter = router({
                getUserStats(userId),
 
                db
-                  .select({
-                     id: documents.id,
-                     title: documents.title,
-                     status: documents.status,
-                     updatedAt: documents.updatedAt,
-                     pageCount: sql<number>`COUNT(${pages.id})::int`,
-                     coverImageUrl: sql<
-                        string | null
-                     >`(array_agg(${pages.imageUrl} ORDER BY ${pages.pageNumber}))[1]`,
-                  })
+                  .select(documentCardColumns)
                   .from(documents)
-                  .leftJoin(pages, eq(pages.documentId, documents.id))
+                  .leftJoin(user, eq(user.id, documents.uploadedBy))
+                  .leftJoin(categories, eq(categories.id, documents.categoryId))
                   .where(eq(documents.uploadedBy, userId))
-                  .groupBy(documents.id)
                   .orderBy(desc(documents.updatedAt))
                   .limit(RECENT_LIMIT),
 
@@ -121,6 +115,7 @@ export const dashboardRouter = router({
             stats,
             recentDocuments: recentDocs.map((d) => ({
                ...d,
+               createdAt: d.createdAt.toISOString(),
                updatedAt: d.updatedAt.toISOString(),
             })),
             rejectedTranscriptions: rejected.map((r) => ({

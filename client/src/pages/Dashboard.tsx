@@ -120,12 +120,12 @@ export default function Dashboard() {
                      Your recent documents
                   </h2>
 
-                  <Button
-                     variant="outline"
-                     onClick={() => navigate(`/users/${user.username}`)}
+                  <Link
+                     to="/documents?status=in-progress&sort=most-completed"
+                     className="font-semibold text-primary border border-primary rounded-md px-2 py-1 w-fit hover:bg-primary hover:text-primary-foreground transition"
                   >
                      View all
-                  </Button>
+                  </Link>
                </div>
 
                <RecentDocuments
