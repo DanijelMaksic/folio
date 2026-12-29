@@ -11,6 +11,8 @@ import {
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import { VersionsSkeleton } from '@/components/shared/Skeletons';
 
 type RevisionsSort = 'newest' | 'oldest';
 
@@ -48,7 +50,7 @@ function RevisionHistoryTab() {
       },
    );
 
-   const { data: revisions, isLoading } =
+   const { data: revisions, isPending } =
       trpc.transcriptions.getRevisions.useQuery(
          { transcriptionId: transcription?.id ?? '', sort },
          { placeholderData: (prev) => prev, enabled: !!transcription },
@@ -63,6 +65,8 @@ function RevisionHistoryTab() {
          return next;
       });
    };
+
+   const [animateIn] = useState(isPending);
 
    if (!session)
       return (
@@ -129,12 +133,12 @@ function RevisionHistoryTab() {
             )}
          </div>
 
-         {isLoading ? (
-            <p className="text-muted-foreground border dark:border-none rounded-md p-4 ">
-               Loading...
-            </p>
+         {isPending ? (
+            <VersionsSkeleton />
          ) : !revisions?.length ? (
-            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-2 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50">
+            <div
+               className={`text-stone-500 dark:text-stone-500 flex flex-col items-center gap-2 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50 ${animateIn ? 'page-enter' : ''}`}
+            >
                <FileClock
                   size={90}
                   strokeWidth={1.2}
@@ -148,7 +152,7 @@ function RevisionHistoryTab() {
                </div>
             </div>
          ) : (
-            <ul className="space-y-3">
+            <ul className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
                {revisions.map((rev) => (
                   <li
                      key={rev.id}

@@ -11,6 +11,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import TranscriptionText from '@/components/documents/TranscriptionText';
 import { formatDate } from '@/lib/helpers';
+import { VersionsSkeleton } from '@/components/shared/Skeletons';
+import { useState } from 'react';
 
 type VersionSort = 'newest' | 'oldest';
 
@@ -52,10 +54,12 @@ function VersionsTab() {
       { enabled: !!page?.id, placeholderData: (prev) => prev },
    );
 
-   const { data: versions, isLoading } = trpc.versions.listByPage.useQuery(
+   const { data: versions, isPending } = trpc.versions.listByPage.useQuery(
       { pageId: page?.id!, limit: 30, sort },
       { enabled: !!page?.id, placeholderData: (prev) => prev },
    );
+
+   const [animateIn] = useState(isPending);
 
    return (
       <div className="space-y-3 shadow-lg bg-muted rounded-md px-4 py-3 mb-13">
@@ -98,12 +102,12 @@ function VersionsTab() {
             )}
          </div>
 
-         {isLoading ? (
-            <p className="text-muted-foreground border dark:border-none rounded-md p-4 ">
-               Loading...
-            </p>
+         {isPending ? (
+            <VersionsSkeleton />
          ) : !versions?.length ? (
-            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50">
+            <div
+               className={`text-stone-500 dark:text-stone-500 flex flex-col items-center gap-3 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50 ${animateIn ? 'page-enter' : ''}`}
+            >
                <FileText
                   size={90}
                   strokeWidth={1.2}
@@ -118,7 +122,7 @@ function VersionsTab() {
                </div>
             </div>
          ) : (
-            <ul className="space-y-3">
+            <ul className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
                {versions.map((v) => (
                   <li
                      key={v.id}

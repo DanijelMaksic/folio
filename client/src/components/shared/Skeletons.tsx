@@ -289,3 +289,25 @@ export function FeaturedCollectionSkeleton() {
       </div>
    );
 }
+
+export function VersionsSkeleton({ count = 2 }: { count?: number }) {
+   return (
+      <div role="status" className="page-enter space-y-3">
+         <span className="sr-only">Loading versions</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="space-y-3 rounded-md border bg-background/50 p-4 motion-safe:animate-pulse dark:border-none"
+            >
+               <div className={`${block} h-4 w-2/3`} />
+               <div className="space-y-2 pt-1">
+                  <div className={`${block} h-4 w-full`} />
+                  <div className={`${block} h-4 w-11/12`} />
+                  <div className={`${block} h-4 w-3/4`} />
+               </div>
+            </div>
+         ))}
+      </div>
+   );
+}
