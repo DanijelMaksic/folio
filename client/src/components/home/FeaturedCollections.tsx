@@ -1,32 +1,50 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Layers, Library } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Library } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { trpc } from '@/lib/trpc';
 import { useCloudinaryUrl } from '@/hooks/useCloudinaryUrl';
+import { FeaturedCollectionSkeleton } from '@/components/shared/Skeletons';
 
 function FeaturedCollections() {
-   const { data: collections = [], isLoading } =
-      trpc.collections.listFeatured.useQuery();
    const [index, setIndex] = useState(0);
 
-   const totalDocuments = collections.length;
+   const { data: collections = [], isLoading } =
+      trpc.collections.listFeatured.useQuery();
+
+   const totalSlides = collections.length;
    const collection = collections[index] ?? collections[0];
 
    const { detail } = useCloudinaryUrl();
 
+   if (isLoading) {
+      return (
+         <section className="mx-auto w-full max-w-5xl">
+            <h2 className="font-serif text-3xl font-semibold">
+               Featured collections
+            </h2>
+            <FeaturedCollectionSkeleton />
+         </section>
+      );
+   }
+
    if (!collection) return null;
 
-   if (isLoading) return <p>Loading...</p>;
-
-   const { coverImageUrl, creatorName, categoryName, title, description, id } =
-      collection;
+   const {
+      coverImageUrl,
+      creatorName,
+      categoryName,
+      title,
+      description,
+      id,
+      documentCount,
+   } = collection;
 
    const go = (step: number) =>
-      setIndex((i) => (i + step + totalDocuments) % totalDocuments);
+      setIndex((i) => (i + step + totalSlides) % totalSlides);
 
    return (
-      <section aria-labelledby="featured" className="max-w-5xl">
+      <section aria-labelledby="featured" className="mx-auto w-full max-w-5xl">
          <h2 id="featured" className="font-serif text-3xl font-semibold">
             Featured collections
          </h2>
@@ -54,10 +72,8 @@ function FeaturedCollections() {
                      <span>•</span>
 
                      <span>
-                        {totalDocuments}{' '}
-                        {Number(totalDocuments) === 1
-                           ? 'Document'
-                           : 'Documents'}
+                        {documentCount}{' '}
+                        {Number(documentCount) === 1 ? 'Document' : 'Documents'}
                      </span>
                      {categoryName && (
                         <>
@@ -84,13 +100,13 @@ function FeaturedCollections() {
             </div>
          </div>
 
-         {totalDocuments > 1 && (
+         {totalSlides > 1 && (
             <div className="mt-4 flex items-center justify-end gap-3">
                <span
                   aria-live="polite"
                   className="text-[1rem] text-muted-foreground mr-3"
                >
-                  {(index % totalDocuments) + 1} / {totalDocuments}
+                  {(index % totalSlides) + 1} / {totalSlides}
                </span>
                <Button
                   variant="outline"

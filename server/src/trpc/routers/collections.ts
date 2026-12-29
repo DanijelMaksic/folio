@@ -280,6 +280,9 @@ export const collectionsRouter = router({
             createdAt: collections.createdAt,
             categoryName: categories.name,
             categorySlug: categories.slug,
+            documentCount: sql<number>`(
+                           SELECT COUNT(*) FROM documents d WHERE d.collection_id = collections.id
+                           )`.mapWith(Number),
             coverImageUrl: sql<string | null>`(
                SELECT dp.image_url FROM document_pages dp
                INNER JOIN documents d ON d.id = dp.document_id

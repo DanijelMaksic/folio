@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { trpc } from '@/lib/trpc';
 import { useNavigate } from 'react-router-dom';
 import { useSession } from '@/lib/auth-client';
 import { Link } from 'react-router-dom';
@@ -18,6 +17,7 @@ interface QueueItemProps {
    status: 'draft' | 'submitted' | 'approved' | 'rejected';
    documentId: string;
    pageNumber: number;
+   pageTitle: string;
    pageId: string;
    documentTitle: string;
    contributorUsername: string;
@@ -27,10 +27,6 @@ interface QueueItemProps {
 function QueueItem({ item }: { item: QueueItemProps }) {
    const navigate = useNavigate();
    const { data: session } = useSession();
-
-   const { data: page } = trpc.pages.getById.useQuery({
-      pageId: item.pageId,
-   });
 
    const isOwn = session?.user.id === item.userId;
 
@@ -51,9 +47,9 @@ function QueueItem({ item }: { item: QueueItemProps }) {
                   to={`/documents/${item.documentId}/pages/${item.pageNumber}`}
                   className="hover:text-primary hover:underline underline-offset-4 transition"
                >
-                  {page?.title.length! > 40
-                     ? `${page?.title.slice(0, 40)}...`
-                     : page?.title}
+                  {item.pageTitle.length! > 40
+                     ? `${item.pageTitle.slice(0, 40)}...`
+                     : item.pageTitle}
                </Link>
             </CardTitle>
          </CardHeader>

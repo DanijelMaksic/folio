@@ -208,3 +208,35 @@ export function CollectionDetailsSkeleton() {
       </div>
    );
 }
+
+export function FeaturedCollectionSkeleton() {
+   return (
+      <div role="status">
+         <span className="sr-only">Loading featured collections</span>
+
+         <div aria-hidden="true" className="motion-safe:animate-pulse">
+            <div className="mt-8 grid h-106 grid-cols-[minmax(0,1fr)_minmax(0,2fr)] overflow-hidden rounded-lg bg-card shadow-sm">
+               <div className="bg-muted-foreground/15" />
+               <div className="flex flex-col justify-between px-8 py-9">
+                  <div className="space-y-4">
+                     <div className={`${block} h-4 w-64 max-w-full`} />
+                     <div className={`${block} h-7 w-1/2`} />
+                     <div className="space-y-2 pt-2">
+                        <div className={`${block} h-4 w-full`} />
+                        <div className={`${block} h-4 w-11/12`} />
+                        <div className={`${block} h-4 w-full`} />
+                        <div className={`${block} h-4 w-2/3`} />
+                     </div>
+                  </div>
+                  <div className={`${block} h-12 w-40`} />
+               </div>
+            </div>
+
+            <div className="mt-4 flex justify-end gap-3">
+               <div className={`${block} size-9`} />
+               <div className={`${block} size-9`} />
+            </div>
+         </div>
+      </div>
+   );
+}
