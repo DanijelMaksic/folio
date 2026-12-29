@@ -8,6 +8,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility page-enter {
+   @apply duration-300 motion-safe:animate-in motion-safe:fade-in;
+}
+
 @theme inline {
    --color-background: var(--background);
    --color-foreground: var(--foreground);

@@ -86,10 +86,12 @@ function DemoteStaffTab() {
       });
    };
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) return <UserListSkeleton />;
 
    return (
-      <section className="space-y-3">
+      <section className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
          <div className="flex items-center justify-between gap-3">
             <SectionHeading title="Editors and admins" count={staff?.length} />
 

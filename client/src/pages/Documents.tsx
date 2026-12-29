@@ -94,6 +94,8 @@ export default function Documents() {
       },
    );
 
+   const [animateIn] = useState(isLoading);
+
    const handlePageChange = (newPage: number) => {
       setSearchParams((prev) => {
          const next = new URLSearchParams(prev);
@@ -259,7 +261,7 @@ export default function Documents() {
                      isProgressSort={isProgressSort}
                   />
                ) : (
-                  <div className="mb-12">
+                  <div className={`mb-12 ${animateIn ? 'page-enter' : ''}`}>
                      <div className="grid grid-cols-4 gap-3 transition-opacity duration-150">
                         {documents.map((document) => (
                            <DocumentCard

@@ -6,7 +6,6 @@ import {
    LogOut,
    Settings,
    Tag,
-   UsersRound,
 } from 'lucide-react';
 import { signOut, useSession } from '@/lib/auth-client';
 import { isEditor } from '@shared';

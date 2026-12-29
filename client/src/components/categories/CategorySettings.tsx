@@ -73,10 +73,12 @@ export default function CategorySettings() {
       onError: (e) => setError(e.message),
    });
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) return <CategoriesSkeleton />;
 
    return (
-      <div className="space-y-8">
+      <div className={`space-y-8 ${animateIn ? 'page-enter' : ''}`}>
          <h1 className="text-2xl font-semibold">Category settings</h1>
 
          {isEditor(user?.globalRole) ? (

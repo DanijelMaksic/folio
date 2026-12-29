@@ -8,6 +8,8 @@ import ListControls from '@/components/users/ListControls';
 import NoTranscriptions from '@/components/shared/NoTranscriptions';
 import NoSearchResults from '@/components/shared/NoSearchResults';
 import { SearchX } from 'lucide-react';
+import { TextListSkeleton } from '@/components/shared/Skeletons';
+import { useState } from 'react';
 
 const SORTS = ['newest', 'oldest'] as const;
 
@@ -39,6 +41,8 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
       { enabled: !!userId, placeholderData: (prev) => prev },
    );
 
+   const [animateIn] = useState(isLoading);
+
    return (
       <>
          <div className="flex items-center justify-between gap-3">
@@ -58,9 +62,11 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
          </div>
 
          {isLoading ? (
-            <p>Loading...</p>
+            <TextListSkeleton />
          ) : !data?.versions.length ? (
-            <div className="text-muted-foreground mt-10">
+            <div
+               className={`text-muted-foreground mt-10 ${animateIn ? 'page-enter' : ''}`}
+            >
                {search ? (
                   <NoSearchResults>
                      {' '}

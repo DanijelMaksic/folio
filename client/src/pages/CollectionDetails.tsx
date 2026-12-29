@@ -257,6 +257,8 @@ function CollectionDetails() {
    const isProgressSort =
       sort === 'most-completed' || sort === 'least-completed';
 
+   const [animateIn] = useState(isLoadingCollection);
+
    if (isLoadingCollection) return <CollectionDetailsSkeleton />;
 
    if (!collection) return <p>Collection not found</p>;
@@ -266,7 +268,9 @@ function CollectionDetails() {
       hasActiveFilter;
 
    return (
-      <div className="max-w-full pt-3 pb-12 px-20 mb-6 mt-2">
+      <div
+         className={`max-w-full pt-3 pb-12 px-20 mb-6 mt-2 ${animateIn ? 'page-enter' : ''}`}
+      >
          <h1 className="text-2xl font-semibold">{collection.title}</h1>
 
          {collectionId && (

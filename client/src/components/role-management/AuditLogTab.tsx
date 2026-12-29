@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/tooltip';
 import SectionHeading from '@/components/shared/SectionHeading';
 import { AuditSkeleton } from '@/components/dashboard/DashboardSkeletons';
+import { useState } from 'react';
 
 type RoleChangesSort = 'newest' | 'oldest';
 
@@ -111,10 +112,12 @@ function AuditLogTab() {
       });
    };
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) return <AuditSkeleton />;
 
    return (
-      <>
+      <div className={`${animateIn ? 'page-enter' : ''}`}>
          <div className="flex items-center justify-between gap-3">
             <SectionHeading
                title="Role changes"
@@ -233,7 +236,7 @@ function AuditLogTab() {
                )}
             </>
          )}
-      </>
+      </div>
    );
 }
 

@@ -10,7 +10,7 @@ function Pulse({
    children: React.ReactNode;
 }) {
    return (
-      <div role="status">
+      <div role="status" className="page-enter">
          <span className="sr-only">Loading</span>
          <div
             aria-hidden="true"
@@ -59,19 +59,32 @@ export function OverviewSkeleton() {
 
 export function QueueSkeleton() {
    return (
-      <Pulse className="flex flex-col gap-4">
-         {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className={`${surface} space-y-4 p-4`}>
-               <div className={`${block} h-5 w-1/2`} />
-               <div className="flex items-end justify-between">
-                  <div className="space-y-2">
-                     <div className={`${block} h-4 w-40`} />
-                     <div className={`${block} h-4 w-32`} />
-                  </div>
-                  <div className={`${block} h-9 w-20`} />
-               </div>
+      <Pulse className="space-y-6">
+         <div className="flex items-center justify-between gap-3">
+            <div className={`${block} h-8 w-44`} />
+            <div className="flex items-center gap-2.5">
+               <div className={`${block} size-5`} />
+               <div className={`${block} h-9 w-24`} />
             </div>
-         ))}
+         </div>
+
+         <div className="flex flex-col gap-4">
+            {Array.from({ length: 3 }, (_, i) => (
+               <div
+                  key={i}
+                  className="space-y-4 rounded-xl border bg-background p-4 dark:border-none dark:bg-muted"
+               >
+                  <div className={`${block} h-6 w-1/2`} />
+                  <div className="flex items-center justify-between">
+                     <div className="space-y-2">
+                        <div className={`${block} h-4 w-44`} />
+                        <div className={`${block} h-4 w-36`} />
+                     </div>
+                     <div className={`${block} h-9 w-20`} />
+                  </div>
+               </div>
+            ))}
+         </div>
       </Pulse>
    );
 }

@@ -3,24 +3,70 @@ const block = 'rounded-md bg-muted-foreground/15';
 export function DocumentGridSkeleton({
    count = 8,
    className = 'grid-cols-4 gap-3',
+   cardHeight = 'h-86',
 }: {
    count?: number;
    className?: string;
+   cardHeight?: string;
 }) {
    return (
-      <div role="status" className={`grid ${className}`}>
+      <div role="status" className={`page-enter grid ${className}`}>
          <span className="sr-only">Loading documents</span>
          {Array.from({ length: count }, (_, i) => (
             <div
                key={i}
                aria-hidden="true"
-               className="relative h-86 overflow-hidden rounded-xl bg-muted-foreground/15 motion-safe:animate-pulse"
+               className={`relative overflow-hidden rounded-xl bg-muted-foreground/15 motion-safe:animate-pulse ${cardHeight}`}
             >
                <div className="absolute inset-x-0 bottom-7 space-y-3 px-5 pb-4">
                   <div className={`${block} h-3 w-1/2`} />
                   <div className={`${block} h-5 w-4/5`} />
                </div>
                <div className="absolute inset-x-0 bottom-0 h-7 bg-muted-foreground/20" />
+            </div>
+         ))}
+      </div>
+   );
+}
+
+export function UserPageSkeleton() {
+   return (
+      <div className="page-enter mx-auto mb-12 max-w-4xl p-6">
+         <div aria-hidden="true" className="motion-safe:animate-pulse">
+            <div className="mb-8 flex items-center gap-5">
+               <div className={`${block} size-24 rounded-full`} />
+               <div className="space-y-2">
+                  <div className={`${block} h-7 w-48`} />
+                  <div className={`${block} h-4 w-28`} />
+                  <div className={`${block} h-4 w-72`} />
+               </div>
+            </div>
+            <div className={`${block} h-9 w-full max-w-lg`} />
+         </div>
+
+         <div className="mt-4">
+            <DocumentGridSkeleton
+               className="grid-cols-4 gap-4"
+               cardHeight="h-70"
+            />
+         </div>
+      </div>
+   );
+}
+
+export function TextListSkeleton({ count = 3 }: { count?: number }) {
+   return (
+      <div role="status" className="page-enter flex flex-col gap-3">
+         <span className="sr-only">Loading</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="space-y-3 rounded-md border bg-muted px-6 py-4 motion-safe:animate-pulse"
+            >
+               <div className={`${block} h-4 w-1/2`} />
+               <div className={`${block} h-4 w-full`} />
+               <div className={`${block} h-4 w-2/3`} />
             </div>
          ))}
       </div>
@@ -42,7 +88,10 @@ const PILL_WIDTHS = [
 
 export function CategorySidebarSkeleton() {
    return (
-      <aside role="status" className="lg:sticky lg:top-24 lg:self-start">
+      <aside
+         role="status"
+         className="lg:sticky lg:top-24 lg:self-start page-enter"
+      >
          <span className="sr-only">Loading categories</span>
          <div
             aria-hidden="true"
@@ -78,8 +127,8 @@ export function PageDetailsSkeleton({
          role="status"
          className={
             focusMode
-               ? 'flex h-full flex-col px-6 pt-3 pb-4'
-               : 'mb-3 max-w-full px-20 py-3'
+               ? 'flex h-full flex-col px-6 pt-3 pb-4 page-enter'
+               : 'mb-3 max-w-full px-20 py-3 page-enter'
          }
       >
          <span className="sr-only">Loading page</span>
@@ -124,7 +173,7 @@ export function PageDetailsSkeleton({
 
 export function PageGridSkeleton({ count = 10 }: { count?: number }) {
    return (
-      <div role="status" className="grid grid-cols-5 gap-3">
+      <div role="status" className="grid grid-cols-5 gap-3 page-enter">
          <span className="sr-only">Loading pages</span>
          {Array.from({ length: count }, (_, i) => (
             <div
@@ -143,7 +192,7 @@ export function PageGridSkeleton({ count = 10 }: { count?: number }) {
 
 export function DocumentDetailsSkeleton() {
    return (
-      <div className="mb-6 max-w-full px-20 pt-3 pb-12">
+      <div className="mb-6 max-w-full px-20 pt-3 pb-12 page-enter">
          <div aria-hidden="true" className="motion-safe:animate-pulse">
             <div className={`${block} my-3 h-7 w-72`} />
 
@@ -164,7 +213,7 @@ export function DocumentDetailsSkeleton() {
 
 export function CollectionListSkeleton({ count = 3 }: { count?: number }) {
    return (
-      <div role="status" className="grid grid-cols-1 gap-4">
+      <div role="status" className="grid grid-cols-1 gap-4 page-enter">
          <span className="sr-only">Loading collections</span>
          {Array.from({ length: count }, (_, i) => (
             <div
@@ -194,7 +243,7 @@ export function CollectionListSkeleton({ count = 3 }: { count?: number }) {
 
 export function CollectionDetailsSkeleton() {
    return (
-      <div className="mb-6 mt-2 max-w-full px-20 pt-3 pb-12">
+      <div className="mb-6 mt-2 max-w-full px-20 pt-3 pb-12 page-enter">
          <div aria-hidden="true" className="motion-safe:animate-pulse">
             <div className={`${block} h-7 w-72`} />
 
@@ -211,7 +260,7 @@ export function CollectionDetailsSkeleton() {
 
 export function FeaturedCollectionSkeleton() {
    return (
-      <div role="status">
+      <div role="status" className="page-enter">
          <span className="sr-only">Loading featured collections</span>
 
          <div aria-hidden="true" className="motion-safe:animate-pulse">

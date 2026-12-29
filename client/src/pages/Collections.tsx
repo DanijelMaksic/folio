@@ -157,6 +157,8 @@ export default function Collections() {
       },
    );
 
+   const [animateIn] = useState(isLoading);
+
    const handleClearAll = () => {
       setInputValue('');
       setSearchParams(
@@ -258,22 +260,24 @@ export default function Collections() {
                      isProgressSort={isProgressSort}
                   />
                ) : (
-                  <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">
-                     {collections.map((collection) => (
-                        <CollectionCard
-                           collection={collection}
-                           key={collection.id}
-                        />
-                     ))}
-                  </div>
-               )}
+                  <div className={`${animateIn ? 'page-enter' : ''}`}>
+                     <div className="grid grid-cols-1 gap-4 transition-opacity duration-150">
+                        {collections.map((collection) => (
+                           <CollectionCard
+                              collection={collection}
+                              key={collection.id}
+                           />
+                        ))}
+                     </div>
 
-               {!collections.length ? null : (
-                  <AppPagination
-                     currentPage={page}
-                     totalPages={totalPages}
-                     onPageChange={handlePageChange}
-                  />
+                     {!collections.length ? null : (
+                        <AppPagination
+                           currentPage={page}
+                           totalPages={totalPages}
+                           onPageChange={handlePageChange}
+                        />
+                     )}
+                  </div>
                )}
             </div>
          </div>

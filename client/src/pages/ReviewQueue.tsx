@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { QueueSkeleton } from '@/components/dashboard/DashboardSkeletons';
+import { useState } from 'react';
 
 export type ItemSort = 'newest' | 'oldest';
 
@@ -43,8 +44,12 @@ export default function ReviewQueue() {
    );
    const isEmpty = !queue?.length;
 
+   const [animateIn] = useState(isLoading);
+
+   if (isLoading) return <QueueSkeleton />;
+
    return (
-      <div className="space-y-6">
+      <div className={`space-y-6 ${animateIn ? 'page-enter' : ''}`}>
          <div className="flex items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">Review queue</h1>
 
@@ -82,9 +87,7 @@ export default function ReviewQueue() {
             )}
          </div>
 
-         {isLoading ? (
-            <QueueSkeleton />
-         ) : isEmpty ? (
+         {isEmpty ? (
             <div className="flex flex-col items-center gap-1 py-10 text-center text-stone-500">
                <ClipboardCheck
                   size={90}

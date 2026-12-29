@@ -7,6 +7,8 @@ import UserDocumentsTab from '@/components/users/UserDocumentsTab';
 import UserCollectionsTab from '@/components/users/UserCollectionsTab';
 import UserNotesTab from '@/components/users/UserNotesTab';
 import UserTranscriptionsTab from '@/components/users/UserTranscriptionsTab';
+import { UserPageSkeleton } from '@/components/shared/Skeletons';
+import { useState } from 'react';
 
 const TABS = ['documents', 'transcriptions', 'collections', 'notes'] as const;
 
@@ -27,13 +29,17 @@ function UserPage() {
       { enabled: !!username },
    );
 
-   if (isLoading) return <p>Loading...</p>;
+   const [animateIn] = useState(isLoading);
+
+   if (isLoading) return <UserPageSkeleton />;
    if (error?.data?.code === 'NOT_FOUND' || !profile) return <PageNotFound />;
 
    const isMe = session?.user.id === profile.id;
 
    return (
-      <div className="max-w-4xl mx-auto p-6 mb-12">
+      <div
+         className={`max-w-4xl mx-auto p-6 mb-12 ${animateIn ? 'page-enter' : ''}`}
+      >
          <div className="flex items-center gap-5 mb-8">
             {profile.image ? (
                <img

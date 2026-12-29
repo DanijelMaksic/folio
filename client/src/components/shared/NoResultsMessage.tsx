@@ -26,7 +26,7 @@ function NoResultsMessage({
    isProgressSort,
 }: Props) {
    return (
-      <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium">
+      <div className="text-[1rem] text-muted-foreground dark:text-stone-500 font-medium page-enter">
          {search && category !== '' && status !== `all-${type}` ? (
             <div className="flex flex-col items-center mt-25 gap-2">
                <SearchX

@@ -23,6 +23,8 @@ function Settings() {
       });
    }, []);
 
+   const [animateIn] = useState(isPending);
+
    if (!session) return <Navigate to="/sign-in" replace />;
 
    if (isPending) return <SettingsSkeleton />;
@@ -32,7 +34,7 @@ function Settings() {
    const memberSince = dateFormatter.format(new Date(user.createdAt));
 
    return (
-      <>
+      <div className={`${animateIn ? 'page-enter' : ''}`}>
          <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-6">
                <ProfileAvatar image={user.image} displayName={displayName} />
@@ -78,7 +80,7 @@ function Settings() {
             username={user.username ?? ''}
             hasPassword={hasPassword}
          />
-      </>
+      </div>
    );
 }
 

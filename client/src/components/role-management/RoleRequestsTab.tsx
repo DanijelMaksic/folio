@@ -87,6 +87,8 @@ function RoleRequestsTab() {
 
    const busy = approve.isPending || reject.isPending;
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) return <RequestsSkeleton />;
 
    if (isError || !data) {
@@ -99,7 +101,7 @@ function RoleRequestsTab() {
    const approving = data.find((a) => a.id === approveId);
 
    return (
-      <>
+      <div className={`${animateIn ? 'page-enter' : ''}`}>
          {listError && (
             <p role="alert" className="text-sm text-error">
                {listError}
@@ -272,7 +274,7 @@ function RoleRequestsTab() {
                applicant={approving?.name!}
             />
          )}
-      </>
+      </div>
    );
 }
 

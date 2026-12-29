@@ -279,6 +279,8 @@ function DocumentPages() {
 
    const hasActiveFilter = status !== 'all-pages' || !!search;
 
+   const [animateIn] = useState(isLoadingDocument);
+
    if (isLoadingDocument) return <DocumentDetailsSkeleton />;
 
    if (!document) return <p>Document not found</p>;
@@ -288,7 +290,9 @@ function DocumentPages() {
       isReady && tab === 'pages' && (!!pages.length || hasActiveFilter);
 
    return (
-      <div className="max-w-full mx-auto pt-3 pb-12 px-20 mb-6">
+      <div
+         className={`max-w-full mx-auto pt-3 pb-12 px-20 mb-6 ${animateIn ? 'page-enter' : ''}`}
+      >
          {collection && isReady && (
             <div className="mt-2">
                <Breadcrumb>

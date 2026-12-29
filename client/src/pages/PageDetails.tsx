@@ -239,6 +239,8 @@ function PageDetails() {
       return () => window.removeEventListener('keydown', onKey);
    }, [page, pageCount, documentId, navigate]);
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) {
       return (
          <PageDetailsSkeleton
@@ -252,11 +254,13 @@ function PageDetails() {
 
    return (
       <div
-         className={
-            focusMode
-               ? 'flex h-full flex-col px-6 pt-3 pb-4'
-               : 'max-w-full mx-auto py-3 px-20 mb-3'
-         }
+         className={`
+            ${animateIn ? 'page-enter' : ''}
+            ${
+               focusMode
+                  ? 'flex h-full flex-col px-6 pt-3 pb-4'
+                  : 'max-w-full mx-auto py-3 px-20 mb-3'
+            }`}
       >
          {!focusMode && (
             <>

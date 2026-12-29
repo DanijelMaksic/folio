@@ -11,14 +11,17 @@ import { SuggestionNotifications } from '@/components/dashboard/CategorySuggesti
 import { isEditor } from '@shared';
 import { ContinueTranscribing } from '@/components/dashboard/ContinueTranscribing';
 import { OverviewSkeleton } from '@/components/dashboard/DashboardSkeletons';
+import { useState } from 'react';
 
 export default function Dashboard() {
-   const { data: session, isPending } = useSession();
+   const { data: session } = useSession();
    const user = session?.user;
 
    const overview = trpc.dashboard.getOverview.useQuery(undefined, {
       enabled: !!user,
    });
+
+   const [animateIn] = useState(overview.isLoading);
 
    if (!user) return <Navigate to="/sign-in" replace />;
 
@@ -55,7 +58,7 @@ export default function Dashboard() {
    );
 
    return (
-      <div className="space-y-10">
+      <div className={`space-y-10 ${animateIn ? 'page-enter' : ''}`}>
          <header className="flex flex-col gap-1 mb-8">
             <h1 className="text-3xl font-semibold">
                Welcome back, {user.name || 'there'}

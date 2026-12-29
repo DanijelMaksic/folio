@@ -35,10 +35,12 @@ function PromoteAdmins() {
       setSelected(null);
    }
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) return <UserListSkeleton />;
 
    return (
-      <section className="space-y-3">
+      <section className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
          <SectionHeading
             title="Promote editors to admin role"
             count={editors?.length}

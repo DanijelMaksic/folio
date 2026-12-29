@@ -8,6 +8,7 @@ import { SearchX } from 'lucide-react';
 import NoSearchResults from '@/components/shared/NoSearchResults';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 import { useState } from 'react';
+import { CollectionListSkeleton } from '@/components/shared/Skeletons';
 
 const SORTS = [
    'newest',
@@ -45,6 +46,8 @@ function UserCollectionsTab({
 
    const collections = data?.collections ?? [];
 
+   const [animateIn] = useState(isLoading);
+
    return (
       <>
          <div className="flex items-center justify-between gap-3">
@@ -64,9 +67,11 @@ function UserCollectionsTab({
          </div>
 
          {isLoading ? (
-            <p>Loading...</p>
+            <CollectionListSkeleton />
          ) : !collections.length ? (
-            <div className="text-muted-foreground mt-10">
+            <div
+               className={`text-muted-foreground mt-10 ${animateIn ? 'page-enter' : ''}`}
+            >
                {search ? (
                   <NoSearchResults>
                      <SearchX

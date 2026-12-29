@@ -1,6 +1,7 @@
 import { CategorySidebarSkeleton } from '@/components/shared/Skeletons';
 import { trpc } from '@/lib/trpc';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 type Props = {
    value: string; // slug, '' = all
@@ -20,10 +21,14 @@ export default function CategorySidebar({ value, onChange }: Props) {
       },
    );
 
+   const [animateIn] = useState(isLoading);
+
    if (isLoading) return <CategorySidebarSkeleton />;
 
    return (
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+      <aside
+         className={`lg:sticky lg:top-24 lg:self-start ${animateIn ? 'page-enter' : ''}`}
+      >
          <div className="flex flex-wrap gap-x-2 gap-y-4">
             {categories.map((c) => (
                <button

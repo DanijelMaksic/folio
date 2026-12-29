@@ -8,6 +8,7 @@ import NoSearchResults from '@/components/shared/NoSearchResults';
 import { SearchX } from 'lucide-react';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
 import { useState } from 'react';
+import { DocumentGridSkeleton } from '@/components/shared/Skeletons';
 
 type DocumentSort =
    | 'newest'
@@ -47,6 +48,8 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
 
    const documents = data?.documents ?? [];
 
+   const [animateIn] = useState(isLoading);
+
    return (
       <>
          <div className="flex items-center justify-between gap-3">
@@ -66,9 +69,12 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
          </div>
 
          {isLoading ? (
-            <p>Loading...</p>
+            <DocumentGridSkeleton
+               className="grid-cols-4 gap-4"
+               cardHeight="h-70"
+            />
          ) : !documents.length ? (
-            <div className="mt-10">
+            <div className={`mt-10 ${animateIn ? 'page-enter' : ''}`}>
                {search ? (
                   <NoSearchResults>
                      <SearchX

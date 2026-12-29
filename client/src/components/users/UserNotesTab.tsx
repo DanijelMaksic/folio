@@ -7,6 +7,8 @@ import NoNotes from '@/components/shared/NoNotes';
 import { MessageSquareText, SearchX } from 'lucide-react';
 import NoSearchResults from '@/components/shared/NoSearchResults';
 import UserNote from '@/components/users/UserNote';
+import { TextListSkeleton } from '@/components/shared/Skeletons';
+import { useState } from 'react';
 
 const SORTS = ['newest', 'oldest'] as const;
 
@@ -28,6 +30,8 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
 
    const notes = data?.notes ?? [];
 
+   const [animateIn] = useState(isLoading);
+
    return (
       <>
          <div className="flex items-center justify-between gap-3">
@@ -46,9 +50,11 @@ function UserNotesTab({ userId, isMe }: { userId: string; isMe: boolean }) {
          </div>
 
          {isLoading ? (
-            <p>Loading...</p>
+            <TextListSkeleton />
          ) : !notes.length ? (
-            <div className="text-muted-foreground mt-10">
+            <div
+               className={`text-muted-foreground mt-10 ${animateIn ? 'page-enter' : ''}`}
+            >
                {search ? (
                   <NoSearchResults>
                      <SearchX
