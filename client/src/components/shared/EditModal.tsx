@@ -15,6 +15,8 @@ import { zodResolver } from '@/lib/zod-resolver';
 import { useState } from 'react';
 import CategorySelect from '@/components/categories/CategorySelect';
 import SuggestCategoryTooltip from '@/components/shared/SuggestCategoryTooltip';
+import { useSession } from '@/lib/auth-client';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface EditModalProps {
    heading: string;
@@ -23,10 +25,15 @@ interface EditModalProps {
    isPending: boolean;
    serverError?: string;
    hasDescription: boolean;
-   onEdit: (values: EditFormInput, categoryId: string | null) => void;
+   onEdit: (
+      values: EditFormInput,
+      categoryId: string | null,
+      isFeatured: boolean | null,
+   ) => void;
    onClose: () => void;
    hasCategory?: boolean;
    initialCategoryId?: string | null;
+   featuredAt?: string | null;
 }
 
 function EditModal({
@@ -40,6 +47,7 @@ function EditModal({
    hasDescription,
    hasCategory,
    initialCategoryId,
+   featuredAt,
 }: EditModalProps) {
    const {
       register,
@@ -55,6 +63,13 @@ function EditModal({
       },
    });
 
+   const { data: session } = useSession();
+   const user = session?.user;
+   const isAdmin = user?.globalRole === 'admin';
+
+   console.log(featuredAt);
+
+   const [isFeatured, setIsFeatured] = useState(!!featuredAt);
    const [categoryId, setCategoryId] = useState(initialCategoryId ?? '');
 
    const titleLength = watch('title')?.length ?? 0;
@@ -75,7 +90,9 @@ function EditModal({
             </DialogHeader>
 
             <form
-               onSubmit={handleSubmit((v) => onEdit(v, categoryId || null))}
+               onSubmit={handleSubmit((v) =>
+                  onEdit(v, categoryId || null, isFeatured),
+               )}
                className={`space-y-4 ${isPending ? 'pointer-events-none opacity-65' : ''}`}
                noValidate
             >
@@ -134,6 +151,22 @@ function EditModal({
                         value={categoryId}
                         onChange={setCategoryId}
                      />
+                  </div>
+               )}
+
+               {isAdmin && (
+                  <div className="py-2">
+                     <div className="flex items-center gap-2">
+                        <Checkbox
+                           onCheckedChange={() => setIsFeatured(!isFeatured)}
+                           className="border-border"
+                           id="edit-feature-field"
+                           checked={isFeatured}
+                        />
+                        <Label htmlFor="edit-feature-field">
+                           Feature this collection on home page
+                        </Label>
+                     </div>
                   </div>
                )}
 

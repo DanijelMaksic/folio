@@ -237,6 +237,7 @@ export const collectionsRouter = router({
                title: collections.title,
                description: collections.description,
                createdBy: collections.createdBy,
+               featuredAt: collections.featuredAt,
                categoryId: collections.categoryId,
                creatorName: user.name,
                creatorUsername: user.username,
@@ -360,7 +361,15 @@ export const collectionsRouter = router({
          }
          await assertCategoryExists(input.categoryId);
 
-         const { id, ...fields } = input;
+         const { id, isFeatured } = input;
+
+         let featuredAt;
+
+         if (isFeatured) {
+            featuredAt = new Date();
+         } else {
+            featuredAt = null;
+         }
 
          const [existing] = await db
             .select({ createdBy: collections.createdBy })
@@ -379,7 +388,12 @@ export const collectionsRouter = router({
 
          const [updated] = await db
             .update(collections)
-            .set(fields)
+            .set({
+               title: input.title,
+               description: input.description,
+               categoryId: input.categoryId,
+               featuredAt: featuredAt,
+            })
             .where(eq(collections.id, id))
             .returning();
 

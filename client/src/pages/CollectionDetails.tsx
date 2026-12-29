@@ -358,17 +358,19 @@ function CollectionDetails() {
                isPending={editCollection.isPending}
                hasCategory
                initialCategoryId={collection.categoryId}
-               onEdit={(values, categoryId) =>
+               onEdit={(values, categoryId, isFeatured) =>
                   editCollection.mutate({
                      id: collectionId!,
                      ...values,
                      categoryId,
+                     isFeatured,
                   })
                }
                initialTitle={collection.title}
                initialDescription={collection.description ?? ''}
                serverError={serverError}
                hasDescription={true}
+               featuredAt={collection.featuredAt}
                onClose={() => {
                   setIsEditOpen(false);
                   setServerError('');

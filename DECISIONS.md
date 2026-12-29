@@ -743,6 +743,8 @@ Agile methodology was utilized in building the Folio app. This file keeps track 
 
 - Included 'Continue transcribing' section in `Dashboard.tsx`
 
+- Admins can set any collection to be featured on home page (via edit collection modal)
+
 - **Decisions:**
 
 - Migrated document upload and collection creation from separate route to a modal

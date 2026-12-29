@@ -34,9 +34,11 @@ export const listCollectionsSchema = z.object({
    categorySlug: z.string().optional(),
 });
 
-export const updateCollectionSchema = createCollectionSchema
-   .partial()
-   .extend({ id: z.string(), collectionId: z.string().nullable().optional() });
+export const updateCollectionSchema = createCollectionSchema.partial().extend({
+   id: z.string(),
+   collectionId: z.string().nullable().optional(),
+   isFeatured: z.boolean().nullable().optional(),
+});
 
 export const collectionSchema = z.object({
    id: z.string(),
