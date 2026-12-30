@@ -3,6 +3,10 @@ import { trpc } from '@/lib/trpc';
 import { useState } from 'react';
 import { keepPreviousData } from '@tanstack/react-query';
 import ActivityList from '@/components/shared/ActivityList';
+import {
+   ActivityListSkeleton,
+   StatsSkeleton,
+} from '@/components/shared/Skeletons';
 
 function StatisticsTab({ collectionId }: { collectionId: string }) {
    const {
@@ -16,12 +20,16 @@ function StatisticsTab({ collectionId }: { collectionId: string }) {
 
    const [activityPage, setActivityPage] = useState(1);
 
-   const { data: activity } = trpc.collections.listActivity.useQuery(
-      { id: collectionId, page: activityPage },
-      { placeholderData: keepPreviousData },
-   );
+   const { data: activity, isPending: isActivityPending } =
+      trpc.collections.listActivity.useQuery(
+         { id: collectionId, page: activityPage },
+         { placeholderData: keepPreviousData },
+      );
 
-   if (isPending) return <p className="text-muted-foreground">Loading...</p>;
+   const [animateStats] = useState(isPending);
+   const [animateActivity] = useState(isActivityPending);
+
+   if (isPending) return <StatsSkeleton />;
 
    if (error || !stats)
       return <p className="text-error">Could not load statistics.</p>;
@@ -30,6 +38,7 @@ function StatisticsTab({ collectionId }: { collectionId: string }) {
       <StatsView
          total={stats.totalPages}
          approved={stats.transcribedPages}
+         className={animateStats ? 'page-enter' : undefined}
          needsReview={stats.submittedPages}
          items={[
             {
@@ -58,13 +67,18 @@ function StatisticsTab({ collectionId }: { collectionId: string }) {
             },
          ]}
       >
-         {' '}
-         <ActivityList
-            data={activity}
-            page={activityPage}
-            onPageChange={setActivityPage}
-            showDocumentTitle
-         />
+         {isActivityPending ? (
+            <ActivityListSkeleton />
+         ) : (
+            <div className={animateActivity ? 'page-enter' : undefined}>
+               <ActivityList
+                  data={activity}
+                  page={activityPage}
+                  onPageChange={setActivityPage}
+                  showDocumentTitle
+               />
+            </div>
+         )}
       </StatsView>
    );
 }

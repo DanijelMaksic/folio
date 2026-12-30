@@ -14,6 +14,8 @@ import {
    BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { truncate } from '@/pages/PageDetails';
+import { ReviewPageSkeleton } from '@/components/shared/Skeletons';
+import { useState } from 'react';
 
 function ReviewPage() {
    const { id: documentId, pageNumber } = useParams<{
@@ -39,7 +41,7 @@ function ReviewPage() {
       { enabled: !!document?.collectionId },
    );
 
-   const { data: submittedTranscription } =
+   const { data: submittedTranscription, isLoading: isSubmissionLoading } =
       trpc.transcriptions.getSubmittedByPageAndUser.useQuery(
          {
             pageId: page?.id!,
@@ -51,10 +53,14 @@ function ReviewPage() {
          },
       );
 
-   if (isLoading) return <div>Loading...</div>;
+   const [animateIn] = useState(isLoading);
+
+   if (isLoading || isSubmissionLoading) return <ReviewPageSkeleton />;
 
    return (
-      <div className="max-w-full mx-auto py-6 px-20 space-y-3 mb-12.5">
+      <div
+         className={`max-w-full mx-auto py-6 px-20 space-y-3 mb-12.5 ${animateIn ? 'page-enter' : ''}`}
+      >
          <Breadcrumb>
             <BreadcrumbList>
                {collection && (

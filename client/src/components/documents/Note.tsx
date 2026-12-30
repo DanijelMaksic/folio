@@ -52,7 +52,10 @@ function Note({ note }: { note: NoteData }) {
    const invalidate = () =>
       utils.notes.listByPage.invalidate({ pageId: note.pageId });
 
-   const remove = trpc.notes.delete.useMutation({ onSuccess: invalidate });
+   const remove = trpc.notes.delete.useMutation({
+      onSuccess: invalidate,
+      onError: (err) => setDeleteError(err.message),
+   });
 
    const update = trpc.notes.update.useMutation({
       onSuccess: () => {
@@ -79,6 +82,7 @@ function Note({ note }: { note: NoteData }) {
    }
 
    function handleDelete() {
+      setDeleteError('');
       remove.mutate({ id: note.id });
    }
 
@@ -90,7 +94,7 @@ function Note({ note }: { note: NoteData }) {
                   <img
                      src={avatar}
                      referrerPolicy="no-referrer"
-                     alt={`${session?.user?.name || session?.user.name}'s avatar`}
+                     alt={`${name}'s avatar`}
                      className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 hover:border-primary transition"
                   />
                </Link>
@@ -196,7 +200,7 @@ function Note({ note }: { note: NoteData }) {
                   </div>
                </form>
             ) : (
-               <p className="whitespace-pre-wrap wrap-break-words">
+               <p className="whitespace-pre-wrap wrap-break-word">
                   {note.content}
                </p>
             )}

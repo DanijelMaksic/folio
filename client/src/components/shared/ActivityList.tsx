@@ -45,7 +45,7 @@ function ActivityList({
    showDocumentTitle = false,
 }: ActivityListProps) {
    if (!data) {
-      return <p className="text-sm text-muted-foreground">Loading...</p>;
+      return null;
    }
 
    if (data.totalCount === 0) {

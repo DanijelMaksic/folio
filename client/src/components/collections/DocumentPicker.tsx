@@ -12,6 +12,8 @@ import { DocumentCardMini } from '@/components/documents/DocumentCardMini';
 import ModalPagination from '@/components/shared/ModalPagination';
 import NoDocuments from '@/components/shared/NoDocuments';
 import { SearchX } from 'lucide-react';
+import { DocumentPickerSkeleton } from '@/components/shared/Skeletons';
+import { cn } from '@/lib/utils';
 
 const PAGE_SIZE = 8;
 
@@ -64,6 +66,7 @@ function DocumentPicker({
    // "No documents at all" must not be confused with "no search results"
    const noDocuments = !isLoading && data?.totalCount === 0 && !isSearching;
    const noResults = !isLoading && documents?.length === 0 && isSearching;
+   const [animateIn] = useState(isLoading);
 
    return (
       <Dialog
@@ -93,9 +96,11 @@ function DocumentPicker({
                   />
 
                   {isLoading ? (
-                     <p>Loading...</p>
+                     <DocumentPickerSkeleton />
                   ) : noResults ? (
-                     <div className="flex flex-col items-center text-stone-500 mb-18 mt-8.5">
+                     <div
+                        className={`flex flex-col items-center text-stone-500 mb-18 mt-8.5 ${animateIn ? 'page-enter' : ''}`}
+                     >
                         {' '}
                         <SearchX
                            size={90}
@@ -105,7 +110,12 @@ function DocumentPicker({
                         <span>No results found for your search</span>
                      </div>
                   ) : (
-                     <ul className="grid grid-cols-4 gap-3 overflow-y-auto pr-1 max-h-90">
+                     <ul
+                        className={cn(
+                           'grid grid-cols-4 gap-3 overflow-y-auto pr-1 max-h-90',
+                           animateIn && 'page-enter',
+                        )}
+                     >
                         {documents?.map((document) => (
                            <DocumentCardMini
                               key={document.id}

@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 
 interface StatsViewProps {
@@ -6,6 +7,7 @@ interface StatsViewProps {
    needsReview: number;
    items: { label: string; value: number }[];
    children: ReactNode;
+   className?: string;
 }
 
 function StatsView({
@@ -13,6 +15,7 @@ function StatsView({
    approved,
    needsReview,
    items,
+   className,
    children,
 }: StatsViewProps) {
    const percent = total > 0 ? Math.round((approved / total) * 100) : 0;
@@ -33,7 +36,8 @@ function StatsView({
    ];
 
    return (
-      <div className="grid grid-cols-[1fr_0fr_1fr] gap-10">
+      <div className={cn('grid grid-cols-[1fr_0fr_1fr] gap-10', className)}>
+         {' '}
          <div className="space-y-8">
             <div className="space-y-2">
                <div className="flex justify-between text-lg">
@@ -96,9 +100,7 @@ function StatsView({
                ))}
             </div>
          </div>
-
          <span className="border-l"></span>
-
          <div className="min-w-0 space-y-2">
             <h2 className="font-medium text-lg">Recent activity</h2>
             {children}

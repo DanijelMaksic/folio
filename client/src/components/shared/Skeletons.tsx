@@ -311,3 +311,170 @@ export function VersionsSkeleton({ count = 2 }: { count?: number }) {
       </div>
    );
 }
+
+export function DocumentPickerSkeleton({ count = 8 }: { count?: number }) {
+   return (
+      <div
+         role="status"
+         className="page-enter grid max-h-90 grid-cols-4 gap-3 overflow-hidden pr-1"
+      >
+         <span className="sr-only">Loading documents</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="h-54 overflow-hidden rounded-lg border motion-safe:animate-pulse"
+            >
+               <div className="aspect-10/12 bg-muted-foreground/15" />
+               <div className="space-y-2 p-2">
+                  <div className={`${block} h-3.5 w-4/5`} />
+                  <div className={`${block} h-3 w-1/3`} />
+               </div>
+            </div>
+         ))}
+      </div>
+   );
+}
+
+export function CollectionPickerSkeleton({ count = 2 }: { count?: number }) {
+   return (
+      <div
+         role="status"
+         className="page-enter max-h-100 space-y-4 overflow-hidden pr-1"
+      >
+         <span className="sr-only">Loading collections</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="grid h-50 grid-cols-[2.5fr_1fr] overflow-hidden rounded-xl bg-secondary motion-safe:animate-pulse dark:bg-background/50"
+            >
+               <div className="space-y-3 px-8 py-5">
+                  <div className={`${block} h-4 w-24`} />
+                  <div className={`${block} h-7 w-3/4`} />
+                  <div className="space-y-2 pt-1">
+                     <div className={`${block} h-4 w-full`} />
+                     <div className={`${block} h-4 w-11/12`} />
+                     <div className={`${block} h-4 w-2/3`} />
+                  </div>
+               </div>
+               <div className="bg-muted-foreground/15" />
+            </div>
+         ))}
+      </div>
+   );
+}
+
+export function ReviewPageSkeleton() {
+   return (
+      <div
+         role="status"
+         className="page-enter mx-auto mb-12.5 max-w-full px-20 py-6"
+      >
+         <span className="sr-only">Loading submission</span>
+
+         <div
+            aria-hidden="true"
+            className="space-y-3 motion-safe:animate-pulse"
+         >
+            <div className={`${block} h-5 w-72`} />
+
+            <div className="flex items-center justify-between gap-3">
+               <div className={`${block} h-8 w-56`} />
+               <div className={`${block} h-4 w-40`} />
+            </div>
+
+            <div className="grid grid-cols-2 items-start gap-4">
+               <div className={`${block} h-[70vh]`} />
+
+               <div className="flex h-[70vh] flex-col gap-3 rounded-md border bg-card p-4">
+                  {['w-full', 'w-11/12', 'w-4/5', 'w-full', 'w-2/3'].map(
+                     (width, i) => (
+                        <div key={i} className={`${block} h-4 ${width}`} />
+                     ),
+                  )}
+
+                  <div className="mt-auto flex justify-end gap-2">
+                     <div className={`${block} h-9 w-24`} />
+                     <div className={`${block} h-9 w-24`} />
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   );
+}
+
+export function ActivityListSkeleton({ count = 6 }: { count?: number }) {
+   return (
+      <div role="status" className="page-enter">
+         <span className="sr-only">Loading activity</span>
+         <div aria-hidden="true" className="motion-safe:animate-pulse">
+            {Array.from({ length: count }, (_, i) => (
+               <div key={i} className="flex justify-between gap-4 py-3">
+                  <div className="flex-1 space-y-2">
+                     <div className={`${block} h-4 w-2/3`} />
+                     <div className={`${block} h-3 w-1/3`} />
+                  </div>
+                  <div className={`${block} h-3 w-16`} />
+               </div>
+            ))}
+         </div>
+      </div>
+   );
+}
+
+export function StatsSkeleton() {
+   return (
+      <div className="page-enter grid grid-cols-[1fr_0fr_1fr] gap-10">
+         <div
+            aria-hidden="true"
+            className="space-y-8 motion-safe:animate-pulse"
+         >
+            <div className="space-y-2">
+               <div className="flex justify-between">
+                  <div className={`${block} h-7 w-52`} />
+                  <div className={`${block} h-7 w-10`} />
+               </div>
+               <div className={`${block} h-3 w-full rounded-full`} />
+               <div className={`${block} h-5 w-72`} />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+               {Array.from({ length: 6 }, (_, i) => (
+                  <div key={i} className={`${block} h-22 rounded-lg`} />
+               ))}
+            </div>
+         </div>
+
+         <span className="border-l" />
+
+         <div className="min-w-0 space-y-2">
+            <div className={`${block} h-7 w-40 motion-safe:animate-pulse`} />
+            <ActivityListSkeleton />
+         </div>
+      </div>
+   );
+}
+
+export function NotesSkeleton({ count = 3 }: { count?: number }) {
+   return (
+      <div role="status" className="page-enter flex flex-col gap-5">
+         <span className="sr-only">Loading notes</span>
+         {Array.from({ length: count }, (_, i) => (
+            <div
+               key={i}
+               aria-hidden="true"
+               className="flex gap-3 motion-safe:animate-pulse"
+            >
+               <div className={`${block} size-12 shrink-0 rounded-full`} />
+               <div className="flex-1 space-y-3 rounded-md border bg-background px-6 pt-3 pb-6 dark:border-input/0 dark:bg-input/30">
+                  <div className={`${block} h-4 w-48`} />
+                  <div className={`${block} h-4 w-full`} />
+                  <div className={`${block} h-4 w-2/3`} />
+               </div>
+            </div>
+         ))}
+      </div>
+   );
+}

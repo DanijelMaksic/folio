@@ -58,7 +58,7 @@ export function CollectionCardMini({
                            : 'text-secondary-foreground'
                      }`}
                   >
-                     {title.length > 60 ? `${title.slice(60)}...` : title}
+                     {title.length > 60 ? `${title.slice(0, 60)}...` : title}
                   </h2>
 
                   {description && (

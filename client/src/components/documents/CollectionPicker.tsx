@@ -10,6 +10,7 @@ import {
 import { CollectionCardMini } from '@/components/collections/CollectionCardMini';
 import ModalPagination from '@/components/shared/ModalPagination';
 import NoCollections from '@/components/shared/NoCollections';
+import { CollectionPickerSkeleton } from '@/components/shared/Skeletons';
 
 const PAGE_SIZE = 9;
 
@@ -48,6 +49,8 @@ function CollectionPicker({
 
    const noCollections = !isLoading && data?.totalCount === 0;
 
+   const [animateIn] = useState(isLoading);
+
    return (
       <Dialog
          open
@@ -71,9 +74,11 @@ function CollectionPicker({
             ) : (
                <div className="my-2">
                   {isLoading ? (
-                     <p>Loading...</p>
+                     <CollectionPickerSkeleton />
                   ) : (
-                     <ul className="flex-wrap max-h-100 overflow-y-auto pr-1">
+                     <ul
+                        className={`flex-wrap max-h-100 overflow-y-auto pr-1 ${animateIn ? 'page-enter' : ''}`}
+                     >
                         {collections?.map((collection) => (
                            <CollectionCardMini
                               collection={collection}

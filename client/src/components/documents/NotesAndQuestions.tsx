@@ -24,6 +24,8 @@ import {
 import { useSearchParams } from 'react-router-dom';
 import SectionHeading from '@/components/shared/SectionHeading';
 import NoNotes from '@/components/shared/NoNotes';
+import { NotesSkeleton } from '@/components/shared/Skeletons';
+import { cn } from '@/lib/utils';
 
 const PAGE_SIZE = 10;
 
@@ -50,11 +52,11 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
       rawSort && SORTS.includes(rawSort) ? rawSort : 'newest';
 
    const handleSetSort = (newSort: NoteSort) => {
+      setPage(1);
       setSearchParams((prev) => {
          const next = new URLSearchParams(prev);
          if (newSort === 'newest') next.delete('sort');
          else next.set('sort', newSort);
-         next.set('page', '1');
          return next;
       });
    };
@@ -98,6 +100,8 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
       onError: (err) => setError('root', { message: err.message }),
    });
    const canPost = isContributor(session?.user.globalRole);
+
+   const [animateIn] = useState(isPending);
 
    return (
       <div className="max-w-3xl mx-auto my-12">
@@ -190,10 +194,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
          )}
 
          <div className="flex items-center justify-between gap-3 border-b pb-3">
-            <SectionHeading
-               title="All notes"
-               count={data?.notes.length}
-            ></SectionHeading>
+            <SectionHeading title="All notes" count={data?.totalCount} />
 
             {data?.notes && (
                <div className="flex items-center gap-2.5">
@@ -231,9 +232,14 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
             )}
          </div>
 
-         <div className="flex flex-col gap-5 my-8 w-full">
+         <div
+            className={cn(
+               'flex flex-col gap-5 my-8 w-full',
+               animateIn && !isPending && 'page-enter',
+            )}
+         >
             {isPending ? (
-               <p className="text-muted-foreground">Loading...</p>
+               <NotesSkeleton />
             ) : data?.notes.length ? (
                data.notes.map((n) => <Note key={n.id} note={n} />)
             ) : (
