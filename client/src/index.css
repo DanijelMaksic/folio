@@ -35,6 +35,7 @@
    --color-border: var(--border);
    --color-input: var(--input);
    --color-ring: var(--ring);
+   --color-scrollbar: var(--color-stone-300);
    --color-chart-1: var(--chart-1);
    --color-chart-2: var(--chart-2);
    --color-chart-3: var(--chart-3);
@@ -129,6 +130,7 @@
    --accent-foreground: var(--color-stone-50);
    --destructive: var(--color-red-900);
    --destructive-foreground: var(--color-red-300);
+   --color-scrollbar: var(--color-stone-700);
    --destructive-hover: var(--color-red-950);
    --error: var(--color-red-500);
    --border: oklch(0.321 0.0085 51);
@@ -146,6 +148,7 @@
 @layer base {
    * {
       @apply border-border outline-ring/50;
+      scrollbar-width: none;
    }
    body {
       @apply bg-background text-foreground;
@@ -153,9 +156,14 @@
    html {
       @apply font-sans;
       @apply selection:bg-primary selection:text-primary-foreground;
+      background-color: var(--color-bg);
    }
    a {
       @apply cursor-default;
+   }
+
+   *::-webkit-scrollbar {
+      display: none;
    }
 
    input:-webkit-autofill,
@@ -175,9 +183,38 @@
       background-clip: padding-box;
       -webkit-background-clip: padding-box;
    }
+
+   html {
+      background-color: var(--color-bg);
+      scrollbar-color: var(--color-scrollbar) transparent;
+   }
 }
 
 input[type='password']::-ms-reveal,
 input[type='password']::-ms-clear {
    display: none;
+}
+
+@utility scrollbar {
+   scrollbar-width: auto; /* both reset so ::-webkit-scrollbar applies */
+   scrollbar-color: auto;
+
+   &::-webkit-scrollbar {
+      display: block;
+      width: 4px;
+   }
+
+   &::-webkit-scrollbar-thumb {
+      background-color: var(--color-scrollbar);
+      border-radius: 15px;
+   }
+
+   @supports not selector(::-webkit-scrollbar) {
+      scrollbar-color: var(--color-scrollbar) transparent;
+      scrollbar-width: thin;
+   }
+
+   &::-webkit-scrollbar-track {
+      margin-block: 4px;
+   }
 }

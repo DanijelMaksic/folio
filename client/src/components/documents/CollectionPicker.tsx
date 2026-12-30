@@ -77,7 +77,7 @@ function CollectionPicker({
                      <CollectionPickerSkeleton />
                   ) : (
                      <ul
-                        className={`flex-wrap max-h-100 overflow-y-auto pr-1 ${animateIn ? 'page-enter' : ''}`}
+                        className={`scrollbar flex-wrap max-h-100 overflow-y-auto pr-1 ${animateIn ? 'page-enter' : ''}`}
                      >
                         {collections?.map((collection) => (
                            <CollectionCardMini

@@ -112,7 +112,7 @@ function DocumentPicker({
                   ) : (
                      <ul
                         className={cn(
-                           'grid grid-cols-4 gap-3 overflow-y-auto pr-1 max-h-90',
+                           'scrollbar grid grid-cols-4 gap-3 overflow-y-auto pr-2 max-h-90',
                            animateIn && 'page-enter',
                         )}
                      >

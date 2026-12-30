@@ -122,7 +122,7 @@ function EditModal({
                      <Textarea
                         id="edit-description-field"
                         {...register('description')}
-                        className="max-h-56 overflow-y-auto wrap-anywhere"
+                        className="max-h-56 scrollbar overflow-y-auto wrap-anywhere"
                      />
                      <div className="flex justify-between text-sm">
                         <p className="text-error">

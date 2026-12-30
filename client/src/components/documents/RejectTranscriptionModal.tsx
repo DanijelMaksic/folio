@@ -65,7 +65,7 @@ function RejectTranscriptionModal({
                   rows={4}
                   aria-invalid={!!errors.reason}
                   {...register('reason')}
-                  className="max-h-66 overflow-y-auto wrap-anywhere bg-background/50!"
+                  className="max-h-66 scrollbar overflow-y-auto wrap-anywhere bg-background/50!"
                />
                <div className="flex justify-between text-sm">
                   <p className="text-error">{errors?.reason?.message}</p>

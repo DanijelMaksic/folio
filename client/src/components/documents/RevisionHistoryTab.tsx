@@ -28,7 +28,7 @@ function RevisionHistoryTab() {
       id: string;
       pageNumber: string;
    }>();
-   const { data: session } = useSession();
+   const { data: session, isPending: isSessionPending } = useSession();
    const user = session?.user;
    const [searchParams, setSearchParams] = useSearchParams();
 
@@ -38,19 +38,21 @@ function RevisionHistoryTab() {
    const sort: RevisionsSort =
       rawSort && SORTS.includes(rawSort) ? rawSort : 'newest';
 
-   const { data: page } = trpc.pages.getByPageNumber.useQuery({
-      documentId: documentId!,
-      pageNumber: Number(pageNumber),
-   });
+   const { data: page, isLoading: isPageLoading } =
+      trpc.pages.getByPageNumber.useQuery({
+         documentId: documentId!,
+         pageNumber: Number(pageNumber),
+      });
 
-   const { data: transcription } = trpc.transcriptions.getByPage.useQuery(
-      { pageId: page?.id! },
-      {
-         enabled: canTranscribe,
-      },
-   );
+   const { data: transcription, isLoading: isTranscriptionLoading } =
+      trpc.transcriptions.getByPage.useQuery(
+         { pageId: page?.id! },
+         {
+            enabled: canTranscribe,
+         },
+      );
 
-   const { data: revisions, isPending } =
+   const { data: revisions, isLoading: isRevisionsLoading } =
       trpc.transcriptions.getRevisions.useQuery(
          { transcriptionId: transcription?.id ?? '', sort },
          { placeholderData: (prev) => prev, enabled: !!transcription },
@@ -66,9 +68,15 @@ function RevisionHistoryTab() {
       });
    };
 
-   const [animateIn] = useState(isPending);
+   const isLoading =
+      isSessionPending ||
+      isPageLoading ||
+      isTranscriptionLoading ||
+      isRevisionsLoading;
 
-   if (!session)
+   const [animateIn] = useState(isLoading);
+
+   if (!isSessionPending && !session)
       return (
          <div className="space-y-3 shadow-lg bg-muted rounded-md px-4 py-3 mb-13">
             <h2 className="text-lg font-medium">Revision history</h2>
@@ -133,7 +141,7 @@ function RevisionHistoryTab() {
             )}
          </div>
 
-         {isPending ? (
+         {isLoading ? (
             <VersionsSkeleton />
          ) : !revisions?.length ? (
             <div

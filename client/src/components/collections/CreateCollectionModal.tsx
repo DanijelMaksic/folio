@@ -70,6 +70,7 @@ export default function CreateCollectionModal({
                   id="description"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
+                  className="max-h-44 scrollbar overflow-y-auto wrap-anywhere"
                />
             </div>
 

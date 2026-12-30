@@ -87,7 +87,7 @@ export default function RejectSuggestionModal({
                      rows={4}
                      aria-invalid={!!errors.reason}
                      {...register('reason')}
-                     className="max-h-56 overflow-y-auto wrap-anywhere"
+                     className="max-h-56 scrollbar overflow-y-auto wrap-anywhere"
                   />
                   <div className="flex justify-between text-sm">
                      <span className="text-error">

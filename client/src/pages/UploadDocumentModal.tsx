@@ -226,7 +226,7 @@ export default function UploadDocumentModal({
                      id="description"
                      aria-invalid={!!errors.description}
                      {...register('description')}
-                     className="max-h-26 overflow-y-auto wrap-anywhere"
+                     className="max-h-26 scrollbar overflow-y-auto wrap-anywhere"
                   />
                   <div className="flex justify-between text-sm">
                      <p className="text-error">

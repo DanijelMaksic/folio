@@ -137,7 +137,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                      aria-invalid={!!errors.content}
                      onFocus={() => setExpanded(true)}
                      {...register('content')}
-                     className="max-h-66 overflow-y-auto wrap-anywhere bg-background border-none shadow-sm dark:bg-input/30"
+                     className="max-h-66 scrollbar overflow-y-auto px-4 py-2 wrap-anywhere bg-background border-none shadow-sm dark:bg-input/30"
                   />
 
                   {expanded && (
