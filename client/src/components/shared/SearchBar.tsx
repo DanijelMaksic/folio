@@ -16,7 +16,7 @@ function SearchBar({
    return (
       <>
          {type === 'doc-picker' ? null : (
-            <Label htmlFor="search" className="text-stone-500">
+            <Label htmlFor="search" className="text-stone-500 phone-lg:hidden">
                <SearchIcon size={20} />
             </Label>
          )}

@@ -27,7 +27,7 @@ export default function CategorySidebar({ value, onChange }: Props) {
 
    return (
       <aside
-         className={`sticky tablet:static lg:top-24 lg:self-start ${animateIn ? 'page-enter' : ''}`}
+         className={`sticky tablet:static lg:top-24 lg:self-start tablet-sm:hidden  ${animateIn ? 'page-enter' : ''}`}
       >
          <div className="flex flex-wrap tablet:justify-center gap-x-2 gap-y-4">
             {categories.map((c) => (

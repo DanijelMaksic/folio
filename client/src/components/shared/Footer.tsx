@@ -5,18 +5,20 @@ import { useSession } from '@/lib/auth-client';
 const linkStyle =
    'text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4';
 
+type FooterLink = { to: string; label: string; state?: { card: 'sign-up' } };
+
 function Footer() {
    const { data: session } = useSession();
    const user = session?.user;
 
-   const explore = [
+   const explore: FooterLink[] = [
       { to: '/documents', label: 'Documents' },
       { to: '/collections', label: 'Collections' },
       { to: '/guide', label: 'Guide' },
       ...(user ? [{ to: '/dashboard', label: 'Dashboard' }] : []),
    ];
 
-   const account = user
+   const account: FooterLink[] = user
       ? [
            { to: `/users/${user.username}`, label: 'Profile' },
            { to: '/dashboard/settings', label: 'Settings' },

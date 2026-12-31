@@ -179,10 +179,10 @@ export default function Documents() {
 
    return (
       <div className="py-6 px-20 tablet:px-4">
-         <div className="flex items-center justify-between gap-3 border-b pb-3 mb-4">
+         <div className="flex items-center justify-between gap-3 border-b phone:border-none pb-3 mb-4">
             <h1
                data-testid="documents-label"
-               className="text-2xl font-semibold"
+               className="text-2xl font-semibold phone:hidden"
             >
                Documents
             </h1>
@@ -194,12 +194,14 @@ export default function Documents() {
                   onChange={setInputValue}
                />
 
-               <DocTranscribedFilter
-                  onSetStatus={handleSetStatus}
-                  status={status}
-               />
+               <div className="tablet-sm:hidden">
+                  <DocTranscribedFilter
+                     onSetStatus={handleSetStatus}
+                     status={status}
+                  />
+               </div>
 
-               <div className="flex items-center gap-2.5">
+               <div className="flex items-center gap-2.5 tablet-sm:hidden">
                   <span className="pl-3">
                      <ArrowUpDown className="text-stone-500" size={20} />
                   </span>
@@ -235,9 +237,18 @@ export default function Documents() {
                {canTranscribe && (
                   <Button
                      onClick={() => setIsUploadOpen(true)}
-                     className="dark:font-semibold"
+                     className="dark:font-semibold tablet:hidden"
                   >
                      <Plus /> Upload document
+                  </Button>
+               )}
+
+               {canTranscribe && (
+                  <Button
+                     onClick={() => setIsUploadOpen(true)}
+                     className="hidden dark:font-semibold tablet:block"
+                  >
+                     <Plus />
                   </Button>
                )}
             </div>
@@ -261,7 +272,9 @@ export default function Documents() {
                      isProgressSort={isProgressSort}
                   />
                ) : (
-                  <div className={`mb-12 ${animateIn ? 'page-enter' : ''}`}>
+                  <div
+                     className={`mb-12 phone:mx-8 ${animateIn ? 'page-enter' : ''}`}
+                  >
                      <div className="grid grid-cols-5 laptop:grid-cols-4 gap-3 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 transition-opacity duration-150">
                         {documents.map((document) => (
                            <DocumentCard
