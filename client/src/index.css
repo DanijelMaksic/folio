@@ -12,6 +12,43 @@
    @apply duration-100 motion-safe:animate-in motion-safe:fade-in;
 }
 
+@layer base {
+   html {
+      font-size: 100%;
+   } /* 16px */
+
+   @media (width >= 112.5rem) {
+      /* 1800px */
+      html {
+         font-size: 112.5%; /* 16px → 18px */
+      }
+   }
+
+   @media (max-width: 1024px) {
+      html {
+         font-size: 103.125%;
+      }
+   } /* 16.5px */
+   @media (max-width: 768px) {
+      html {
+         font-size: 106.25%;
+      }
+   } /* 17px */
+   @media (max-width: 450px) {
+      html {
+         font-size: 109.375%;
+      }
+   } /* 17.5px */
+}
+
+@custom-variant laptop (@media (max-width: 1580px));
+@custom-variant laptop-sm (@media (max-width: 1290px));
+@custom-variant tablet (@media (max-width: 1024px));
+@custom-variant tablet-sm (@media (max-width: 768px));
+@custom-variant phone-lg (@media (max-width: 640px));
+@custom-variant phone (@media (max-width: 450px));
+@custom-variant phone-sm (@media (max-width: 390px));
+
 @theme inline {
    --color-background: var(--background);
    --color-foreground: var(--foreground);

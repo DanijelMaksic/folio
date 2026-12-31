@@ -19,7 +19,7 @@ function FeaturedCollections() {
 
    if (isLoading) {
       return (
-         <section className="mx-auto w-full max-w-5xl">
+         <section className="mx-auto w-full max-w-5xl tablet:px-4">
             <h2 className="font-serif text-3xl font-semibold">
                Featured collections
             </h2>
@@ -44,20 +44,23 @@ function FeaturedCollections() {
       setIndex((i) => (i + step + totalSlides) % totalSlides);
 
    return (
-      <section aria-labelledby="featured" className="mx-auto w-full max-w-5xl">
+      <section
+         aria-labelledby="featured"
+         className="mx-auto w-full max-w-5xl tablet:px-4"
+      >
          <h2 id="featured" className="font-serif text-3xl font-semibold">
             Featured collections
          </h2>
 
-         <div className="mt-8 h-106 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] overflow-hidden rounded-lg bg-card shadow-sm">
+         <div className="mt-8 h-106 tablet-sm:h-90 phone:h-full grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] phone-lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] phone:grid-cols-1 overflow-hidden rounded-lg bg-card shadow-sm">
             {coverImageUrl ? (
                <img
                   src={detail(coverImageUrl, 450)}
                   alt=""
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover phone:hidden"
                />
             ) : (
-               <div className="h-full w-full bg-stone-300 dark:bg-stone-800  flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
+               <div className="h-full w-full bg-stone-300 dark:bg-stone-800  flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1 phone:hidden">
                   <Library size={100} />
                   <span className="font-bold text-lg uppercase text-stone-500/70 dark:text-stone-600">
                      No documents
@@ -93,7 +96,7 @@ function FeaturedCollections() {
 
                <Link
                   to={`/collections/${id}`}
-                  className="font-semibold text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition"
+                  className="font-semibold text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition phone:mt-6"
                >
                   View collection
                </Link>

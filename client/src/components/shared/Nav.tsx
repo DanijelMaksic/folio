@@ -42,7 +42,7 @@ function Nav() {
    return (
       <>
          <NavigationMenu>
-            <NavigationMenuList className="gap-3">
+            <NavigationMenuList className="gap-3 tablet:hidden">
                <NavigationMenuItem>
                   <NavigationMenuLink
                      className={linkStyle}

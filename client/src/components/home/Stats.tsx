@@ -23,7 +23,7 @@ function Stats() {
 
    return (
       <section aria-label="Project statistics" className="w-full">
-         <dl className="flex items-center justify-center gap-24 bg-background dark:bg-muted shadow-sm py-8 text-center">
+         <dl className="flex phone:flex-col items-center justify-center gap-24 phone-lg:gap-16 bg-background dark:bg-muted shadow-sm py-8 text-center">
             {items.map((item) => (
                <div key={item.label} className="flex flex-col-reverse gap-1">
                   <dt className="text-[1rem] text-muted-foreground">

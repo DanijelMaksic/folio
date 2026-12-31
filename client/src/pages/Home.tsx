@@ -7,7 +7,7 @@ import Faq from '@/components/home/Faq';
 
 function Home() {
    return (
-      <div className="mx-auto flex flex-col items-center gap-32">
+      <div className="mx-auto flex flex-col items-center gap-32 phone:gap-20">
          <Hero />
          <HowItWorks />
          <DocumentsNeedingHelp />

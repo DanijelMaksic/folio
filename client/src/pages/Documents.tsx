@@ -178,7 +178,7 @@ export default function Documents() {
       sort === 'most-completed' || sort === 'least-completed';
 
    return (
-      <div className="py-6 px-20">
+      <div className="py-6 px-20 tablet:px-4">
          <div className="flex items-center justify-between gap-3 border-b pb-3 mb-4">
             <h1
                data-testid="documents-label"
@@ -243,7 +243,7 @@ export default function Documents() {
             </div>
          </div>
 
-         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+         <div className="grid grid-cols-[17rem_minmax(0,1fr)] tablet:grid-cols-1 gap-12">
             <CategorySidebar value={category} onChange={handleSetCategory} />
 
             <div>
@@ -262,7 +262,7 @@ export default function Documents() {
                   />
                ) : (
                   <div className={`mb-12 ${animateIn ? 'page-enter' : ''}`}>
-                     <div className="grid grid-cols-4 gap-3 transition-opacity duration-150">
+                     <div className="grid grid-cols-5 laptop:grid-cols-4 gap-3 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 transition-opacity duration-150">
                         {documents.map((document) => (
                            <DocumentCard
                               document={document}

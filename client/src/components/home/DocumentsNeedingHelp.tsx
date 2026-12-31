@@ -17,10 +17,10 @@ function DocumentsNeedingHelp() {
    return (
       <section
          aria-labelledby="needs-help"
-         className="w-full py-16 bg-background dark:bg-muted/50 shadow-md"
+         className="w-full py-16 tablet:px-4 bg-background dark:bg-muted/50 shadow-md"
       >
          <div className="max-w-5xl mx-auto">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex phone:flex-col items-center justify-between gap-4">
                <h2
                   id="needs-help"
                   className="font-serif text-3xl font-semibold"
@@ -29,7 +29,7 @@ function DocumentsNeedingHelp() {
                </h2>
                <Link
                   to="/documents?status=in-progress&sort=most-completed"
-                  className="font-semibold text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition"
+                  className="font-semibold text-primary border border-primary rounded-md px-4 py-3 w-fit phone:hidden hover:bg-primary hover:text-primary-foreground transition"
                >
                   View all documents
                </Link>
@@ -41,12 +41,19 @@ function DocumentsNeedingHelp() {
                   className="mt-8 grid-cols-4 gap-6"
                />
             ) : (
-               <ul className="mt-4 grid grid-cols-4 gap-6">
+               <ul className="mt-4 grid grid-cols-4 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 gap-6 phone:mx-8">
                   {documents.map((document) => (
                      <li key={document.id}>
                         <DocumentCard document={document} />
                      </li>
                   ))}
+
+                  <Link
+                     to="/documents?status=in-progress&sort=most-completed"
+                     className="font-semibold hidden phone:block text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition justify-self-center"
+                  >
+                     View all documents
+                  </Link>
                </ul>
             )}
          </div>
