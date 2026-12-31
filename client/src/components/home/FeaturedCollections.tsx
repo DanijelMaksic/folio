@@ -68,7 +68,7 @@ function FeaturedCollections() {
                </div>
             )}
 
-            <div className="min-h-0 flex flex-col justify-between px-8 py-9">
+            <div className="min-h-0 flex flex-col justify-between px-8 tablet-sm:px-5 py-9 tablet-sm:py-5">
                <div>
                   <div className="space-x-2 text-sm text-muted-foreground mb-1">
                      <span>{creatorName ?? 'Deleted user'}</span>

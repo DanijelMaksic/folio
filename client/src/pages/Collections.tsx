@@ -180,9 +180,9 @@ export default function Collections() {
       sort === 'most-completed' || sort === 'least-completed';
 
    return (
-      <div className="py-6 px-20 mb-12.5">
-         <div className="flex items-center justify-between gap-3 border-b pb-3 mb-4">
-            <h1 className="text-2xl font-semibold">Collections</h1>
+      <div className="py-6 px-20 tablet:px-4 mb-12.5">
+         <div className="flex items-center justify-between gap-3 border-b phone:border-none pb-3 mb-4">
+            <h1 className="text-2xl font-semibold phone:hidden">Collections</h1>
 
             <div className="flex items-center gap-3">
                <SearchBar
@@ -191,13 +191,15 @@ export default function Collections() {
                   onChange={setInputValue}
                />
 
-               <ColTranscribedFilter
-                  onSetStatus={handleSetStatus}
-                  status={status}
-               />
+               <div className="tablet-sm:hidden">
+                  <ColTranscribedFilter
+                     onSetStatus={handleSetStatus}
+                     status={status}
+                  />
+               </div>
 
                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 tablet-sm:hidden">
                      <span className="pl-3">
                         <ArrowUpDown className="text-stone-500" size={20} />
                      </span>
@@ -233,16 +235,25 @@ export default function Collections() {
                   {canTranscribe && (
                      <Button
                         onClick={() => setIsCreateOpen(true)}
-                        className="dark:font-semibold"
+                        className="dark:font-semibold tablet:hidden"
                      >
                         <Plus /> Create collection
+                     </Button>
+                  )}
+
+                  {canTranscribe && (
+                     <Button
+                        onClick={() => setIsCreateOpen(true)}
+                        className="hidden dark:font-semibold tablet:block"
+                     >
+                        <Plus />
                      </Button>
                   )}
                </div>
             </div>
          </div>
 
-         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
+         <div className="grid grid-cols-[17rem_minmax(0,1fr)] tablet:grid-cols-1 gap-12">
             <CategorySidebar value={category} onChange={handleSetCategory} />
 
             <div>

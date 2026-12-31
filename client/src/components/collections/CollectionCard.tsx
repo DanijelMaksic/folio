@@ -48,9 +48,9 @@ export function CollectionCard({
       >
          <span className="absolute inset-0 z-30 rounded-xl ring-3 ring-inset ring-transparent group-hover:ring-primary pointer-events-none transition" />
 
-         <div className="grid grid-cols-[auto_0.3fr]">
+         <div className="grid grid-cols-[auto_0.3fr] phone:grid-cols-1">
             <div className="flex flex-col justify-between w-full">
-               <div className="z-20 space-y-0.5 px-8 py-5">
+               <div className="z-20 space-y-0.5 px-8 py-5 tablet-sm:px-5">
                   <div className="space-x-2 text-sm text-muted-foreground">
                      {type === 'user' ? (
                         ''
@@ -81,10 +81,8 @@ export function CollectionCard({
                   </h2>
 
                   {description && (
-                     <p className="text-muted-foreground mt-4 mr-6 leading-[1.6rem]">
-                        {description.length > (type === 'user' ? 500 : 590)
-                           ? `${description.slice(0, type === 'user' ? 500 : 590)}...`
-                           : description}
+                     <p className="text-muted-foreground mt-4 mr-6 leading-[1.6rem] line-clamp-7 phone-lg:line-clamp-6">
+                        {description}
                      </p>
                   )}
                </div>
@@ -139,10 +137,10 @@ export function CollectionCard({
                <img
                   src={detail(coverImageUrl, 450)}
                   alt=""
-                  className="h-90 min-w-74 object-cover"
+                  className="h-90 min-w-74 tablet-sm:min-w-60 tablet-sm:h-80 object-cover phone:hidden"
                />
             ) : (
-               <div className="h-90 min-w-70 bg-stone-300 dark:bg-stone-800 flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1">
+               <div className="h-90 min-w-74 tablet-sm:min-w-60 tablet-sm:h-80 bg-stone-300 dark:bg-stone-800 flex flex-col items-center justify-center text-stone-400 dark:text-stone-700 gap-1 phone:hidden">
                   <Library size={100} />
                   <span className="font-bold text-lg uppercase text-stone-500/70 dark:text-stone-600">
                      No documents

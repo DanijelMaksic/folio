@@ -67,8 +67,6 @@ function EditModal({
    const user = session?.user;
    const isAdmin = user?.globalRole === 'admin';
 
-   console.log(featuredAt);
-
    const [isFeatured, setIsFeatured] = useState(!!featuredAt);
    const [categoryId, setCategoryId] = useState(initialCategoryId ?? '');
 
