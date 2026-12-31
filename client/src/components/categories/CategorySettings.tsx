@@ -18,6 +18,7 @@ import { useSession } from '@/lib/auth-client';
 import { Link } from 'react-router-dom';
 import CategorySelect from '@/components/categories/CategorySelect';
 import { CategoriesSkeleton } from '@/components/dashboard/DashboardSkeletons';
+import { Pencil, Trash } from 'lucide-react';
 
 type Cat = {
    id: string;
@@ -182,7 +183,7 @@ export default function CategorySettings() {
                            </Link>
 
                            <div className="flex items-center gap-6">
-                              <span className="text-sm text-muted-foreground">
+                              <span className="text-sm text-muted-foreground phone:hidden">
                                  {c.documentCount} docs • {c.collectionCount}{' '}
                                  collections
                               </span>
@@ -199,8 +200,23 @@ export default function CategorySettings() {
                                              name: c.name,
                                           });
                                        }}
+                                       className="phone:hidden"
                                     >
                                        Rename
+                                    </Button>
+                                    <Button
+                                       size="sm"
+                                       variant="outline"
+                                       onClick={() => {
+                                          setError('');
+                                          setEditing({
+                                             id: c.id,
+                                             name: c.name,
+                                          });
+                                       }}
+                                       className="hidden phone:block"
+                                    >
+                                       <Pencil />
                                     </Button>
                                     <Button
                                        size="sm"
@@ -209,9 +225,20 @@ export default function CategorySettings() {
                                           setError('');
                                           setToDelete(c);
                                        }}
-                                       className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover"
+                                       className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover phone:hidden"
                                     >
                                        Delete
+                                    </Button>
+                                    <Button
+                                       size="sm"
+                                       variant="destructive"
+                                       onClick={() => {
+                                          setError('');
+                                          setToDelete(c);
+                                       }}
+                                       className="dark:bg-destructive dark:text-destructive-foreground dark:hover:bg-destructive-hover hidden phone:block"
+                                    >
+                                       <Trash />
                                     </Button>
                                  </div>
                               ) : null}

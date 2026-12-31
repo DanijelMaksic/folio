@@ -80,7 +80,7 @@ export default function Dashboard() {
             </h2>
 
             {data && (
-               <div className="grid gap-6 lg:grid-cols-2">
+               <div className="grid gap-6 lg:grid-cols-2 tablet:grid-cols-1">
                   <AttentionCards
                      reviewQueueCount={data.reviewQueueCount}
                      pendingRoleRequestCount={data.pendingRoleRequestCount}
@@ -93,7 +93,7 @@ export default function Dashboard() {
                   <div
                      className={`flex flex-col gap-6 empty:hidden ${isAdmin && !hasRejected ? 'lg:col-span-2' : ''}`}
                   >
-                     <SuggestionNotifications />
+                     {!editor && <SuggestionNotifications />}
                      {editor && !isAdmin && rejectedSection}
                      {!editor && (
                         <RoleRequestCard globalRole={user.globalRole!} />
@@ -124,7 +124,7 @@ export default function Dashboard() {
 
                   <Link
                      to={`/users/${user.username}`}
-                     className="font-semibold text-primary border border-primary rounded-md px-2 py-1 w-fit hover:bg-primary hover:text-primary-foreground transition"
+                     className="font-semibold text-primary border border-primary rounded-md px-2 py-1 w-fit hover:bg-primary hover:text-primary-foreground transition phone:hidden"
                   >
                      View all
                   </Link>
@@ -134,6 +134,13 @@ export default function Dashboard() {
                   documents={data?.recentDocuments ?? []}
                   isLoading={overview.isLoading}
                />
+
+               <Link
+                  to={`/users/${user.username}`}
+                  className="font-semibold hidden phone:block justify-self-center mt-7 text-lg text-primary border border-primary rounded-md px-3 py-1.5 w-fit hover:bg-primary hover:text-primary-foreground transition"
+               >
+                  View all
+               </Link>
             </section>
          )}
       </div>

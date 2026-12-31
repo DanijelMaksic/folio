@@ -118,7 +118,7 @@ function AuditLogTab() {
 
    return (
       <div className={`${animateIn ? 'page-enter' : ''}`}>
-         <div className="flex items-center justify-between gap-3">
+         <div className="flex items-center justify-between gap-3 phone:hidden">
             <SectionHeading
                title="Role changes"
                count={data?.roleChanges.length}
@@ -176,47 +176,45 @@ function AuditLogTab() {
             </div>
          ) : (
             <>
-               <ul className="mt-4">
+               <ul className="mt-4 phone:mt-0">
                   {data.roleChanges.map((c) => (
                      <li
                         key={c.id}
-                        className="border-t py-3 last:border-b flex items-center gap-3 justify-between"
+                        className="border-t py-3 last:border-b flex items-center justify-between gap-3 phone:flex-col phone:items-start phone:gap-1"
                      >
-                        <div className="flex items-center gap-1.5">
-                           <UserRef id={c.actorId} username={c.actorUsername} />
+                        <p className="leading-7">
+                           <UserRef id={c.actorId} username={c.actorUsername} />{' '}
                            {(c.oldRole === 'contributor' &&
                               c.newRole === 'editor') ||
-                           (c.oldRole === 'editor' && c.newRole === 'admin') ? (
-                              <span>promoted</span>
-                           ) : (
-                              <span>demoted</span>
-                           )}
+                           (c.oldRole === 'editor' && c.newRole === 'admin')
+                              ? 'promoted'
+                              : 'demoted'}{' '}
                            <UserRef
                               id={c.targetId}
                               username={c.targetUsername}
-                           />
-                           <span>from</span>
-                           <span className="border border-border rounded-full px-2.5">
+                           />{' '}
+                           from{' '}
+                           <span className="border border-border rounded-full px-2.5 whitespace-nowrap">
                               {c.oldRole}
-                           </span>
-                           <span>to </span>
-                           <span className="border border-border rounded-full px-2.5">
+                           </span>{' '}
+                           to{' '}
+                           <span className="border border-border rounded-full px-2.5 whitespace-nowrap">
                               {c.newRole}
                            </span>
-
                            {c.source === 'request' && (
                               <span className="text-sm text-muted-foreground">
+                                 {' '}
                                  (via request)
                               </span>
                            )}
-                        </div>
+                        </p>
 
                         <Tooltip>
                            <TooltipTrigger
                               render={
-                                 <div className="flex items-center gap-3">
-                                    <span>{timeAgo(c.createdAt)}</span>
-                                 </div>
+                                 <span className="shrink-0 phone:text-sm phone:text-muted-foreground phone:self-end">
+                                    {timeAgo(c.createdAt)}
+                                 </span>
                               }
                            />
                            <TooltipContent>

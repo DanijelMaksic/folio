@@ -63,7 +63,7 @@ function DashboardLayout() {
       <div className="flex h-full flex-col lg:flex-row dark:border-t">
          <aside
             aria-label="Dashboard"
-            className="ml-18 shrink-0 overflow-y-auto py-8 lg:w-56 lg:border-r lg:pr-4 grid grid-rows-[1fr_auto]"
+            className="ml-18 tablet:ml-4 tablet-sm:hidden shrink-0 overflow-y-auto py-8 lg:w-56 lg:border-r lg:pr-4 grid grid-rows-[1fr_auto]"
          >
             <nav className="flex flex-col gap-1">
                <h4 className="mb-3 px-3 text-sm font-medium text-muted-foreground">
@@ -107,7 +107,7 @@ function DashboardLayout() {
             className="min-h-0 min-w-0 flex-1 overflow-y-auto pb-20"
          >
             <div
-               className={`pt-8 pr-18 pb-16 pl-12 ${pathname === '/dashboard' ? 'max-w-7xl' : 'max-w-4xl'}`}
+               className={`pt-8 pr-18 phone-lg:pr-4 pb-16 pl-12 phone-lg:pl-4 ${pathname === '/dashboard' ? 'max-w-7xl' : 'max-w-4xl'}`}
             >
                <Outlet />
             </div>

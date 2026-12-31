@@ -49,7 +49,7 @@ function PreviewCard({
             {!!count && (
                <Link
                   to={to}
-                  className="text-sm text-primary underline-offset-4 hover:underline"
+                  className="text-sm text-primary underline-offset-4 hover:underline phone:hidden"
                >
                   View all
                </Link>
@@ -67,6 +67,14 @@ function PreviewCard({
             </div>
          ) : (
             <ul className="flex flex-col gap-3">{children}</ul>
+         )}
+         {!!count && (
+            <Link
+               to={to}
+               className="text-sm text-primary underline-offset-4 hover:underline self-center hidden phone:block"
+            >
+               View all
+            </Link>
          )}
       </section>
    );

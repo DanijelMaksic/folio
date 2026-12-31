@@ -92,7 +92,7 @@ function DemoteStaffTab() {
 
    return (
       <section className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
-         <div className="flex items-center justify-between gap-3">
+         <div className="flex items-center justify-between gap-3 phone:hidden">
             <SectionHeading title="Editors and admins" count={staff?.length} />
 
             <RoleFilter onSetRole={handleSetRole} role={role} />
@@ -111,7 +111,7 @@ function DemoteStaffTab() {
                {staff.map((s) => (
                   <li
                      key={s.id}
-                     className="flex items-center justify-between gap-3 p-3"
+                     className="flex items-center justify-between gap-3 p-3 phone:flex-col phone:items-stretch"
                   >
                      <div className="flex items-center gap-3 text-sm">
                         {s.image ? (
@@ -146,7 +146,7 @@ function DemoteStaffTab() {
                         </span>
                      </div>
 
-                     <div className="flex items-center gap-3">
+                     <div className="flex items-center gap-3 phone:justify-end">
                         <Link
                            to={`/users/${s.username}`}
                            className="border rounded-md px-3 py-1 font-medium hover:bg-muted"

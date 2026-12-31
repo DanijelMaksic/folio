@@ -27,15 +27,15 @@ export default function SuggestionsSection() {
       <section aria-labelledby="suggestions-heading" className="space-y-4">
          <SectionHeading title="Suggestions" count={suggestions.length} />
 
-         <ul className="divide-y rounded-md border bg-background dark:bg-muted dark:border-none">
+         <ul className="divide-y dark:px-3 rounded-md border bg-background dark:bg-muted dark:border-none">
             {suggestions.map((s) => (
                <li
                   key={s.id}
-                  className={`flex ${s.reason ? 'items-start' : 'items-center'}  gap-3 p-3`}
+                  className={`flex phone-lg:flex-col ${s.reason ? 'items-start' : 'items-center phone-lg:items-start'}  gap-3 py-3 px-3 dark:px-0`}
                >
                   <div className="min-w-0 flex-1">
                      <div className="flex items-center gap-2 text-sm">
-                        <p className="font-medium wrap-anywhere bg-primary text-primary-foreground rounded-full px-3 py-0.5">
+                        <p className="font-medium bg-primary text-primary-foreground rounded-full px-3 py-0.5">
                            {s.name}
                         </p>
                         <span className="text-muted-foreground"> {' • '}</span>
@@ -62,22 +62,24 @@ export default function SuggestionsSection() {
                      )}
                   </div>
 
-                  <Button
-                     size="sm"
-                     variant="destructive"
-                     onClick={() => setRejecting(s)}
-                     className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
-                  >
-                     Reject
-                  </Button>
+                  <div className="flex items-center gap-2 phone-lg:self-end">
+                     <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={() => setRejecting(s)}
+                        className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
+                     >
+                        Reject
+                     </Button>
 
-                  <Button
-                     size="sm"
-                     className="dark:font-semibold"
-                     onClick={() => setApproving(s)}
-                  >
-                     Approve
-                  </Button>
+                     <Button
+                        size="sm"
+                        className="dark:font-semibold"
+                        onClick={() => setApproving(s)}
+                     >
+                        Approve
+                     </Button>
+                  </div>
                </li>
             ))}
          </ul>
