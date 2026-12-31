@@ -18,6 +18,7 @@ export function ForgotPassword({
    const [error, setError] = useState<string | null>(null);
    const [isSending, setIsSending] = useState(false);
    const [cooldown, setCooldown] = useState(0);
+   const [sent, setSent] = useState(false);
 
    const {
       register,
@@ -30,6 +31,7 @@ export function ForgotPassword({
    const onSendResetPasswordEmail = async (values: SendResetPasswordInput) => {
       setIsSending(true);
       setError(null);
+      setSent(false);
 
       const { error } = await requestPasswordReset({
          email: values.email,
@@ -38,9 +40,8 @@ export function ForgotPassword({
 
       setIsSending(false);
 
-      if (error) {
-         setError(error.message ?? 'Could not send email');
-      }
+      if (error) setError(error.message ?? 'Could not send email');
+      else setSent(true);
 
       setCooldown(COOLDOWN_SECONDS);
    };
@@ -52,9 +53,11 @@ export function ForgotPassword({
    }, [cooldown]);
 
    return (
-      <Card className="min-w-lg shadow-2xl p-10">
+      <Card className="w-full shadow-2xl p-10 phone-lg:p-6 phone:p-2 phone:py-6">
          <CardHeader>
-            <CardTitle className="text-2xl">Reset your password</CardTitle>
+            <CardTitle className="text-2xl phone:text-xl">
+               Reset your password
+            </CardTitle>
          </CardHeader>
          <CardContent>
             <form
@@ -80,6 +83,13 @@ export function ForgotPassword({
                </div>
 
                {error && <p className="text-sm text-error">{error}</p>}
+
+               {sent && (
+                  <p role="status" className="text-sm text-primary">
+                     If an account exists for that email, a reset link is on its
+                     way.
+                  </p>
+               )}
 
                <Button
                   type="submit"

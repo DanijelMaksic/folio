@@ -35,7 +35,7 @@ function ListControls({
             value={input}
             onChange={onInput}
          />
-         <div className="flex items-center gap-2.5">
+         <div className="flex items-center gap-2.5 phone:hidden">
             <span className="pl-3">
                <ArrowUpDown className="text-stone-500" size={20} />
             </span>

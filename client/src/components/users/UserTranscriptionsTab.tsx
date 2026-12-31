@@ -20,7 +20,13 @@ const OPTIONS = [
    { value: 'oldest', label: 'Oldest' },
 ];
 
-function UserTranscriptionsTab({ userId }: { userId: string }) {
+function UserTranscriptionsTab({
+   userId,
+   isMe,
+}: {
+   userId: string;
+   isMe: boolean;
+}) {
    const { page, search, sort, input, setInput, setSort } = useListParams<Sort>(
       SORTS,
       'newest',
@@ -46,8 +52,10 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
    return (
       <>
          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xl font-semibold">
-               List of approved transcriptions
+            <h3 className="text-xl font-semibold phone:hidden">
+               {isMe
+                  ? 'My approved transcriptions'
+                  : 'List of approved transcriptions'}
             </h3>
 
             <ListControls
@@ -77,7 +85,7 @@ function UserTranscriptionsTab({ userId }: { userId: string }) {
                      />
                   </NoSearchResults>
                ) : (
-                  <NoTranscriptions />
+                  <NoTranscriptions isMe={isMe} />
                )}
             </div>
          ) : (

@@ -1,6 +1,6 @@
 import { MessageSquareText } from 'lucide-react';
 
-function NoNotes({ type }: { type?: string }) {
+function NoNotes({ type, isMe }: { type?: string; isMe?: boolean }) {
    return (
       <div className="text-stone-500 flex flex-col items-center">
          <MessageSquareText
@@ -12,7 +12,9 @@ function NoNotes({ type }: { type?: string }) {
          <span>
             {type === 'doc-page'
                ? 'Nobody has written a note for this page yet'
-               : "You haven't written any notes yet"}
+               : isMe
+                 ? 'No notes'
+                 : "You haven't written any notes yet"}
          </span>
       </div>
    );

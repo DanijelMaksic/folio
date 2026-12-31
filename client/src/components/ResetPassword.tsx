@@ -44,19 +44,20 @@ export function ResetPassword() {
 
       if (error) {
          setError(error.message ?? 'Could not reset password');
+         return;
       }
 
       navigate('/sign-in', { replace: true, state: { passwordReset: true } });
    };
 
    return (
-      <div className="min-h-screen flex items-center justify-center">
-         <div className="flex flex-col items-center gap-8 mb-26">
+      <div className="min-h-dvh flex items-center justify-center py-8">
+         <div className="flex w-full max-w-lg flex-col items-center gap-8 mb-26 phone:gap-6 phone:px-4 phone-lg:mb-0">
             <Logo type="large" />
 
-            <Card className="min-w-lg shadow-2xl p-10">
+            <Card className="w-full shadow-2xl p-10 phone-lg:p-6 phone:p-2 phone:py-6">
                <CardHeader>
-                  <CardTitle className="text-2xl">
+                  <CardTitle className="text-2xl phone:text-xl">
                      Reset your password
                   </CardTitle>
                </CardHeader>
@@ -100,7 +101,10 @@ export function ResetPassword() {
                               {...register('newPassword')}
                            />
                            {errors.newPassword && (
-                              <p className="text-sm text-error">
+                              <p
+                                 id="new-password-error"
+                                 className="text-sm text-error"
+                              >
                                  {errors.newPassword.message}
                               </p>
                            )}
@@ -113,7 +117,7 @@ export function ResetPassword() {
                            className="w-full dark:font-semibold text-[1rem]"
                            disabled={loading}
                         >
-                           {loading ? 'Reseting...' : 'Reset'}
+                           {loading ? 'Resetting...' : 'Reset'}
                         </Button>
                      </form>
                   )}

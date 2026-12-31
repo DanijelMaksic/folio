@@ -85,9 +85,12 @@ export function SignIn({ openSignUpCard, openResetPasswordCard }: Props) {
    }, []);
 
    return (
-      <Card className="min-w-lg shadow-2xl p-10">
+      <Card className="w-full shadow-2xl p-10 phone-lg:p-6 phone:p-0 phone:py-6">
+         {' '}
          <CardHeader>
-            <CardTitle className="text-2xl">Sign in to your account</CardTitle>
+            <CardTitle className="text-2xl phone:text-xl">
+               Sign in to your account
+            </CardTitle>
          </CardHeader>
          <CardContent>
             {passwordReset && (

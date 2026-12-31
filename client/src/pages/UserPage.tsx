@@ -1,4 +1,5 @@
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { trpc } from '@/lib/trpc';
 import { useSession } from '@/lib/auth-client';
@@ -8,7 +9,6 @@ import UserCollectionsTab from '@/components/users/UserCollectionsTab';
 import UserNotesTab from '@/components/users/UserNotesTab';
 import UserTranscriptionsTab from '@/components/users/UserTranscriptionsTab';
 import { UserPageSkeleton } from '@/components/shared/Skeletons';
-import { useState } from 'react';
 
 const TABS = ['documents', 'transcriptions', 'collections', 'notes'] as const;
 
@@ -35,26 +35,27 @@ function UserPage() {
    if (error?.data?.code === 'NOT_FOUND' || !profile) return <PageNotFound />;
 
    const isMe = session?.user.id === profile.id;
+   const approved = profile.stats.approvedTranscriptions;
 
    return (
       <div
-         className={`max-w-4xl mx-auto p-6 mb-12 ${animateIn ? 'page-enter' : ''}`}
+         className={`max-w-4xl mx-auto p-6 phone-lg:p-4 mb-12 ${animateIn ? 'page-enter' : ''}`}
       >
-         <div className="flex items-center gap-5 mb-8">
+         <div className="flex items-center gap-5 mb-8 phone:flex-col phone:text-center phone:gap-3">
             {profile.image ? (
                <img
                   src={profile.image}
                   referrerPolicy="no-referrer"
                   alt={`${profile.name}'s avatar`}
-                  className="size-24 rounded-full border-2 object-cover"
+                  className="size-24 phone-lg:size-20 shrink-0 rounded-full border-2 object-cover"
                />
             ) : (
-               <div className="flex size-24 items-center justify-center rounded-full border bg-muted text-3xl font-medium uppercase">
+               <div className="flex size-24 phone-lg:size-20 shrink-0 items-center justify-center rounded-full border bg-muted text-3xl font-medium uppercase">
                   {profile.name[0]}
                </div>
             )}
 
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1 wrap-break-word">
                <h1 className="text-2xl font-semibold">{profile.name}</h1>
                <p className="text-muted-foreground">@{profile.username}</p>
                <p className="text-sm text-muted-foreground">
@@ -65,42 +66,35 @@ function UserPage() {
                      year: 'numeric',
                   })}
                   {' • '}
-                  {profile.stats.approvedTranscriptions === 1 ? (
-                     <>
-                        {profile.stats.approvedTranscriptions} approved
-                        transcription
-                     </>
-                  ) : (
-                     <>
-                        {profile.stats.approvedTranscriptions} approved
-                        transcriptions
-                     </>
-                  )}
+                  {approved} approved{' '}
+                  {approved === 1 ? 'transcription' : 'transcriptions'}
                </p>
             </div>
          </div>
 
          <Tabs value={tab} onValueChange={(v) => setParams({ tab: String(v) })}>
-            <TabsList>
-               <TabsTrigger value="documents">
-                  Documents ({profile.stats.documents})
-               </TabsTrigger>
-               <TabsTrigger value="transcriptions">
-                  Transcriptions ({profile.stats.approvedTranscriptions})
-               </TabsTrigger>
-               <TabsTrigger value="collections">
-                  Collections ({profile.stats.collections})
-               </TabsTrigger>
-               <TabsTrigger value="notes">
-                  Notes ({profile.stats.notes})
-               </TabsTrigger>
-            </TabsList>
+            <div className="max-w-full overflow-x-auto phone:pr-8 phone:[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]">
+               <TabsList>
+                  <TabsTrigger value="documents">
+                     Documents ({profile.stats.documents})
+                  </TabsTrigger>
+                  <TabsTrigger value="transcriptions">
+                     Transcriptions ({approved})
+                  </TabsTrigger>
+                  <TabsTrigger value="collections">
+                     Collections ({profile.stats.collections})
+                  </TabsTrigger>
+                  <TabsTrigger value="notes">
+                     Notes ({profile.stats.notes})
+                  </TabsTrigger>
+               </TabsList>
+            </div>
 
             <TabsContent value="documents">
                <UserDocumentsTab userId={profile.id} isMe={isMe} />
             </TabsContent>
             <TabsContent value="transcriptions">
-               <UserTranscriptionsTab userId={profile.id} />
+               <UserTranscriptionsTab userId={profile.id} isMe={isMe} />
             </TabsContent>
             <TabsContent value="collections">
                <UserCollectionsTab userId={profile.id} isMe={isMe} />

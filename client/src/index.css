@@ -41,6 +41,7 @@
    } /* 17.5px */
 }
 
+@custom-variant desktop (@media (min-width: 1919px));
 @custom-variant laptop (@media (max-width: 1580px));
 @custom-variant laptop-sm (@media (max-width: 1290px));
 @custom-variant tablet (@media (max-width: 1024px));

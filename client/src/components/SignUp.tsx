@@ -85,9 +85,11 @@ export default function SignUp({
    }
 
    return (
-      <Card className="min-w-lg shadow-2xl p-10">
+      <Card className="w-full shadow-2xl p-10 phone-lg:p-6 phone:p-2 phone:py-6">
          <CardHeader>
-            <CardTitle className="text-2xl">Create your account</CardTitle>
+            <CardTitle className="text-2xl phone:text-xl">
+               Create your account
+            </CardTitle>
          </CardHeader>
          <CardContent>
             <form
@@ -180,6 +182,7 @@ export default function SignUp({
                <div className="flex justify-center gap-1">
                   <span>Already have an account?</span>
                   <button
+                     type="button"
                      onClick={openSignInCard}
                      className="text-primary underline underline-offset-4 hover:text-primary-hover transition"
                   >

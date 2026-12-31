@@ -51,7 +51,7 @@ function UserCollectionsTab({
    return (
       <>
          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xl font-semibold">
+            <h3 className="text-xl font-semibold phone:hidden">
                {isMe ? 'My collections' : 'List of collections'}
             </h3>
 
@@ -82,6 +82,7 @@ function UserCollectionsTab({
                   </NoSearchResults>
                ) : (
                   <NoCollections
+                     isMe={isMe}
                      onOpenCreateCollection={() => setIsCreateOpen(true)}
                   />
                )}
