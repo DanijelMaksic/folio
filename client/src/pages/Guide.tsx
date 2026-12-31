@@ -58,11 +58,11 @@ function Guide() {
    };
 
    return (
-      <div className="mx-20 mt-12 mb-18 grid grid-cols-[13rem_1fr_13rem] gap-10">
+      <div className="mx-20 tablet:mx-8 phone:mx-4 mt-12 tablet:mt-8 phone:mt-6 mb-18 grid grid-cols-[13rem_1fr_13rem] gap-10 tablet:grid-cols-[1fr_3fr] tablet-sm:grid-cols-1">
          {/* Left: guide GUIDELINES_PAGES */}
          <nav
             aria-label="Guidelines GUIDELINES_PAGES"
-            className="sticky top-24 self-start"
+            className="sticky top-24 self-start tablet-sm:hidden"
          >
             <div className="mb-2 flex items-center gap-1.5 text-muted-foreground">
                <BookOpenText size={16} />
@@ -116,7 +116,10 @@ function Guide() {
          </article>
 
          {/* Right: sections of the current page */}
-         <nav aria-label="On this page" className="sticky top-24 self-start">
+         <nav
+            aria-label="On this page"
+            className="sticky top-24 self-start tablet:hidden"
+         >
             <div className="mb-2 flex items-center gap-1.5 text-muted-foreground">
                <TextAlignStart size={16} />
                <p className="text-sm font-semibold uppercase tracking-wide">
