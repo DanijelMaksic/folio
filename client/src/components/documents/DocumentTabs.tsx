@@ -3,7 +3,7 @@ import type { StatusType } from '@/pages/DocumentPages';
 import PagesTab from '@/components/documents/PagesTab';
 import AboutTab from '@/components/documents/AboutTab';
 import StatisticsTab from '@/components/documents/StatisticsTab';
-import { ReactElement } from 'react';
+import { Dispatch, ReactElement } from 'react';
 import { Document } from '@shared';
 
 interface Page {
@@ -32,6 +32,8 @@ export interface DocumentTabsProps {
    onAddPages: () => void;
    isMyDocument: boolean;
    onClearAll: () => void;
+   inputValue: string;
+   setInputValue: Dispatch<React.SetStateAction<string>>;
 }
 
 function DocumentTabs({
@@ -51,6 +53,8 @@ function DocumentTabs({
    onAddPages,
    isMyDocument,
    onClearAll,
+   inputValue,
+   setInputValue,
 }: DocumentTabsProps) {
    return (
       <div className="">
@@ -92,6 +96,8 @@ function DocumentTabs({
                   onAddPages={onAddPages}
                   isMyDocument={isMyDocument}
                   onClearAll={onClearAll}
+                  inputValue={inputValue}
+                  setInputValue={setInputValue}
                />
             </TabsContent>
             <TabsContent value="about">

@@ -36,7 +36,12 @@ function StatsView({
    ];
 
    return (
-      <div className={cn('grid grid-cols-[1fr_0fr_1fr] gap-10', className)}>
+      <div
+         className={cn(
+            'grid grid-cols-[1fr_0fr_1fr] tablet:grid-cols-1 tablet:gap-5 gap-10 tablet:mt-2',
+            className,
+         )}
+      >
          {' '}
          <div className="space-y-8">
             <div className="space-y-2">
@@ -100,7 +105,7 @@ function StatsView({
                ))}
             </div>
          </div>
-         <span className="border-l"></span>
+         <span className="border-l tablet:border-none"></span>
          <div className="min-w-0 space-y-2">
             <h2 className="font-medium text-lg">Recent activity</h2>
             {children}

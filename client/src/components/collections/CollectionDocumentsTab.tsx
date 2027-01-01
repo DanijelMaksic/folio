@@ -116,7 +116,7 @@ function CollectionDocumentsTab({
                )}
             </div>
          ) : (
-            <div className="grid grid-cols-5 gap-4 transition-opacity duration-150">
+            <div className="grid grid-cols-5 tablet:grid-cols-4 tablet-sm:grid-cols-3 phone:grid-cols-2 gap-4 tablet-sm:gap-2 phone-lg:gap-1.5 transition-opacity duration-150">
                {displayedDocuments.map((document) => (
                   <DocumentCard document={document} key={document.id} />
                ))}

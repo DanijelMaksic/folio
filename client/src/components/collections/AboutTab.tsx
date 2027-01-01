@@ -44,7 +44,7 @@ function AboutTab({ collection }: { collection: Collection }) {
    );
 
    return (
-      <div className="grid grid-cols-2">
+      <div className="grid grid-cols-2 tablet-sm:grid-cols-1">
          <div className="flex flex-col gap-4">
             {description ? (
                <p className="whitespace-pre-wrap wrap-break-word font-serif text-[1rem] leading-relaxed text-stone-800/90 dark:text-stone-300">

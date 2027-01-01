@@ -291,7 +291,7 @@ function DocumentPages() {
 
    return (
       <div
-         className={`max-w-full mx-auto pt-3 pb-12 px-20 mb-6 ${animateIn ? 'page-enter' : ''}`}
+         className={`max-w-full mx-auto pt-3 pb-12 px-20 tablet:px-4 mb-6 ${animateIn ? 'page-enter' : ''}`}
       >
          {collection && isReady && (
             <div className="mt-2">
@@ -360,22 +360,26 @@ function DocumentPages() {
                   currentPage={page}
                   onAddPages={() => setIsAddPagesOpen(true)}
                   onClearAll={handleClearAll}
+                  inputValue={inputValue}
+                  setInputValue={setInputValue}
                >
                   <div className="flex items-center justify-center gap-3">
                      {showControls && (
-                        <>
+                        <div className="flex items-center justify-center gap-3 phone:hidden">
                            <SearchBar
                               placeholder="Search pages..."
                               value={inputValue}
                               onChange={setInputValue}
                            />
 
-                           <TranscriptionFilter
-                              onSetStatus={handleSetStatus}
-                              status={status}
-                           />
+                           <div className="tablet:hidden">
+                              <TranscriptionFilter
+                                 onSetStatus={handleSetStatus}
+                                 status={status}
+                              />
+                           </div>
 
-                           <div className="flex items-center gap-2.5">
+                           <div className="flex items-center gap-2.5 tablet:hidden">
                               <span className="pl-3">
                                  <ArrowUpDown
                                     className="text-stone-500"
@@ -410,7 +414,7 @@ function DocumentPages() {
                                  </DropdownMenuContent>
                               </DropdownMenu>
                            </div>
-                        </>
+                        </div>
                      )}
 
                      <ActionsMenu

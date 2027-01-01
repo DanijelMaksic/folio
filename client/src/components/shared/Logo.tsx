@@ -5,7 +5,7 @@ function Logo({ type }: { type: 'large' | 'small' }) {
    return (
       <Link
          to="/"
-         className={`${type === 'large' ? 'text-4xl' : 'text-xl'} font-bold font-logo tracking-wide text-primary flex items-center gap-1.5`}
+         className={`${type === 'large' ? 'text-4xl' : 'text-xl'} font-bold font-logo tracking-wide text-primary flex items-center gap-1.5 w-fit`}
       >
          <PenTool
             size={type === 'large' ? 32 : 20}

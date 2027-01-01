@@ -41,7 +41,7 @@ export function DocumentCard({
       <Link
          to={`/documents/${id}`}
          data-testid="document-card"
-         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5 phone:h-86' : 'h-86 px-5 py-9'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
+         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5 phone:h-86' : 'h-86 tablet-sm:h-77 phone-lg:h-66 phone:h-60 px-5 py-9 tablet-sm:px-3 tablet-sm:py-7'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
       >
          <span className="absolute inset-0 m-0 bg-linear-to-t from-stone-800 group-hover:from-stone-900 z-10 pointer-events-none transition duration-300 group-hover:saturate-120" />
          {coverImageUrl ? (
@@ -69,9 +69,9 @@ export function DocumentCard({
          )}
          <span />
 
-         <div className="z-20 space-y-0.5">
+         <div className="z-20 space-y-0.5 tablet-sm:-space-y-1.75">
             <div
-               className={`space-x-1 text-stone-300/70 ${type === 'user-page' ? 'text-xs' : 'text-sm'}`}
+               className={`space-x-1 text-stone-300/70 ${type === 'user-page' ? 'text-xs' : 'text-sm phone-lg:text-xs'}`}
             >
                <span>{uploaderName ?? 'Deleted user'}</span>
                <span>•</span>
@@ -89,7 +89,7 @@ export function DocumentCard({
             </div>
 
             <h2
-               className={`text-stone-50 ${type === 'user-page' ? 'text-lg leading-9.5 2xl:leading-9 lg:leading-5.5 md:leading-10' : 'text-xl leading-9.5 2xl:leading-9 lg:leading-6.5 md:leading-10'} font-medium font-title mb-1`}
+               className={`text-stone-50 ${type === 'user-page' ? 'text-lg leading-9.5 laptop:leading-9 tablet:leading-5.5 tablet-sm:leading-10' : 'text-xl phone-lg:text-lg leading-9.5 laptop:leading-9 tablet:leading-6.5 tablet-sm:leading-10'} font-medium font-title mb-1`}
                style={{ textShadow: '2px 2px 12px rgba(0, 0, 0, 1)' }}
             >
                {title.length > 40 ? `${title.slice(0, 40)}...` : title}

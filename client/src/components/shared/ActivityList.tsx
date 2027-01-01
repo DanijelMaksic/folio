@@ -70,55 +70,54 @@ function ActivityList({
             {data.items.map((item) => (
                <li
                   key={item.id}
-                  className="py-3 text-sm border-t last:border-b"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-3 text-sm border-t last:border-b phone:gap-y-1"
                >
-                  <div className="flex items-baseline justify-between gap-4">
-                     <p className="min-w-0 wrap-break-word flex gap-1">
-                        <UserName
-                           username={item.authorUsername}
-                           name={item.authorName}
-                        />{' '}
-                        transcribed{' '}
-                        <Link
-                           to={`/documents/${item.documentId}/pages/${item.pageNumber}`}
-                           className={linkStyle}
-                        >
-                           {item.pageTitle}
-                        </Link>
-                        {showDocumentTitle && (
-                           <>
-                              {' '}
-                              in{' '}
-                              <Link
-                                 to={`/documents/${item.documentId}`}
-                                 className={linkStyle}
-                              >
-                                 {item.documentTitle}
-                              </Link>
-                           </>
-                        )}
-                     </p>
+                  <p className="wrap-break-word leading-6 phone:col-span-2">
+                     <UserName
+                        username={item.authorUsername}
+                        name={item.authorName}
+                     />{' '}
+                     transcribed{' '}
+                     <Link
+                        to={`/documents/${item.documentId}/pages/${item.pageNumber}`}
+                        className={linkStyle}
+                     >
+                        {item.pageTitle}
+                     </Link>
+                     {showDocumentTitle && (
+                        <>
+                           {' '}
+                           in{' '}
+                           <Link
+                              to={`/documents/${item.documentId}`}
+                              className={linkStyle}
+                           >
+                              {item.documentTitle}
+                           </Link>
+                        </>
+                     )}
+                  </p>
 
-                     <Tooltip>
-                        <TooltipTrigger
-                           render={
-                              <span className="text-muted-foreground">
-                                 {timeAgo(item.approvedAt)}
-                              </span>
-                           }
-                        />
-                        <TooltipContent>
-                           <span>{formatDate(item.approvedAt)}</span>
-                        </TooltipContent>
-                     </Tooltip>
-                  </div>
-                  <p className="text-muted-foreground">
+                  <p className="col-start-1 row-start-2 text-muted-foreground">
                      Approved by{' '}
                      <UserName
                         username={item.reviewerUsername}
                         name={item.reviewerName}
                      />
                   </p>
+
+                  <Tooltip>
+                     <TooltipTrigger
+                        render={
+                           <span className="col-start-2 row-start-1 text-muted-foreground phone:row-start-2">
+                              {timeAgo(item.approvedAt)}
+                           </span>
+                        }
+                     />
+                     <TooltipContent>
+                        <span>{formatDate(item.approvedAt)}</span>
+                     </TooltipContent>
+                  </Tooltip>
                </li>
             ))}
          </ul>

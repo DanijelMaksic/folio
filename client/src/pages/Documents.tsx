@@ -272,10 +272,8 @@ export default function Documents() {
                      isProgressSort={isProgressSort}
                   />
                ) : (
-                  <div
-                     className={`mb-12 phone:mx-8 ${animateIn ? 'page-enter' : ''}`}
-                  >
-                     <div className="grid grid-cols-5 laptop:grid-cols-4 gap-3 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 transition-opacity duration-150">
+                  <div className={`mb-12 ${animateIn ? 'page-enter' : ''}`}>
+                     <div className="grid grid-cols-5 laptop:grid-cols-4 gap-3 phone-lg:gap-1.5 phone:gap-1.5 tablet-sm:grid-cols-3 phone:grid-cols-2 transition-opacity duration-150">
                         {documents.map((document) => (
                            <DocumentCard
                               document={document}

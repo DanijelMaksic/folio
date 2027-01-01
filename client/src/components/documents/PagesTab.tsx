@@ -1,8 +1,10 @@
 import PageCard from '@/components/documents/PageCard';
 import AppPagination from '@/components/shared/AppPagination';
 import { ClearFilters } from '@/components/shared/ClearFilters';
+import SearchBar from '@/components/shared/SearchBar';
 import { StatusType } from '@/pages/DocumentPages';
 import { Files, FunnelX, SearchX } from 'lucide-react';
+import { Dispatch } from 'react';
 
 interface Page {
    id: string;
@@ -26,6 +28,8 @@ interface PagesTabProps {
    onAddPages: () => void;
    isMyDocument: boolean;
    onClearAll: () => void;
+   inputValue: string;
+   setInputValue: Dispatch<React.SetStateAction<string>>;
 }
 
 function PagesTab({
@@ -41,11 +45,21 @@ function PagesTab({
    onAddPages,
    isMyDocument,
    onClearAll,
+   inputValue,
+   setInputValue,
 }: PagesTabProps) {
    return (
       <>
          {isReady && (
             <>
+               <div className="hidden phone:block mb-6">
+                  <SearchBar
+                     placeholder="Search pages..."
+                     value={inputValue}
+                     onChange={setInputValue}
+                  />
+               </div>
+
                {isLoadingPages ? (
                   <p>Loading pages...</p>
                ) : !pages.length ? (
@@ -107,7 +121,7 @@ function PagesTab({
                      )}
                   </div>
                ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  <div className="grid phone:grid-cols-2 tablet-sm:grid-cols-3 tablet:grid-cols-4 grid-cols-5 gap-4 tablet-sm:gap-2 phone:gap-1.5">
                      {pages.map((page) => (
                         <PageCard
                            page={page}

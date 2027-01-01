@@ -269,7 +269,7 @@ function CollectionDetails() {
 
    return (
       <div
-         className={`max-w-full pt-3 pb-12 px-20 mb-6 mt-2 ${animateIn ? 'page-enter' : ''}`}
+         className={`max-w-full pt-3 pb-12 px-20 tablet:px-4 mb-6 mt-2 ${animateIn ? 'page-enter' : ''}`}
       >
          <h1 className="text-2xl font-semibold">{collection.title}</h1>
 
@@ -293,19 +293,21 @@ function CollectionDetails() {
                <div className="flex items-center justify-end gap-3">
                   {' '}
                   {showControls && (
-                     <>
+                     <div className="flex items-center justify-end gap-3 phone:hidden">
                         <SearchBar
                            placeholder="Search documents..."
                            value={search}
                            onChange={setSearch}
                         />
 
-                        <DocTranscribedFilter
-                           onSetStatus={handleSetStatus}
-                           status={status}
-                        />
+                        <div className="tablet:hidden">
+                           <DocTranscribedFilter
+                              onSetStatus={handleSetStatus}
+                              status={status}
+                           />{' '}
+                        </div>
 
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2.5 tablet:hidden">
                            <span className="pl-3">
                               <ArrowUpDown
                                  className="text-stone-500"
@@ -340,7 +342,7 @@ function CollectionDetails() {
                               </DropdownMenuContent>
                            </DropdownMenu>
                         </div>
-                     </>
+                     </div>
                   )}
                   <ActionsMenu
                      show={canTranscribe && (isMyCollection || editor)}

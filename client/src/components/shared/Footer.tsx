@@ -33,7 +33,7 @@ function Footer() {
         ];
 
    return (
-      <footer className="bg-background border-t dark:border-none px-20 phone:px-4 py-6 dark:bg-muted">
+      <footer className="bg-background border-t dark:border-none px-20 tablet:px-4 py-6 dark:bg-muted">
          <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4">
             <div className="max-w-sm">
                <Logo type="small" />
@@ -54,9 +54,12 @@ function Footer() {
             </div>
 
             <nav aria-label="Footer">
-               <ul className="flex flex-wrap items-center gap-x-6 phone:justify-center gap-y-2">
+               <ul className="flex flex-wrap items-center phone:justify-center gap-y-2  gap-x-6 tablet:gap-x-3">
                   {[...explore, ...account].map((link) => (
-                     <li key={link.to + link.label}>
+                     <li
+                        key={link.to + link.label}
+                        className="tablet:not-last:after:ml-3 tablet:not-last:after:text-muted-foreground tablet:not-last:after:content-['·']"
+                     >
                         <Link
                            to={link.to}
                            className={linkStyle}
