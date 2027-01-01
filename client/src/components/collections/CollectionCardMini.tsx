@@ -34,7 +34,7 @@ export function CollectionCardMini({
             <span className="absolute inset-0 z-30 rounded-xl ring-3 ring-inset ring-transparent group-hover:ring-primary pointer-events-none transition" />
          )}
 
-         <div className="grid grid-cols-[2.5fr_1fr]">
+         <div className="grid grid-cols-[2.5fr_1fr] phone:grid-cols-1">
             <div className="flex flex-col justify-between w-full">
                <div className="z-20 space-y-0.5 px-8 py-5">
                   <div
@@ -78,7 +78,7 @@ export function CollectionCardMini({
             </div>
 
             {coverImageUrl ? (
-               <div className="relative h-50 overflow-hidden">
+               <div className="relative h-50 phone-lg:h-40 phone:hidden overflow-hidden">
                   <img
                      src={detail(coverImageUrl, 450)}
                      alt=""
@@ -95,7 +95,7 @@ export function CollectionCardMini({
                </div>
             ) : (
                <div
-                  className={`h-50 flex flex-col items-center justify-center gap-1 ${
+                  className={`h-50 phone-lg:h-40 phone:hidden flex flex-col items-center justify-center gap-1 ${
                      collection.id === selectedId
                         ? ' bg-teal-600/30 dark:bg-teal-900/80 text-teal-600/60 dark:text-teal-600/75'
                         : 'bg-stone-300 dark:bg-stone-800 text-stone-400 dark:text-stone-700'

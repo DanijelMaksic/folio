@@ -107,7 +107,7 @@ function DashboardLayout() {
             className="min-h-0 min-w-0 flex-1 overflow-y-auto pb-20"
          >
             <div
-               className={`pt-8 pr-18 phone-lg:pr-4 pb-16 pl-12 phone-lg:pl-4 ${pathname === '/dashboard' ? 'max-w-7xl' : 'max-w-4xl'}`}
+               className={`pt-8 pr-32 laptop:pr-18 tablet-sm:pr-6 phone:pr-4 pb-16 pl-12 tablet-sm:pl-6 phone:pl-4 ${pathname === '/dashboard' ? 'max-w-7xl' : 'max-w-4xl'}`}
             >
                <Outlet />
             </div>

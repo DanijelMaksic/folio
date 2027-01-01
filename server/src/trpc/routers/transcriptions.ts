@@ -571,6 +571,7 @@ export const transcriptionsRouter = router({
                createdAt: transcriptions.createdAt,
                updatedAt: transcriptions.updatedAt,
                username: user.username,
+               authorName: user.name,
                userAvatar: user.image,
             })
             .from(transcriptions)

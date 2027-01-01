@@ -41,7 +41,7 @@ export function DocumentCard({
       <Link
          to={`/documents/${id}`}
          data-testid="document-card"
-         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5 phone:h-86' : 'h-86 tablet-sm:h-77 phone-lg:h-66 phone:h-60 px-5 py-9 tablet-sm:px-3 tablet-sm:py-7'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
+         className={`relative flex flex-col justify-between ${type === 'user-page' ? 'h-70 px-4 py-7.5 phone:py-6 phone:h-56' : 'h-86 tablet-sm:h-77 phone-lg:h-66 phone:h-56 px-5 py-9 tablet-sm:px-3 tablet-sm:py-7'} rounded-xl group transition duration-300 overflow-hidden border-3 border-transparent hover:border-primary`}
       >
          <span className="absolute inset-0 m-0 bg-linear-to-t from-stone-800 group-hover:from-stone-900 z-10 pointer-events-none transition duration-300 group-hover:saturate-120" />
          {coverImageUrl ? (
@@ -71,7 +71,7 @@ export function DocumentCard({
 
          <div className="z-20 space-y-0.5 tablet-sm:-space-y-1.75">
             <div
-               className={`space-x-1 text-stone-300/70 ${type === 'user-page' ? 'text-xs' : 'text-sm phone-lg:text-xs'}`}
+               className={`space-x-1 text-stone-300/70 phone:text-stone-300/90 ${type === 'user-page' ? 'text-xs' : 'text-sm phone-lg:text-xs'}`}
             >
                <span>{uploaderName ?? 'Deleted user'}</span>
                <span>•</span>
@@ -111,7 +111,7 @@ export function DocumentCard({
                      percentComplete === 0 && needsReview === 0
                         ? 'text-stone-400'
                         : 'text-teal-300'
-                  } ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 py-1.5 text-xs'}`}
+                  } ${type === 'user-page' ? 'ml-4 py-1 text-[0.68rem]' : 'ml-5 tablet-sm:ml-3 py-1.5 text-xs'}`}
                >
                   {percentComplete > 0
                      ? `${percentComplete}% Complete`

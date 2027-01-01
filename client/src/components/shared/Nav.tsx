@@ -136,8 +136,8 @@ function Nav() {
                                     {user.username[0]}
                                  </span>
                               )}
-                              <span className="text-sm font-medium max-w-32 truncate">
-                                 {user.username}
+                              <span className="text-sm font-medium max-w-32 truncate phone:hidden">
+                                 {user.name}
                               </span>
                               <ChevronDown className="size-4 text-muted-foreground" />
                            </button>
@@ -151,13 +151,13 @@ function Nav() {
                                  navigate(`/users/${user.username}`)
                               }
                            >
-                              <User className="text-muted-foreground" />
+                              <User className="text-muted-foreground phone:size-5" />
                               Profile
                            </DropdownMenuItem>
                            <DropdownMenuItem
                               onClick={() => navigate('/dashboard/settings')}
                            >
-                              <Settings className="text-muted-foreground" />
+                              <Settings className="text-muted-foreground phone:size-5" />
                               Profile settings
                            </DropdownMenuItem>
                            {isEditor(user.globalRole) && (
@@ -169,7 +169,7 @@ function Nav() {
                                        navigate('/dashboard/review')
                                     }
                                  >
-                                    <ListChecks className="text-muted-foreground" />
+                                    <ListChecks className="text-muted-foreground phone:size-5" />
                                     Review queue
                                  </DropdownMenuItem>
                               </>
@@ -178,7 +178,7 @@ function Nav() {
                            <DropdownMenuItem
                               onClick={() => navigate('/dashboard/categories')}
                            >
-                              <Tag className="text-muted-foreground" />
+                              <Tag className="text-muted-foreground phone:size-5" />
                               Categories
                            </DropdownMenuItem>
 
@@ -186,7 +186,7 @@ function Nav() {
                               <DropdownMenuItem
                                  onClick={() => navigate('/dashboard/roles')}
                               >
-                                 <KeyRound className="text-muted-foreground" />
+                                 <KeyRound className="text-muted-foreground phone:size-5" />
                                  Role management
                               </DropdownMenuItem>
                            )}
@@ -206,7 +206,7 @@ function Nav() {
                                  })
                               }
                            >
-                              <LogOut className="text-muted-foreground" />
+                              <LogOut className="text-muted-foreground phone:size-5" />
                               Sign out
                            </DropdownMenuItem>
                         </DropdownMenuGroup>

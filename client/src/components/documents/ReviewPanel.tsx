@@ -58,7 +58,7 @@ function ReviewPanel({
 
    return (
       <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto rounded-md shadow-lg bg-background dark:bg-input/30 px-6 py-4">
-         <div className="flex shrink-0 items-center justify-between gap-6 border-b pb-3">
+         <div className="flex phone:flex-col shrink-0 items-center justify-between gap-6 border-b pb-3 phone:gap-3">
             <h2 className="font-semibold text-lg ">Review Transcription</h2>
 
             <div className="flex items-center gap-3">
@@ -66,15 +66,19 @@ function ReviewPanel({
                   type="button"
                   variant="destructive"
                   onClick={() => setIsRejectOpen(true)}
-                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200"
+                  className="text-red-600 dark:bg-red-900 focus:bg-red-100 focus:text-red-700 transition-all dark:hover:bg-red-950 dark:text-red-200 phone:text-[1rem]"
                >
                   Reject
                </Button>
 
+               <span className="text-muted-foreground hidden phone:block">
+                  or
+               </span>
+
                <Button
                   onClick={() => setIsApproveOpen(true)}
                   type="button"
-                  className="dark:font-semibold"
+                  className="dark:font-semibold phone:text-[1rem]"
                >
                   Approve
                </Button>

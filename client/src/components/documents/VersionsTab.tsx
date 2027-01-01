@@ -144,7 +144,7 @@ function VersionsTab() {
                                  to={`/users/${v.authorUsername}`}
                                  className="text-primary hover:underline underline-offset-4"
                               >
-                                 {v.authorUsername}
+                                 {v.authorName}
                               </Link>
                            ) : (
                               'Deleted user'
@@ -158,7 +158,7 @@ function VersionsTab() {
                                  to={`/users/${v.approverUsername}`}
                                  className="text-primary hover:underline underline-offset-4"
                               >
-                                 {v.approverUsername}
+                                 {v.approverName}
                               </Link>
                            ) : (
                               'Deleted user'

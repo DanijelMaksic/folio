@@ -58,7 +58,7 @@ function CollectionPicker({
             if (!open) onClose();
          }}
       >
-         <DialogContent className="min-w-160 max-h-160 sm:max-w-md">
+         <DialogContent className="min-w-160 max-h-160 phone-lg:min-w-0 sm:max-w-md">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
                   Add to collection

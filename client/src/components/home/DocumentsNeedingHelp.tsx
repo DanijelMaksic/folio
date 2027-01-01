@@ -41,20 +41,21 @@ function DocumentsNeedingHelp() {
                   className="mt-8 grid-cols-4 gap-6"
                />
             ) : (
-               <ul className="mt-4 grid grid-cols-4 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 gap-6 phone:mx-8">
-                  {documents.map((document) => (
-                     <li key={document.id}>
-                        <DocumentCard document={document} />
-                     </li>
-                  ))}
-
+               <>
+                  <ul className="mt-4 grid grid-cols-4 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 gap-6 phone:gap-2">
+                     {documents.map((document) => (
+                        <li key={document.id}>
+                           <DocumentCard document={document} />
+                        </li>
+                     ))}
+                  </ul>
                   <Link
                      to="/documents?status=in-progress&sort=most-completed"
-                     className="font-semibold hidden phone:block text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition justify-self-center"
+                     className="font-semibold hidden phone:block text-primary border border-primary rounded-md px-4 py-3 w-fit hover:bg-primary hover:text-primary-foreground transition justify-self-center mt-6"
                   >
                      View all documents
                   </Link>
-               </ul>
+               </>
             )}
          </div>
       </section>

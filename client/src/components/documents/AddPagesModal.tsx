@@ -137,7 +137,7 @@ function AddPagesModal({ documentId, onSuccess, onClose }: AddPagesModalProps) {
             if (!open) onClose();
          }}
       >
-         <DialogContent className="min-w-xl sm:max-w-md">
+         <DialogContent className="min-w-xl sm:max-w-md phone-lg:min-w-0">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
                   Add pages

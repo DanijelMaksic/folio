@@ -59,7 +59,7 @@ function ReviewPage() {
 
    return (
       <div
-         className={`max-w-full mx-auto py-6 px-20 space-y-3 mb-12.5 ${animateIn ? 'page-enter' : ''}`}
+         className={`max-w-full mx-auto py-6 px-20 tablet:px-4 space-y-3 mb-12.5 ${animateIn ? 'page-enter' : ''}`}
       >
          <Breadcrumb>
             <BreadcrumbList>
@@ -95,14 +95,14 @@ function ReviewPage() {
             </BreadcrumbList>
          </Breadcrumb>
 
-         <div className="flex items-center justify-between gap-3">
+         <div className="flex phone:flex-col phone:items-start items-center justify-between gap-3">
             <h1 className="text-2xl font-semibold">{page?.title}</h1>
 
             <p className="text-sm text-muted-foreground">
-               Submitted by{' '}
+               Submitted by:{' '}
                {submittedTranscription ? (
                   <Link
-                     className="font-medium text-foreground hover:underline underline-offset-4 hover:text-primary"
+                     className="font-medium hover:underline underline-offset-4 text-primary"
                      to={`/users/${submittedTranscription.user?.username}`}
                   >
                      {submittedTranscription.user?.name}
@@ -113,7 +113,7 @@ function ReviewPage() {
             </p>
          </div>
 
-         <div className="grid grid-cols-2 gap-4 items-start">
+         <div className="grid grid-cols-2 tablet-sm:hidden gap-4 items-start">
             <div className="sticky top-24">
                <PageViewer page={page} />
             </div>
@@ -128,6 +128,23 @@ function ReviewPage() {
             ) : (
                <span></span>
             )}
+         </div>
+
+         <div className="tablet-sm:grid grid-cols-1 hidden gap-4 items-start">
+            {isEditor(session?.user?.globalRole) && page ? (
+               documentId &&
+               submittedTranscription && (
+                  <ReviewPanel
+                     submittedTranscription={submittedTranscription}
+                  />
+               )
+            ) : (
+               <span></span>
+            )}
+
+            <div className="sticky top-24">
+               <PageViewer page={page} />
+            </div>
          </div>
       </div>
    );

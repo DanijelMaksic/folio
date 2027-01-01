@@ -21,7 +21,10 @@ export function RecentDocuments({ documents, isLoading }: Props) {
    }
 
    return (
-      <div className="grid grid-cols-5 tablet:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 gap-3 mx-8">
+      <div
+         className="grid grid-cols-5 laptop-sm:grid-cols-4 tablet:grid-cols-3 phone:grid-cols-2 gap-3 phone-lg:gap-2 phone:gap-1.5
+      "
+      >
          {documents.map((doc) => (
             <DocumentCard key={doc.id} document={doc} type="user-page" />
          ))}

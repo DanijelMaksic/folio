@@ -43,7 +43,7 @@
 
 @custom-variant desktop (@media (min-width: 1919px));
 @custom-variant laptop (@media (max-width: 1580px));
-@custom-variant laptop-sm (@media (max-width: 1290px));
+@custom-variant laptop-sm (@media (max-width: 1291px));
 @custom-variant tablet (@media (max-width: 1024px));
 @custom-variant tablet-sm (@media (max-width: 768px));
 @custom-variant phone-lg (@media (max-width: 640px));

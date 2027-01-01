@@ -71,7 +71,7 @@ function PreviewCard({
          {!!count && (
             <Link
                to={to}
-               className="text-sm text-primary underline-offset-4 hover:underline self-center hidden phone:block"
+               className="text-sm text-primary underline-offset-4 hover:underline self-center hidden phone:block phone:self-end"
             >
                View all
             </Link>
@@ -156,10 +156,8 @@ function ReviewPreview({ count }: { count: number | null }) {
                      <Tooltip>
                         <TooltipTrigger
                            render={
-                              <span className="inline-block w-fit">
-                                 <Button
-                                    disabled={session?.user.id === item.userId}
-                                 >
+                              <span className="inline-block w-fit phone:w-full">
+                                 <Button disabled className="phone:w-full">
                                     Review
                                  </Button>
                               </span>
@@ -177,7 +175,7 @@ function ReviewPreview({ count }: { count: number | null }) {
                            )
                         }
                         disabled={session?.user.id === item.userId}
-                        className="dark:font-semibold"
+                        className="dark:font-semibold phone:w-full"
                      >
                         Review
                      </Button>
@@ -190,11 +188,11 @@ function ReviewPreview({ count }: { count: number | null }) {
                   key={item.id}
                   className="dark:bg-input/50 bg-accent border border-stone-200 dark:border-none px-4 rounded-md"
                >
-                  {isOwn ? (
-                     <div className={rowStyle}>{content}</div>
-                  ) : (
-                     <div className={rowStyle}>{content}</div>
-                  )}
+                  <div
+                     className={`${rowStyle} phone:flex-col phone:items-stretch`}
+                  >
+                     {content}
+                  </div>
                </li>
             );
          })}
@@ -226,10 +224,23 @@ function RoleRequestPreview({ count }: { count: number | null }) {
          {data.map((request) => (
             <li
                key={request.id}
-               className={`${rowStyle}dark:bg-input/50 bg-accent border border-stone-200 dark:border-none px-4 rounded-md`}
+               className={`${rowStyle} phone:flex phone:flex-col dark:bg-input/50 bg-accent border border-stone-200 dark:border-none px-4 rounded-md`}
             >
-               <div className="flex flex-col">
-                  <div className="flex items-center gap-1">
+               <div className="flex flex-col phone:self-start">
+                  <div className="flex items-center gap-1 phone:gap-0 flex-wrap">
+                     <Tooltip>
+                        <TooltipTrigger
+                           render={
+                              <span className="text-muted-foreground text-sm w-fit first-letter:uppercase phone:mr-1">
+                                 {timeAgo(request.createdAt)}
+                              </span>
+                           }
+                        />
+                        <TooltipContent>
+                           <span>{formatDate(request.createdAt)}</span>
+                        </TooltipContent>
+                     </Tooltip>
+
                      <Link
                         to={`/users/${request.username}`}
                         className="truncate font-medium hover:text-primary hover:underline underline-offset-4"
@@ -237,28 +248,15 @@ function RoleRequestPreview({ count }: { count: number | null }) {
                         {request.name}
                      </Link>
                      <span className="text-muted-foreground">
-                        wants to be {request.requestedRole}
+                        requested to be {request.requestedRole}
                      </span>
                   </div>
-
-                  <Tooltip>
-                     <TooltipTrigger
-                        render={
-                           <span className="text-muted-foreground text-sm w-fit">
-                              {timeAgo(request.createdAt)}
-                           </span>
-                        }
-                     />
-                     <TooltipContent>
-                        <span>{formatDate(request.createdAt)}</span>
-                     </TooltipContent>
-                  </Tooltip>
                </div>
 
                <Button
                   onClick={() => navigate(`/dashboard/roles`)}
                   disabled={session?.user.id === request.userId}
-                  className="dark:font-semibold"
+                  className="dark:font-semibold phone:w-full"
                >
                   Review
                </Button>

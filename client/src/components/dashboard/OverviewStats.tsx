@@ -34,7 +34,9 @@ export function OverviewStats({ stats, isLoading }: Props) {
 
    return (
       <div className="space-y-4 rounded-lg border bg-background p-5 dark:border-none dark:bg-muted">
-         <div className="flex flex-wrap items-end justify-between gap-4">
+         <div
+            className={`flex flex-wrap items-end justify-between gap-4 ${total === 0 ? 'phone:hidden' : ''}`}
+         >
             <p>
                <span className="text-4xl font-semibold tabular-nums">
                   {total}

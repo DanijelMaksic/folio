@@ -50,7 +50,7 @@ export function SuggestionNotifications() {
                return (
                   <li
                      key={n.id}
-                     className="flex items-center gap-3 rounded-lg border dark:border-none bg-accent dark:bg-input/50 p-4"
+                     className="flex items-center gap-3 rounded-lg border dark:border-none bg-accent dark:bg-input/50 p-4 phone:flex-wrap"
                   >
                      {approved ? (
                         <Check className="mt-0.5 size-5 shrink-0 text-primary" />
@@ -83,6 +83,7 @@ export function SuggestionNotifications() {
                         variant="outline"
                         size="sm"
                         disabled={dismiss.isPending}
+                        className="phone:basis-full"
                         onClick={() => dismiss.mutate({ id: n.id })}
                      >
                         Dismiss

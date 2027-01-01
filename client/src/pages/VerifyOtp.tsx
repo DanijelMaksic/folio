@@ -53,7 +53,7 @@ export default function VerifyOtp() {
    };
 
    return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen phone:mx-4 flex items-center justify-center">
          <img
             src={HERO_IMAGE}
             alt=""

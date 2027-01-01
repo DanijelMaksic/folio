@@ -66,7 +66,7 @@ function OverviewTab() {
                                  to={`/users/${approvedTranscription.username}`}
                                  className="font-semibold hover:underline text-primary underline-offset-4"
                               >
-                                 {approvedTranscription.username}
+                                 {approvedTranscription.authorName}
                               </Link>
                            ) : (
                               <span className="text-muted-foreground">

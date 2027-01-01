@@ -91,7 +91,7 @@ function UserDocumentsTab({ userId, isMe }: { userId: string; isMe: boolean }) {
                )}
             </div>
          ) : (
-            <div className="grid grid-cols-4 tablet-sm:grid-cols-3 phone-lg:grid-cols-2 phone:grid-cols-1 gap-4 phone:mx-6">
+            <div className="grid grid-cols-4 tablet-sm:grid-cols-3 phone:grid-cols-2 gap-3 phone-lg:gap-2 phone:gap-1.5">
                {documents.map((d) => (
                   <DocumentCard key={d.id} document={d} type="user-page" />
                ))}

@@ -75,7 +75,7 @@ function DocumentPicker({
             if (!open) onClose();
          }}
       >
-         <DialogContent className="min-w-160 max-h-160 sm:max-w-md gap-4">
+         <DialogContent className="min-w-160 max-h-160 sm:max-w-md phone-lg:min-w-0 gap-4">
             <DialogHeader>
                <DialogTitle className="text-lg font-semibold">
                   Manage collection documents
@@ -112,7 +112,7 @@ function DocumentPicker({
                   ) : (
                      <ul
                         className={cn(
-                           'scrollbar grid grid-cols-4 gap-3 overflow-y-auto pr-2 max-h-90',
+                           'scrollbar grid grid-cols-4 phone-lg:grid-cols-3 phone:grid-cols-2 gap-3 overflow-y-auto pr-2 max-h-90',
                            animateIn && 'page-enter',
                         )}
                      >
