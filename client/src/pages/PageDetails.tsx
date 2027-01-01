@@ -47,6 +47,7 @@ import {
    PanelLeft,
    PanelRight,
    PanelTop,
+   SlidersHorizontal,
 } from 'lucide-react';
 import NotesAndQuestions from '@/components/documents/NotesAndQuestions';
 import { Button } from '@/components/ui/button';
@@ -259,9 +260,75 @@ function PageDetails() {
             ${
                focusMode
                   ? 'flex h-full flex-col px-6 pt-3 pb-4'
-                  : 'max-w-full mx-auto py-3 px-20 mb-3'
+                  : 'max-w-full mx-auto py-3 px-20 tablet:px-4 mb-3'
             }`}
       >
+         <div className="hidden phone:block mb-4">
+            <div className="flex items-center justify-between gap-3 text-sm">
+               <Button variant="outline">
+                  <SlidersHorizontal />
+                  Controls
+               </Button>
+
+               <div className="flex items-center gap-3">
+                  <Pagination className="border w-fit rounded-md border-border py-1 phone:py-1.5 px-1 dark:bg-input/30 bg-white">
+                     <PaginationContent>
+                        <PaginationItem className="flex items-center pr-0.5">
+                           <button
+                              onClick={(e) => {
+                                 e.preventDefault();
+                                 if (page.pageNumber > 1)
+                                    navigate(
+                                       `/documents/${documentId}/pages/${page.pageNumber - 1}`,
+                                    );
+                              }}
+                              aria-disabled={page.pageNumber === 1}
+                              className={
+                                 page.pageNumber === 1
+                                    ? 'pointer-events-none opacity-30 px-1 py-0.5'
+                                    : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_1%)] rounded-sm px-1 py-0.5 '
+                              }
+                           >
+                              <ChevronLeft size={22} />
+                           </button>
+                        </PaginationItem>
+
+                        <PaginationItem className="flex items-center border-l border-border pl-1.5">
+                           <button
+                              onClick={(e) => {
+                                 e.preventDefault();
+                                 if (page.pageNumber < pageCount)
+                                    navigate(
+                                       `/documents/${documentId}/pages/${page.pageNumber + 1}`,
+                                    );
+                              }}
+                              aria-disabled={page.pageNumber === pageCount}
+                              className={
+                                 page.pageNumber === pageCount
+                                    ? 'pointer-events-none opacity-30 px-1 py-0.5'
+                                    : 'hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_1%)] rounded-sm px-1 py-0.5'
+                              }
+                           >
+                              <ChevronRight size={22} />
+                           </button>
+                        </PaginationItem>
+                     </PaginationContent>
+                  </Pagination>
+
+                  {!focusMode && (
+                     <ActionsMenu
+                        show={canTranscribe && (isMyPage || editor)}
+                        onReplaceImage={() => setIsReplaceImageOpen(true)}
+                        onEdit={() => setIsEditOpen(true)}
+                        onDelete={() => setIsDeleteOpen(true)}
+                        isMyPage={isMyPage}
+                        editor={editor}
+                     />
+                  )}
+               </div>
+            </div>
+         </div>
+
          {!focusMode && (
             <>
                <div className="mt-2">
@@ -324,88 +391,92 @@ function PageDetails() {
                   focusMode={focusMode}
                   pageTitle={page.title}
                >
-                  <div className="flex items-center justify-center gap-3 text-sm">
+                  <div className="flex items-center justify-center gap-3 text-sm phone:hidden">
                      {canFocus && (
-                        <DropdownMenu modal={false}>
-                           <DropdownMenuTrigger
-                              render={
-                                 <Button
-                                    variant="outline"
-                                    className="justify-between min-w-50"
-                                 >
-                                    {imagePosition === 'left' && (
-                                       <>{imageLeft}</>
-                                    )}
-                                    {imagePosition === 'right' && (
-                                       <>{imageRight}</>
-                                    )}
-                                    {imagePosition === 'top' && <>{imageTop}</>}
-                                    {imagePosition === 'bottom' && (
-                                       <>{imageBottom}</>
-                                    )}
-                                    <ChevronDown className="size-4 text-muted-foreground" />
-                                 </Button>
-                              }
-                           />
+                        <div className="flex items-center justify-center gap-3 text-sm tablet-sm:hidden">
+                           <DropdownMenu modal={false}>
+                              <DropdownMenuTrigger
+                                 render={
+                                    <Button
+                                       variant="outline"
+                                       className="justify-between min-w-50"
+                                    >
+                                       {imagePosition === 'left' && (
+                                          <>{imageLeft}</>
+                                       )}
+                                       {imagePosition === 'right' && (
+                                          <>{imageRight}</>
+                                       )}
+                                       {imagePosition === 'top' && (
+                                          <>{imageTop}</>
+                                       )}
+                                       {imagePosition === 'bottom' && (
+                                          <>{imageBottom}</>
+                                       )}
+                                       <ChevronDown className="size-4 text-muted-foreground" />
+                                    </Button>
+                                 }
+                              />
 
-                           <DropdownMenuContent>
-                              <DropdownMenuGroup>
-                                 <DropdownMenuItem
-                                    onClick={() => setImagePosition('left')}
-                                 >
-                                    {imageLeft}
+                              <DropdownMenuContent>
+                                 <DropdownMenuGroup>
+                                    <DropdownMenuItem
+                                       onClick={() => setImagePosition('left')}
+                                    >
+                                       {imageLeft}
 
-                                    {imagePosition === 'left' && (
-                                       <Check className="ml-auto size-4" />
-                                    )}
-                                 </DropdownMenuItem>
-                                 <DropdownMenuItem
-                                    onClick={() => setImagePosition('right')}
-                                    className="flex items-center"
-                                 >
-                                    {imageRight}
-                                    {imagePosition === 'right' && (
-                                       <Check className="ml-auto size-4" />
-                                    )}
-                                 </DropdownMenuItem>
-                                 <DropdownMenuItem
-                                    onClick={() => setImagePosition('top')}
-                                    className="flex items-center"
-                                 >
-                                    {imageTop}
-                                    {imagePosition === 'top' && (
-                                       <Check className="ml-auto size-4" />
-                                    )}
-                                 </DropdownMenuItem>
-                                 <DropdownMenuItem
-                                    onClick={() => setImagePosition('bottom')}
-                                    className="flex items-center"
-                                 >
-                                    {imageBottom}
-                                    {imagePosition === 'bottom' && (
-                                       <Check className="ml-auto size-4" />
-                                    )}
-                                 </DropdownMenuItem>
-                              </DropdownMenuGroup>
-                           </DropdownMenuContent>
-                        </DropdownMenu>
-                     )}
+                                       {imagePosition === 'left' && (
+                                          <Check className="ml-auto size-4" />
+                                       )}
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                       onClick={() => setImagePosition('right')}
+                                       className="flex items-center"
+                                    >
+                                       {imageRight}
+                                       {imagePosition === 'right' && (
+                                          <Check className="ml-auto size-4" />
+                                       )}
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                       onClick={() => setImagePosition('top')}
+                                       className="flex items-center"
+                                    >
+                                       {imageTop}
+                                       {imagePosition === 'top' && (
+                                          <Check className="ml-auto size-4" />
+                                       )}
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                       onClick={() =>
+                                          setImagePosition('bottom')
+                                       }
+                                       className="flex items-center"
+                                    >
+                                       {imageBottom}
+                                       {imagePosition === 'bottom' && (
+                                          <Check className="ml-auto size-4" />
+                                       )}
+                                    </DropdownMenuItem>
+                                 </DropdownMenuGroup>
+                              </DropdownMenuContent>
+                           </DropdownMenu>
 
-                     {canFocus && (
-                        <Button
-                           variant="outline"
-                           onClick={() => setFocusMode(!focusMode)}
-                        >
-                           {focusMode ? (
-                              <>
-                                 <Minimize2 /> Minimize
-                              </>
-                           ) : (
-                              <>
-                                 <Maximize2 /> Maximize
-                              </>
-                           )}
-                        </Button>
+                           <Button
+                              variant="outline"
+                              onClick={() => setFocusMode(!focusMode)}
+                           >
+                              {focusMode ? (
+                                 <>
+                                    <Minimize2 /> Minimize
+                                 </>
+                              ) : (
+                                 <>
+                                    <Maximize2 /> Maximize
+                                 </>
+                              )}
+                           </Button>
+                        </div>
                      )}
 
                      <Pagination className="border rounded-md border-border py-1 px-1 dark:bg-input/30 bg-white">

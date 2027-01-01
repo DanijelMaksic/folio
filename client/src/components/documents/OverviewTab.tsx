@@ -51,7 +51,7 @@ function OverviewTab() {
          <div className={panelCell}>
             {approvedTranscription ? (
                <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto rounded-md shadow-lg bg-background dark:bg-input/30 px-6 py-4">
-                  <div className="flex shrink-0 items-center justify-between gap-6 border-b pb-3">
+                  <div className="flex phone:flex-col phone:items-start phone:gap-2 shrink-0 items-center justify-between gap-6 border-b pb-3">
                      <h2 className="text-lg font-medium">Transcription</h2>
 
                      {user?.id === approvedTranscription.userId ? (
@@ -59,7 +59,7 @@ function OverviewTab() {
                            Your transcription
                         </p>
                      ) : (
-                        <div>
+                        <div className="phone:text-muted-foreground">
                            <span>Transcribed by: </span>
                            {approvedTranscription.username ? (
                               <Link

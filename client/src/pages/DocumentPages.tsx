@@ -372,14 +372,14 @@ function DocumentPages() {
                               onChange={setInputValue}
                            />
 
-                           <div className="tablet:hidden">
+                           <div className="tablet-sm:hidden">
                               <TranscriptionFilter
                                  onSetStatus={handleSetStatus}
                                  status={status}
                               />
                            </div>
 
-                           <div className="flex items-center gap-2.5 tablet:hidden">
+                           <div className="flex items-center gap-2.5 tablet-sm:hidden">
                               <span className="pl-3">
                                  <ArrowUpDown
                                     className="text-stone-500"

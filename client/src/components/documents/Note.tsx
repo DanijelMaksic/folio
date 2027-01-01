@@ -89,7 +89,7 @@ function Note({ note }: { note: NoteData }) {
    return (
       <div className="flex gap-3">
          {avatar ? (
-            <div>
+            <div className="phone:hidden">
                <Link to={`/users/${username}`}>
                   <img
                      src={avatar}
@@ -102,7 +102,7 @@ function Note({ note }: { note: NoteData }) {
          ) : (
             <Link
                to={`/users/${username}`}
-               className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase hover:border-primary transition"
+               className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase hover:border-primary transition phone:hidden"
             >
                {name[0]}
             </Link>
@@ -114,6 +114,25 @@ function Note({ note }: { note: NoteData }) {
             <div
                className={`flex items-center gap-1.5 text-sm ${isEditing ? 'mb-2' : ''}`}
             >
+               {avatar ? (
+                  <div className="hidden phone:block">
+                     <Link to={`/users/${username}`}>
+                        <img
+                           src={avatar}
+                           referrerPolicy="no-referrer"
+                           alt={`${name}'s avatar`}
+                           className="group relative size-9 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 hover:border-primary transition"
+                        />
+                     </Link>
+                  </div>
+               ) : (
+                  <Link
+                     to={`/users/${username}`}
+                     className="phone:flex size-9 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase hover:border-primary transition hidden"
+                  >
+                     {name[0]}
+                  </Link>
+               )}
                <Link
                   to={`/users/${username}`}
                   className="font-semibold hover:underline underline-offset-4 hover:text-primary"
@@ -200,7 +219,7 @@ function Note({ note }: { note: NoteData }) {
                   </div>
                </form>
             ) : (
-               <p className="whitespace-pre-wrap wrap-break-word">
+               <p className="whitespace-pre-wrap wrap-break-word phone:mt-1">
                   {note.content}
                </p>
             )}

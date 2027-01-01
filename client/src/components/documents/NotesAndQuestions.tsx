@@ -116,10 +116,10 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                      referrerPolicy="no-referrer"
                      src={session.user.image}
                      alt={`${session.user?.name || session.user.username}'s avatar`}
-                     className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 self-start mt-8"
+                     className="group relative size-12 overflow-hidden rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none border-2 self-start mt-8 phone:hidden"
                   />
                ) : (
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase self-start mt-8">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-full border bg-background dark:bg-muted text-sm font-medium uppercase self-start mt-8 phone:hidden">
                      {session?.user.name[0]}
                   </div>
                )}
@@ -129,7 +129,7 @@ function NotesAndQuestions({ pageId }: { pageId: string }) {
                   onSubmit={handleSubmit(({ content }) =>
                      create.mutate({ pageId, content }),
                   )}
-                  className={`my-8 rounded-md flex-1 bg-secondary border dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
+                  className={`my-8 rounded-md flex-1 bg-accent border dark:bg-muted/20 ${create.isPending ? 'pointer-events-none opacity-65' : ''}`}
                >
                   <Textarea
                      rows={expanded ? 3 : 1}

@@ -33,7 +33,7 @@ function TranscriptionPanelActions({
    isSubmitting,
 }: Props) {
    return (
-      <div className="flex gap-2 items-center justify-end shrink-0">
+      <div className="flex gap-2 items-center phone: justify-end shrink-0">
          {' '}
          {!isSubmitted && (
             <>

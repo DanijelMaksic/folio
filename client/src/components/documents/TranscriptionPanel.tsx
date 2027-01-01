@@ -274,11 +274,12 @@ function TranscriptionPanel({
             focusMode ? 'min-h-0' : ''
          }`}
       >
-         <div className="grid grid-cols-[auto_auto] justify-between gap-6 @max-lg:grid-cols-1 @max-lg:gap-3 items-center">
-            <div className="flex items-center gap-6">
-               <div className="text-lg font-medium pt-1 flex items-center gap-3">
+         <div className="grid grid-cols-[auto_auto] justify-between gap-6 @max-lg:grid-cols-1 @max-lg:gap-3 tablet-sm:grid-cols-1 tablet-sm:gap-3 items-center">
+            {' '}
+            <div className="flex tablet-sm:flex-col tablet-sm:items-baseline tablet-sm:gap-3 items-center gap-6">
+               <div className="text-lg font-medium pt-1 flex items-center gap-3 tablet-sm:self-stretch">
+                  {' '}
                   <span>Transcription</span>
-
                   {preview && (
                      <>
                         <span className="text-muted-foreground">|</span>
@@ -287,6 +288,15 @@ function TranscriptionPanel({
                         </span>
                      </>
                   )}
+                  <div className="hidden tablet-sm:block ml-auto">
+                     {!preview && !isHorizontal && (
+                        <TranscriptionPanelStatus
+                           status={transcription?.status ?? status}
+                           onReasonOpen={() => setIsReasonOpen(true)}
+                           rejectionReason={transcription?.rejectionReason!}
+                        />
+                     )}
+                  </div>
                </div>
 
                {!preview && (
@@ -297,15 +307,16 @@ function TranscriptionPanel({
                   />
                )}
 
-               {!preview && !isHorizontal && (
-                  <TranscriptionPanelStatus
-                     status={transcription?.status ?? status}
-                     onReasonOpen={() => setIsReasonOpen(true)}
-                     rejectionReason={transcription?.rejectionReason!}
-                  />
-               )}
+               <div className="tablet-sm:hidden ml-auto">
+                  {!preview && !isHorizontal && (
+                     <TranscriptionPanelStatus
+                        status={transcription?.status ?? status}
+                        onReasonOpen={() => setIsReasonOpen(true)}
+                        rejectionReason={transcription?.rejectionReason!}
+                     />
+                  )}
+               </div>
             </div>
-
             {!isHorizontal && (
                <TranscriptionPanelActions
                   isSubmitted={isSubmitted}
@@ -323,7 +334,6 @@ function TranscriptionPanel({
                   isSubmitting={submitMutation.isPending}
                />
             )}
-
             {!preview && isHorizontal && (
                <TranscriptionPanelStatus
                   status={transcription?.status ?? status}
