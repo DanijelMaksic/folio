@@ -127,7 +127,6 @@ function ActivityList({
                <Button
                   type="button"
                   variant="outline"
-                  size="sm"
                   disabled={page <= 1}
                   onClick={() => onPageChange(page - 1)}
                >
@@ -136,7 +135,6 @@ function ActivityList({
                <Button
                   type="button"
                   variant="outline"
-                  size="sm"
                   disabled={page >= data.totalPages}
                   onClick={() => onPageChange(page + 1)}
                >

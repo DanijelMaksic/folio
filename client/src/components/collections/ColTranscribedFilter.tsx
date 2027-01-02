@@ -41,7 +41,7 @@ function ColTranscribedFilter({ onSetStatus, status }: Props) {
                   <DropdownMenuItem
                      onClick={() => onSetStatus('all-collections')}
                   >
-                     All documents{' '}
+                     All collections{' '}
                      {status === 'all-collections' && (
                         <Check className="ml-auto size-4" />
                      )}

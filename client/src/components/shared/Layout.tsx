@@ -1,3 +1,4 @@
+import BottomNav from '@/components/shared/BottomNav';
 import Footer from '@/components/shared/Footer';
 import Header from '@/components/shared/Header';
 import ScrollToTop from '@/components/shared/ScrollToTop';
@@ -27,6 +28,7 @@ function Layout() {
             <Outlet />
          </main>
          {!fixedHeight && <Footer />}
+         {!focusMode && <BottomNav />}
       </div>
    );
 }

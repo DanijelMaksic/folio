@@ -41,10 +41,15 @@ function PromoteAdmins() {
 
    return (
       <section className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
-         <SectionHeading
-            title="Promote editors to admin role"
-            count={editors?.length}
-         ></SectionHeading>
+         <div className="phone:hidden">
+            <SectionHeading
+               title="Promote editors to admin role"
+               count={editors?.length}
+            />
+         </div>
+         <div className="hidden phone:block">
+            <SectionHeading title="Editor list" count={editors?.length} />
+         </div>
 
          {!editors?.length ? (
             <div className="rounded-lg p-10 text-center text-stone-500 flex flex-col items-center">
@@ -63,9 +68,9 @@ function PromoteAdmins() {
                {editors.map((e) => (
                   <li
                      key={e.id}
-                     className="flex items-center justify-between gap-3 p-3"
+                     className="flex phone:flex-col items-center justify-between gap-3 p-3"
                   >
-                     <div className="flex items-center gap-3 text-sm">
+                     <div className="flex items-center phone:self-start gap-3 text-sm">
                         {e.image ? (
                            <Link to={`/users/${e.username}`}>
                               <img
@@ -94,14 +99,14 @@ function PromoteAdmins() {
                         </div>
                      </div>
 
-                     <div className="flex phone:flex-col items-center gap-3">
+                     <div className="flex items-center gap-3 phone:grid phone:grid-cols-2 phone:w-full">
                         <Link
                            to={`/users/${e.username}`}
-                           className="border rounded-md px-3 py-1.5 font-medium hover:bg-muted"
+                           className="border rounded-md px-3 py-2 font-medium hover:bg-muted phone:text-center"
                         >
                            View profile
                         </Link>
-                        <Button size="sm" onClick={() => setSelected(e)}>
+                        <Button onClick={() => setSelected(e)}>
                            Make admin
                         </Button>
                      </div>

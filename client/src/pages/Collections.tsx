@@ -19,6 +19,7 @@ import CategorySidebar from '@/components/categories/CategorySidebar';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 import NoResultsMessage from '@/components/shared/NoResultsMessage';
 import { CollectionListSkeleton } from '@/components/shared/Skeletons';
+import ControlsDrawer from '@/components/shared/ControlsDrawer';
 
 export type CollectionSort =
    | 'newest'
@@ -42,6 +43,15 @@ const SORT_LABELS: Record<CollectionSort, string> = {
    'most-completed': 'Most completed',
    'least-completed': 'Least completed',
 };
+
+const STATUS_OPTIONS: { value: CollectionStatusType; label: string }[] = [
+   { value: 'all-collections', label: 'All collections' },
+   { value: 'in-progress', label: 'In progress' },
+   { value: 'not-started', label: 'Not started' },
+   { value: 'completed', label: 'Completed' },
+];
+
+const SORT_OPTIONS = SORTS.map((s) => ({ value: s, label: SORT_LABELS[s] }));
 
 export type CollectionStatusType =
    | 'all-collections'
@@ -184,11 +194,25 @@ export default function Collections() {
          <div className="flex items-center justify-between gap-3 border-b phone:border-none pb-3 mb-4">
             <h1 className="text-2xl font-semibold phone:hidden">Collections</h1>
 
-            <div className="flex items-center gap-3">
-               <SearchBar
-                  placeholder="Search collections..."
-                  value={inputValue}
-                  onChange={setInputValue}
+            <div className="flex items-center gap-3 phone-lg:w-full">
+               <div className="contents phone-lg:block phone-lg:min-w-0 phone-lg:flex-1">
+                  <SearchBar
+                     placeholder="Search collections..."
+                     value={inputValue}
+                     onChange={setInputValue}
+                  />
+               </div>
+
+               <ControlsDrawer
+                  category={category}
+                  status={status}
+                  sort={sort}
+                  statusOptions={STATUS_OPTIONS}
+                  sortOptions={SORT_OPTIONS}
+                  onSetCategory={handleSetCategory}
+                  onSetStatus={handleSetStatus}
+                  onSetSort={handleSetSort}
+                  onClearAll={handleClearAll}
                />
 
                <div className="tablet-sm:hidden">
@@ -244,6 +268,7 @@ export default function Collections() {
                   {canTranscribe && (
                      <Button
                         onClick={() => setIsCreateOpen(true)}
+                        aria-label="Create collection"
                         className="hidden dark:font-semibold tablet:block"
                      >
                         <Plus />

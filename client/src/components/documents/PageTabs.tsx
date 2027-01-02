@@ -28,7 +28,9 @@ function PageTabs({
          onValueChange={(value) => onTabChange(String(value))}
          className={focusMode ? 'flex h-full min-h-0 flex-col' : undefined}
       >
-         <div className="flex justify-between items-center gap-3 mt-1 mb-2">
+         <div
+            className={`flex justify-between items-center gap-3 mt-1 mb-2 ${focusMode ? 'phone-lg:m-0' : ''}`}
+         >
             {!focusMode ? (
                <TabsList>
                   <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -64,7 +66,9 @@ function PageTabs({
                   </TabsTrigger>
                </TabsList>
             ) : (
-               <h1 className="text-2xl font-semibold">
+               <h1
+                  className={`text-2xl font-semibold ${focusMode ? 'phone-lg:hidden' : ''}`}
+               >
                   {' '}
                   {pageTitle.length > 80
                      ? `${pageTitle.slice(0, 80)}...`

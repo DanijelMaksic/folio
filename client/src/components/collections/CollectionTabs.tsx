@@ -38,6 +38,8 @@ export interface CollectionTabsProps {
    onAddDocuments: () => void;
    onClearAll: () => void;
    isProgressSort: boolean;
+   inputValue: string;
+   setInputValue: (value: string) => void;
 }
 
 function CollectionTabs({
@@ -56,6 +58,8 @@ function CollectionTabs({
    onAddDocuments,
    onClearAll,
    isProgressSort,
+   inputValue,
+   setInputValue,
 }: CollectionTabsProps) {
    return (
       <Tabs
@@ -77,6 +81,8 @@ function CollectionTabs({
             <CollectionDocumentsTab
                isLoadingDocs={isLoadingDocs}
                displayedDocuments={displayedDocuments}
+               inputValue={inputValue}
+               setInputValue={setInputValue}
                search={search}
                status={status}
                page={page}

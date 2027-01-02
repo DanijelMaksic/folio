@@ -108,11 +108,13 @@ function RoleRequestsTab() {
             </p>
          )}
 
-         <div className="flex items-center justify-between gap-3 mb-3 phone:hidden">
-            <SectionHeading
-               title="Pending requests"
-               count={data?.length}
-            ></SectionHeading>
+         <div className="flex items-center justify-between gap-3 mb-3">
+            <div className="phone:hidden">
+               <SectionHeading title="Pending requests" count={data?.length} />
+            </div>
+            <div className="hidden phone:block">
+               <SectionHeading title="Requests" count={data?.length} />
+            </div>
 
             {!!data.length && (
                <div
@@ -225,7 +227,7 @@ function RoleRequestsTab() {
                            {request.message}
                         </blockquote>
 
-                        <div className="flex justify-end gap-2">
+                        <div className="flex justify-end gap-2 phone:grid phone:grid-cols-2">
                            <Button
                               variant="destructive"
                               disabled={busy}

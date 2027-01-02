@@ -143,7 +143,6 @@ function ReplaceImageModal({
                   <Button
                      type="button"
                      variant="outline"
-                     size="sm"
                      onClick={() => fileInputRef.current?.click()}
                   >
                      <Paperclip className="w-4 h-4 mr-2" />
@@ -155,7 +154,6 @@ function ReplaceImageModal({
                   <Button
                      type="button"
                      variant="outline"
-                     size="sm"
                      onClick={() => fileInputRef.current?.click()}
                   >
                      <Paperclip className="w-4 h-4 mr-2" />

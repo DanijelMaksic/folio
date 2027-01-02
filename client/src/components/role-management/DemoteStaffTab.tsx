@@ -92,8 +92,16 @@ function DemoteStaffTab() {
 
    return (
       <section className={`space-y-3 ${animateIn ? 'page-enter' : ''}`}>
-         <div className="flex items-center justify-between gap-3 phone:hidden">
-            <SectionHeading title="Editors and admins" count={staff?.length} />
+         <div className="flex items-center justify-between gap-3">
+            <div className="phone:hidden">
+               <SectionHeading
+                  title="Editors and admins"
+                  count={staff?.length}
+               />
+            </div>
+            <div className="hidden phone:block">
+               <SectionHeading title="Staff" count={staff?.length} />
+            </div>
 
             <RoleFilter onSetRole={handleSetRole} role={role} />
          </div>
@@ -146,10 +154,10 @@ function DemoteStaffTab() {
                         </span>
                      </div>
 
-                     <div className="flex items-center gap-3 phone:justify-end">
+                     <div className="flex items-center gap-3 phone:grid phone:grid-cols-2">
                         <Link
                            to={`/users/${s.username}`}
-                           className="border rounded-md px-3 py-1 font-medium hover:bg-muted"
+                           className="border rounded-md px-3 py-2 font-medium hover:bg-muted phone:text-center"
                         >
                            View profile
                         </Link>
@@ -158,11 +166,13 @@ function DemoteStaffTab() {
                            <Tooltip>
                               <TooltipTrigger
                                  render={
-                                    <span tabIndex={0} className="inline-block">
+                                    <span
+                                       tabIndex={0}
+                                       className="inline-block "
+                                    >
                                        <Button
-                                          size="sm"
                                           disabled
-                                          className="pointer-events-none dark:font-semibold"
+                                          className="pointer-events-none dark:font-semibold phone:w-full"
                                        >
                                           Demote
                                        </Button>
@@ -175,7 +185,6 @@ function DemoteStaffTab() {
                            </Tooltip>
                         ) : (
                            <Button
-                              size="sm"
                               disabled={
                                  demote.isPending || s.id === currentUser?.id
                               }

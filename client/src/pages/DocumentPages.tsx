@@ -33,6 +33,7 @@ import { Button } from '@/components/ui/button';
 import CreateCollectionModal from '@/components/collections/CreateCollectionModal';
 import CollectionPicker from '@/components/documents/CollectionPicker';
 import { DocumentDetailsSkeleton } from '@/components/shared/Skeletons';
+import ControlsDrawer from '@/components/shared/ControlsDrawer';
 
 export type SortType = 'asc' | 'desc';
 const SORTS: SortType[] = ['asc', 'desc'];
@@ -43,6 +44,14 @@ const SORT_LABELS: Record<SortType, string> = {
    asc: 'First to last',
    desc: 'Last to first',
 };
+
+const STATUS_OPTIONS: { value: StatusType; label: string }[] = [
+   { value: 'all-pages', label: 'All pages' },
+   { value: 'transcribed', label: 'Transcribed' },
+   { value: 'not-transcribed', label: 'Not transcribed' },
+];
+
+const SORT_OPTIONS = SORTS.map((s) => ({ value: s, label: SORT_LABELS[s] }));
 
 const VALID_STATUSES: StatusType[] = [
    'all-pages',
@@ -365,11 +374,23 @@ function DocumentPages() {
                >
                   <div className="flex items-center justify-center gap-3">
                      {showControls && (
-                        <div className="flex items-center justify-center gap-3 phone:hidden">
-                           <SearchBar
-                              placeholder="Search pages..."
-                              value={inputValue}
-                              onChange={setInputValue}
+                        <div className="flex items-center justify-center gap-3">
+                           <div className="contents phone:hidden">
+                              <SearchBar
+                                 placeholder="Search pages..."
+                                 value={inputValue}
+                                 onChange={setInputValue}
+                              />
+                           </div>
+
+                           <ControlsDrawer
+                              status={status}
+                              sort={sort}
+                              statusOptions={STATUS_OPTIONS}
+                              sortOptions={SORT_OPTIONS}
+                              onSetStatus={handleSetStatus}
+                              onSetSort={handleSetSort}
+                              onClearAll={handleClearAll}
                            />
 
                            <div className="tablet-sm:hidden">

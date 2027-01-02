@@ -72,7 +72,7 @@ function ActionsMenu({
                   onClick={onAddPages}
                   data-testid="add-pages-btn"
                >
-                  <FilePlus2 className="text-muted-foreground phone:size-5" />
+                  <FilePlus2 className="text-muted-foreground size-4 phone:size-5" />
                   Add Pages
                </DropdownMenuItem>
             )}
@@ -82,7 +82,7 @@ function ActionsMenu({
                   onClick={onReplaceImage}
                   data-testid="replace-image-btn"
                >
-                  <RefreshCcw className="text-muted-foreground phone:size-5" />
+                  <RefreshCcw className="text-muted-foreground size-4 phone:size-5" />
                   Replace Image
                </DropdownMenuItem>
             )}
@@ -95,12 +95,12 @@ function ActionsMenu({
                   >
                      {inCollection ? (
                         <>
-                           <FolderPen className="text-muted-foreground phone:size-5" />
+                           <FolderPen className="text-muted-foreground size-4 phone:size-5" />
                            <span>Manage</span>
                         </>
                      ) : (
                         <>
-                           <FolderPlusCorner className="text-muted-foreground phone:size-5" />
+                           <FolderPlusCorner className="text-muted-foreground size-4 phone:size-5" />
                            <span>Save</span>
                         </>
                      )}
@@ -112,7 +112,7 @@ function ActionsMenu({
                      onClick={onAddDocuments}
                      data-testid="add-documents-btn"
                   >
-                     <FileUp className="text-muted-foreground phone:size-5" />
+                     <FileUp className="text-muted-foreground size-4 phone:size-5" />
                      Manage
                   </DropdownMenuItem>
                )}
@@ -122,7 +122,7 @@ function ActionsMenu({
                      onClick={onEdit}
                      data-testid="edit-modal-btn"
                   >
-                     <Pencil className="text-muted-foreground phone:size-5" />
+                     <Pencil className="text-muted-foreground size-4 phone:size-5" />
                      Edit
                   </DropdownMenuItem>
                )}
@@ -134,7 +134,7 @@ function ActionsMenu({
                      className="dark:text-red-400 dark:focus:bg-red-900! dark:focus:text-red-300 dark:*:[svg]:text-red-400!"
                      onClick={onDelete}
                   >
-                     <Trash className="phone:size-5" />
+                     <Trash className="size-4 phone:size-5" />
                      Delete
                   </DropdownMenuItem>
                )}

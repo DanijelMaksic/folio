@@ -42,7 +42,7 @@ function Nav() {
    return (
       <>
          <NavigationMenu>
-            <NavigationMenuList className="gap-3 tablet:hidden">
+            <NavigationMenuList className="gap-3 tablet-sm:hidden">
                <NavigationMenuItem>
                   <NavigationMenuLink
                      className={linkStyle}
@@ -151,13 +151,13 @@ function Nav() {
                                  navigate(`/users/${user.username}`)
                               }
                            >
-                              <User className="text-muted-foreground phone:size-5" />
+                              <User className="text-muted-foreground size-4 phone:size-5" />
                               Profile
                            </DropdownMenuItem>
                            <DropdownMenuItem
                               onClick={() => navigate('/dashboard/settings')}
                            >
-                              <Settings className="text-muted-foreground phone:size-5" />
+                              <Settings className="text-muted-foreground size-4 phone:size-5" />
                               Profile settings
                            </DropdownMenuItem>
                            {isEditor(user.globalRole) && (
@@ -169,7 +169,7 @@ function Nav() {
                                        navigate('/dashboard/review')
                                     }
                                  >
-                                    <ListChecks className="text-muted-foreground phone:size-5" />
+                                    <ListChecks className="text-muted-foreground size-4 phone:size-5" />
                                     Review queue
                                  </DropdownMenuItem>
                               </>
@@ -178,7 +178,7 @@ function Nav() {
                            <DropdownMenuItem
                               onClick={() => navigate('/dashboard/categories')}
                            >
-                              <Tag className="text-muted-foreground phone:size-5" />
+                              <Tag className="text-muted-foreground size-4 phone:size-5" />
                               Categories
                            </DropdownMenuItem>
 
@@ -186,7 +186,7 @@ function Nav() {
                               <DropdownMenuItem
                                  onClick={() => navigate('/dashboard/roles')}
                               >
-                                 <KeyRound className="text-muted-foreground phone:size-5" />
+                                 <KeyRound className="text-muted-foreground size-4 phone:size-5" />
                                  Role management
                               </DropdownMenuItem>
                            )}
@@ -206,7 +206,7 @@ function Nav() {
                                  })
                               }
                            >
-                              <LogOut className="text-muted-foreground phone:size-5" />
+                              <LogOut className="text-muted-foreground size-4 phone:size-5" />
                               Sign out
                            </DropdownMenuItem>
                         </DropdownMenuGroup>

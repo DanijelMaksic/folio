@@ -19,6 +19,7 @@ import {
 import SectionHeading from '@/components/shared/SectionHeading';
 import { AuditSkeleton } from '@/components/dashboard/DashboardSkeletons';
 import { useState } from 'react';
+import ControlsDrawer from '@/components/shared/ControlsDrawer';
 
 type RoleChangesSort = 'newest' | 'oldest';
 
@@ -32,6 +33,14 @@ const SORT_LABELS: Record<RoleChangesSort, string> = {
 export type RoleChangeType = 'all' | 'promotion' | 'demotion';
 
 const VALID_ROLES: RoleChangeType[] = ['all', 'promotion', 'demotion'];
+
+const TYPE_OPTIONS: { value: RoleChangeType; label: string }[] = [
+   { value: 'all', label: 'All' },
+   { value: 'promotion', label: 'Promotion' },
+   { value: 'demotion', label: 'Demotion' },
+];
+
+const SORT_OPTIONS = SORTS.map((s) => ({ value: s, label: SORT_LABELS[s] }));
 
 function UserRef({
    id,
@@ -108,6 +117,7 @@ function AuditLogTab() {
          } else {
             next.set('role', newType);
          }
+         next.set('page', '1');
          return next;
       });
    };
@@ -118,13 +128,24 @@ function AuditLogTab() {
 
    return (
       <div className={`${animateIn ? 'page-enter' : ''}`}>
-         <div className="flex items-center justify-between gap-3 phone:hidden">
+         <div className="flex items-center justify-between gap-3 phone:mb-3">
             <SectionHeading
                title="Role changes"
                count={data?.roleChanges.length}
             ></SectionHeading>
 
-            <div className="flex items-center gap-3">
+            <ControlsDrawer
+               statusLabel="Type"
+               status={type}
+               sort={sort}
+               statusOptions={TYPE_OPTIONS}
+               sortOptions={SORT_OPTIONS}
+               onSetStatus={handleSetType}
+               onSetSort={handleSetSort}
+               onClearAll={() => handleSetType('all')}
+            />
+
+            <div className="flex items-center gap-3 tablet-sm:hidden">
                <RoleChangeTypeFilter onSetType={handleSetType} type={type} />
 
                <div

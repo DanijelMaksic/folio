@@ -67,7 +67,7 @@ function RoleRequestCard({ globalRole }: RoleRequestCardProps) {
                      </p>
                   )}
                </div>
-               <Button size="sm" onClick={() => setOpen(true)}>
+               <Button onClick={() => setOpen(true)}>
                   {wasRejected ? 'Request again' : ' Become an editor'}
                </Button>
             </div>

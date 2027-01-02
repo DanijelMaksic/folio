@@ -299,13 +299,15 @@ function TranscriptionPanel({
                   </div>
                </div>
 
-               {!preview && (
-                  <TranscriptionToolbar
-                     disabled={isSubmitted || isBlank}
-                     onWrap={(tag) => wrapSelection(`<${tag}>`, `</${tag}>`)}
-                     onIllegible={insertIllegible}
-                  />
-               )}
+               <div className="phone:hidden">
+                  {!preview && (
+                     <TranscriptionToolbar
+                        disabled={isSubmitted || isBlank}
+                        onWrap={(tag) => wrapSelection(`<${tag}>`, `</${tag}>`)}
+                        onIllegible={insertIllegible}
+                     />
+                  )}
+               </div>
 
                <div className="tablet-sm:hidden ml-auto">
                   {!preview && !isHorizontal && (
@@ -341,6 +343,15 @@ function TranscriptionPanel({
                   rejectionReason={transcription?.rejectionReason!}
                />
             )}
+            <div className="hidden phone:block">
+               {!preview && (
+                  <TranscriptionToolbar
+                     disabled={isSubmitted || isBlank}
+                     onWrap={(tag) => wrapSelection(`<${tag}>`, `</${tag}>`)}
+                     onIllegible={insertIllegible}
+                  />
+               )}
+            </div>
          </div>
 
          {showRestore && !isSubmitted && (
@@ -350,12 +361,10 @@ function TranscriptionPanel({
             >
                <span>You have unsaved changes from an earlier session.</span>
                <div className="flex gap-2">
-                  <Button size="sm" variant="outline" onClick={discardDraft}>
+                  <Button variant="outline" onClick={discardDraft}>
                      Discard
                   </Button>
-                  <Button size="sm" onClick={restoreDraft}>
-                     Restore
-                  </Button>
+                  <Button onClick={restoreDraft}>Restore</Button>
                </div>
             </div>
          )}

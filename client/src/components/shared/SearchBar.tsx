@@ -27,7 +27,7 @@ function SearchBar({
             value={value}
             id="search"
             data-testid="search-bar"
-            className="border-border min-w-60 bg-background"
+            className="border-border min-w-60 bg-background phone-lg:min-w-0 phone-lg:w-full"
          />
       </>
    );

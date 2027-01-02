@@ -23,6 +23,7 @@ import { DocumentStatusType } from '@/pages/Documents';
 import DocumentPicker from '@/components/collections/DocumentPicker';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
 import { CollectionDetailsSkeleton } from '@/components/shared/Skeletons';
+import ControlsDrawer from '@/components/shared/ControlsDrawer';
 
 type DocumentSort =
    | 'newest'
@@ -46,6 +47,15 @@ const SORT_LABELS: Record<DocumentSort, string> = {
    'most-completed': 'Most completed',
    'least-completed': 'Least completed',
 };
+
+const STATUS_OPTIONS: { value: DocumentStatusType; label: string }[] = [
+   { value: 'all-documents', label: 'All documents' },
+   { value: 'in-progress', label: 'In progress' },
+   { value: 'not-started', label: 'Not started' },
+   { value: 'completed', label: 'Completed' },
+];
+
+const SORT_OPTIONS = SORTS.map((s) => ({ value: s, label: SORT_LABELS[s] }));
 
 const VALID_STATUSES: DocumentStatusType[] = [
    'all-documents',
@@ -114,16 +124,27 @@ function CollectionDetails() {
    }, [debouncedSearch]);
 
    const handleSetSort = (newSort: DocumentSort) => {
+      setPage(1);
       setSearchParams((prev) => {
          const next = new URLSearchParams(prev);
          if (newSort === 'newest') next.delete('sort');
          else next.set('sort', newSort);
-         next.set('page', '1');
+         return next;
+      });
+   };
+
+   const handleSetStatus = (newStatus: DocumentStatusType) => {
+      setPage(1);
+      setSearchParams((prev) => {
+         const next = new URLSearchParams(prev);
+         if (newStatus === 'all-documents') next.delete('status');
+         else next.set('status', newStatus);
          return next;
       });
    };
 
    const handleClearAll = () => {
+      setPage(1);
       setSearch('');
       setDebouncedSearch('');
       setSearchParams(
@@ -131,7 +152,6 @@ function CollectionDetails() {
             const next = new URLSearchParams(prev);
             next.delete('status');
             next.delete('search');
-            next.set('page', '1');
             return next;
          },
          { replace: true },
@@ -213,19 +233,6 @@ function CollectionDetails() {
       deleteCollection.mutate({ id: collectionId as string });
    };
 
-   const handleSetStatus = (newStatus: DocumentStatusType) => {
-      setSearchParams((prev) => {
-         const next = new URLSearchParams(prev);
-         if (newStatus === 'all-documents') {
-            next.delete('status');
-         } else {
-            next.set('status', newStatus);
-         }
-         next.set('page', '1');
-         return next;
-      });
-   };
-
    function handleTabChange(value: string) {
       setSearchParams(
          (prev) => {
@@ -264,8 +271,7 @@ function CollectionDetails() {
    if (!collection) return <p>Collection not found</p>;
 
    const showControls =
-      (displayedDocuments?.length! > 0 && tab === 'documents') ||
-      hasActiveFilter;
+      tab === 'documents' && (!!displayedDocuments?.length || hasActiveFilter);
 
    return (
       <div
@@ -289,25 +295,38 @@ function CollectionDetails() {
                onAddDocuments={() => setIsPickerOpen(true)}
                onClearAll={handleClearAll}
                isProgressSort={isProgressSort}
+               inputValue={search}
+               setInputValue={setSearch}
             >
-               <div className="flex items-center justify-end gap-3">
-                  {' '}
+               <div className="flex items-center justify-end gap-3 phone-lg:min-w-0 phone-lg:flex-1">
                   {showControls && (
-                     <div className="flex items-center justify-end gap-3 phone:hidden">
-                        <SearchBar
-                           placeholder="Search documents..."
-                           value={search}
-                           onChange={setSearch}
+                     <div className="flex items-center justify-end gap-3 phone-lg:min-w-0 phone-lg:flex-1">
+                        <div className="contents phone-lg:block phone-lg:min-w-0 phone-lg:flex-1 phone:hidden">
+                           <SearchBar
+                              placeholder="Search documents..."
+                              value={search}
+                              onChange={setSearch}
+                           />
+                        </div>
+
+                        <ControlsDrawer
+                           status={status}
+                           sort={sort}
+                           statusOptions={STATUS_OPTIONS}
+                           sortOptions={SORT_OPTIONS}
+                           onSetStatus={handleSetStatus}
+                           onSetSort={handleSetSort}
+                           onClearAll={handleClearAll}
                         />
 
-                        <div className="tablet:hidden">
+                        <div className="tablet-sm:hidden">
                            <DocTranscribedFilter
                               onSetStatus={handleSetStatus}
                               status={status}
                            />{' '}
                         </div>
 
-                        <div className="flex items-center gap-2.5 tablet:hidden">
+                        <div className="flex items-center gap-2.5 tablet-sm:hidden">
                            <span className="pl-3">
                               <ArrowUpDown
                                  className="text-stone-500"

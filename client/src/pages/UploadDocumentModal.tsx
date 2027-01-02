@@ -315,7 +315,6 @@ export default function UploadDocumentModal({
                   <Button
                      type="button"
                      variant="outline"
-                     size="sm"
                      className="mb-2"
                      onClick={() => fileInputRef.current?.click()}
                   >

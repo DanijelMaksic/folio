@@ -62,14 +62,13 @@ function AboutTab({ collection }: { collection: Collection }) {
                   </p>
                   {canEdit && (
                      <>
-                        <p className="text-sm text-stone-500">
+                        <p className="text-sm text-stone-500 phone:text-center">
                            Explain what this collection is about and why it
                            matters.
                         </p>
                         <Button
                            type="button"
                            variant="outline"
-                           size="sm"
                            className="mt-3"
                            onClick={() => setIsEditOpen(true)}
                         >

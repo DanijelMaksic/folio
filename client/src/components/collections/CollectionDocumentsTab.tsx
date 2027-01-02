@@ -7,6 +7,7 @@ import { Collection } from '@shared';
 import { FunnelX, Layers, SearchX } from 'lucide-react';
 import { ReactElement } from 'react';
 import type { inferRouterOutputs } from '@trpc/server';
+import SearchBar from '@/components/shared/SearchBar';
 
 export type DisplayedDocument =
    inferRouterOutputs<AppRouter>['documents']['list']['documents'][number];
@@ -25,6 +26,8 @@ interface Props {
    onAddDocuments: () => void;
    onClearAll: () => void;
    isProgressSort: boolean;
+   inputValue: string;
+   setInputValue: (value: string) => void;
 }
 
 function CollectionDocumentsTab({
@@ -39,9 +42,24 @@ function CollectionDocumentsTab({
    onAddDocuments,
    onClearAll,
    isProgressSort,
+   inputValue,
+   setInputValue,
 }: Props) {
    return (
       <div className="space-y-4">
+         {(!!displayedDocuments?.length ||
+            !!inputValue ||
+            !!search ||
+            status !== 'all-documents') && (
+            <div className="hidden phone:block">
+               <SearchBar
+                  placeholder="Search documents..."
+                  value={inputValue}
+                  onChange={setInputValue}
+               />
+            </div>
+         )}
+
          {isLoadingDocs ? (
             <p className="text-muted-foreground">Loading documents...</p>
          ) : !displayedDocuments?.length ? (
@@ -116,7 +134,7 @@ function CollectionDocumentsTab({
                )}
             </div>
          ) : (
-            <div className="grid grid-cols-5 tablet:grid-cols-4 tablet-sm:grid-cols-3 phone:grid-cols-2 gap-4 tablet-sm:gap-2 phone-lg:gap-1.5 transition-opacity duration-150">
+            <div className="grid grid-cols-6 laptop:grid-cols-5 tablet:grid-cols-4 tablet-sm:grid-cols-3 phone:grid-cols-2 gap-4 tablet-sm:gap-2 phone-lg:gap-1.5 transition-opacity duration-150">
                {displayedDocuments.map((document) => (
                   <DocumentCard document={document} key={document.id} />
                ))}

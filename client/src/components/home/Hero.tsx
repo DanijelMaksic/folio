@@ -18,7 +18,7 @@ function Hero() {
             className="absolute inset-0 -z-10 bg-teal-950/80 dark:bg-teal-950/82"
          />
 
-         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 py-44 phone:py-22 text-center text-shadow-lg">
+         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 phone:px-4 py-44 phone:py-22 text-center text-shadow-lg">
             <h1 className="font-serif text-5xl phone:text-4xl font-semibold text-white">
                Read and transcribe historical documents
             </h1>

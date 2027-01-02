@@ -81,7 +81,6 @@ export function SuggestionNotifications() {
                      <Button
                         type="button"
                         variant="outline"
-                        size="sm"
                         disabled={dismiss.isPending}
                         className="phone:basis-full"
                         onClick={() => dismiss.mutate({ id: n.id })}

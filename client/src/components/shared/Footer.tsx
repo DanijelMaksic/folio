@@ -53,8 +53,8 @@ function Footer() {
                </p>
             </div>
 
-            <nav aria-label="Footer">
-               <ul className="flex flex-wrap items-center phone:justify-center gap-y-2  gap-x-6 tablet:gap-x-3">
+            <nav aria-label="Footer" className="phone-lg:hidden">
+               <ul className="flex flex-wrap items-center phone:justify-center gap-y-2  gap-x-8 tablet:gap-x-3">
                   {[...explore, ...account].map((link) => (
                      <li
                         key={link.to + link.label}

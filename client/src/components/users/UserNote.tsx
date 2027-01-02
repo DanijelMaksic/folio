@@ -164,7 +164,6 @@ function UserNote({ note }: { note: Props }) {
                   <div className="flex gap-2">
                      <Button
                         type="button"
-                        size="sm"
                         variant="outline"
                         disabled={update.isPending}
                         onClick={cancelEdit}
@@ -174,7 +173,6 @@ function UserNote({ note }: { note: Props }) {
 
                      <Button
                         type="submit"
-                        size="sm"
                         className="dark:font-semibold"
                         disabled={!isDirty || update.isPending || length > 1000}
                      >

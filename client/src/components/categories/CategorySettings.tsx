@@ -154,7 +154,6 @@ export default function CategorySettings() {
                               autoFocus
                            />
                            <Button
-                              size="sm"
                               type="submit"
                               className="dark:font-semibold"
                               disabled={
@@ -165,7 +164,6 @@ export default function CategorySettings() {
                               Save
                            </Button>
                            <Button
-                              size="sm"
                               type="button"
                               variant="outline"
                               onClick={() => setEditing(null)}
@@ -191,7 +189,6 @@ export default function CategorySettings() {
                                  <div className="flex items-center gap-3">
                                     {' '}
                                     <Button
-                                       size="sm"
                                        variant="outline"
                                        onClick={() => {
                                           setError('');
@@ -205,7 +202,6 @@ export default function CategorySettings() {
                                        Rename
                                     </Button>
                                     <Button
-                                       size="sm"
                                        variant="outline"
                                        onClick={() => {
                                           setError('');
@@ -219,7 +215,6 @@ export default function CategorySettings() {
                                        <Pencil />
                                     </Button>
                                     <Button
-                                       size="sm"
                                        variant="destructive"
                                        onClick={() => {
                                           setError('');
@@ -230,7 +225,6 @@ export default function CategorySettings() {
                                        Delete
                                     </Button>
                                     <Button
-                                       size="sm"
                                        variant="destructive"
                                        onClick={() => {
                                           setError('');

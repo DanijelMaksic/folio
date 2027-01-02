@@ -3,6 +3,7 @@
 - New E2E and unit tests
 - Border color follows the cursor (cursor has primary color radius on hover)
 - Upload a doc, or create a col from dashboard
+- Add number of used filters on filter button (phone)
 
 ## Things to fix
 

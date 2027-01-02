@@ -33,12 +33,12 @@ function TranscriptionPanelActions({
    isSubmitting,
 }: Props) {
    return (
-      <div className="flex gap-2 items-center phone: justify-end shrink-0">
+      <div className="flex flex-wrap phone:flex-col gap-2 items-center justify-end shrink-0">
          {' '}
          {!isSubmitted && (
             <>
                {!preview && (
-                  <div className="flex items-center gap-2 mr-4">
+                  <div className="flex items-center gap-2 mr-4 phone:mr-0 phone:w-full phone:justify-end">
                      <label htmlFor="blank-checkbox">Mark as blank</label>
                      <Checkbox
                         onCheckedChange={(v) => setIsBlank(v === true)}
@@ -51,7 +51,7 @@ function TranscriptionPanelActions({
                )}
 
                <button
-                  className="px-3 py-1 text-sm border disabled:pointer-events-none rounded hover:bg-muted dark:hover:bg-input/30 disabled:opacity-50"
+                  className="px-3 py-1 phone:hidden text-sm border disabled:pointer-events-none rounded hover:bg-muted dark:hover:bg-input/30 disabled:opacity-50"
                   onClick={() => setPreview(!preview)}
                   disabled={isSaving || !transcriptionContent.trim() || isBlank}
                >
@@ -62,7 +62,7 @@ function TranscriptionPanelActions({
                   <TooltipTrigger
                      render={
                         <button
-                           className="px-3 py-1 text-sm border disabled:pointer-events-none rounded hover:bg-muted disabled:opacity-50 dark:hover:bg-input/30"
+                           className="px-3 py-1 phone:hidden text-sm border disabled:pointer-events-none rounded hover:bg-muted disabled:opacity-50 dark:hover:bg-input/30"
                            onClick={handleSave}
                            disabled={isSaving || !hasContent}
                         >
@@ -79,12 +79,32 @@ function TranscriptionPanelActions({
                </Tooltip>
 
                <button
-                  className="px-3 py-1 text-sm bg-primary text-primary-foreground disabled:pointer-events-none rounded dark:font-semibold hover:opacity-90 disabled:opacity-50"
+                  className="px-3 py-1 text-sm bg-primary text-primary-foreground disabled:pointer-events-none rounded dark:font-semibold hover:opacity-90 disabled:opacity-50 phone:w-full phone:py-2"
                   onClick={() => setIsSubmitOpen(true)}
                   disabled={isSubmitting || !hasContent}
                >
                   {isSubmitting ? 'Submitting...' : 'Submit'}
                </button>
+
+               <div className="hidden phone:grid grid-cols-2 gap-3 w-full">
+                  <button
+                     className="px-3 py-2 text-sm border disabled:pointer-events-none rounded hover:bg-muted dark:hover:bg-input/30 disabled:opacity-50"
+                     onClick={() => setPreview(!preview)}
+                     disabled={
+                        isSaving || !transcriptionContent.trim() || isBlank
+                     }
+                  >
+                     {preview ? 'Edit' : 'Preview'}
+                  </button>
+
+                  <button
+                     className="px-3 py-2 text-sm border disabled:pointer-events-none rounded hover:bg-muted disabled:opacity-50 dark:hover:bg-input/30"
+                     onClick={handleSave}
+                     disabled={isSaving || !hasContent}
+                  >
+                     {isSaving ? 'Saving...' : 'Save'}
+                  </button>
+               </div>
             </>
          )}
       </div>

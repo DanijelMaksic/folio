@@ -40,7 +40,7 @@ function SignInModal({
                <Button
                   type="button"
                   onClick={() => navigate('/sign-in')}
-                  className="dark:font-semibold"
+                  className="dark:font-semibold phone:order-1"
                >
                   Sign in
                </Button>

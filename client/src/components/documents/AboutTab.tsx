@@ -69,7 +69,7 @@ function AboutTab({ document }: { document: Document }) {
 
                   {canEdit && (
                      <>
-                        <p className="text-sm text-stone-500">
+                        <p className="text-sm text-stone-500 phone:text-center">
                            Explain what this document is about, when it’s from
                            and why it matters.
                         </p>
@@ -77,7 +77,6 @@ function AboutTab({ document }: { document: Document }) {
                         <Button
                            type="button"
                            variant="outline"
-                           size="sm"
                            className="mt-3"
                            onClick={() => setIsEditOpen(true)}
                         >

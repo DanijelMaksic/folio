@@ -81,7 +81,7 @@ function RevisionHistoryTab() {
          <div className="space-y-3 shadow-lg bg-muted rounded-md px-4 py-3 mb-13">
             <h2 className="text-lg font-medium">Revision history</h2>
 
-            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-2 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50">
+            <div className="text-stone-500 dark:text-stone-500 flex flex-col items-center gap-2 py-10 text-center text-[1rem] border dark:border-none rounded-md bg-background/50 phone:px-3">
                <FileClock
                   size={90}
                   strokeWidth={1.2}
@@ -152,7 +152,7 @@ function RevisionHistoryTab() {
                   strokeWidth={1.2}
                   className="text-stone-400 dark:text-stone-700"
                />
-               <div className="flex flex-col items-center">
+               <div className="flex flex-col items-center px-3">
                   <span>No revisions yet</span>
                   <span>
                      Your drafts and submissions for this page will appear here

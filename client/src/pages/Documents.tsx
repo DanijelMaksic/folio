@@ -19,6 +19,7 @@ import CategorySidebar from '@/components/categories/CategorySidebar';
 import UploadDocumentModal from '@/pages/UploadDocumentModal';
 import NoResultsMessage from '@/components/shared/NoResultsMessage';
 import { DocumentGridSkeleton } from '@/components/shared/Skeletons';
+import ControlsDrawer from '@/components/shared/ControlsDrawer';
 
 export type DocumentSort =
    | 'newest'
@@ -42,6 +43,15 @@ const SORT_LABELS: Record<DocumentSort, string> = {
    'most-completed': 'Most completed',
    'least-completed': 'Least completed',
 };
+
+const STATUS_OPTIONS: { value: CollectionStatusType; label: string }[] = [
+   { value: 'all-documents', label: 'All documents' },
+   { value: 'in-progress', label: 'In progress' },
+   { value: 'not-started', label: 'Not started' },
+   { value: 'completed', label: 'Completed' },
+];
+
+const SORT_OPTIONS = SORTS.map((s) => ({ value: s, label: SORT_LABELS[s] }));
 
 export type DocumentStatusType =
    | 'all-documents'
@@ -187,11 +197,25 @@ export default function Documents() {
                Documents
             </h1>
 
-            <div className="flex items-center gap-3">
-               <SearchBar
-                  placeholder="Search documents..."
-                  value={inputValue}
-                  onChange={setInputValue}
+            <div className="flex items-center gap-3 phone-lg:w-full">
+               <div className="contents phone-lg:block phone-lg:min-w-0 phone-lg:flex-1">
+                  <SearchBar
+                     placeholder="Search documents..."
+                     value={inputValue}
+                     onChange={setInputValue}
+                  />
+               </div>
+
+               <ControlsDrawer
+                  category={category}
+                  status={status}
+                  sort={sort}
+                  statusOptions={STATUS_OPTIONS}
+                  sortOptions={SORT_OPTIONS}
+                  onSetCategory={handleSetCategory}
+                  onSetStatus={handleSetStatus}
+                  onSetSort={handleSetSort}
+                  onClearAll={handleClearAll}
                />
 
                <div className="tablet-sm:hidden">
@@ -246,6 +270,7 @@ export default function Documents() {
                {canTranscribe && (
                   <Button
                      onClick={() => setIsUploadOpen(true)}
+                     aria-label="Upload document"
                      className="hidden dark:font-semibold tablet:block"
                   >
                      <Plus />

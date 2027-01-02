@@ -113,7 +113,7 @@ function VersionsTab() {
                   strokeWidth={1.2}
                   className="text-stone-400 dark:text-stone-700"
                />
-               <div className="flex flex-col items-center">
+               <div className="flex flex-col items-center px-3">
                   <span>No approved transcriptions yet</span>
                   <span>
                      Once an editor approves a transcription, it will appear

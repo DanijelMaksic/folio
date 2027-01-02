@@ -242,6 +242,8 @@ function PageDetails() {
 
    const [animateIn] = useState(isLoading);
 
+   const isHistoryTab = tab === 'versions' || tab === 'revision-history';
+
    if (isLoading) {
       return (
          <PageDetailsSkeleton
@@ -259,18 +261,120 @@ function PageDetails() {
             ${animateIn ? 'page-enter' : ''}
             ${
                focusMode
-                  ? 'flex h-full flex-col px-6 pt-3 pb-4'
+                  ? 'flex h-full flex-col px-6 phone:px-3 pt-3 pb-4'
                   : 'max-w-full mx-auto py-3 px-20 tablet:px-4 mb-3'
             }`}
       >
-         <div className="hidden phone:block mb-4">
-            <div className="flex items-center justify-between gap-3 text-sm">
-               <Button variant="outline">
-                  <SlidersHorizontal />
-                  Controls
-               </Button>
+         <div className="hidden phone-lg:block">
+            <div
+               className={`flex items-center justify-between ${isHistoryTab ? 'phone-lg:justify-end' : ''} gap-3 text-sm`}
+            >
+               {canFocus && (
+                  <div className="hidden phone-lg:flex items-center justify-center gap-3 text-sm phone:mb-3">
+                     <DropdownMenu modal={false}>
+                        <DropdownMenuTrigger
+                           render={
+                              <Button
+                                 variant="outline"
+                                 className="justify-between min-w-0"
+                              >
+                                 {imagePosition === 'left' && (
+                                    <div className="flex items-center gap-2">
+                                       <span className="relative inline-flex size-4">
+                                          <span className="absolute left-[2px] top-[2px] bottom-[2.5px] w-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                          <PanelLeft className="relative size-4" />
+                                       </span>
+                                       Left
+                                    </div>
+                                 )}
+                                 {imagePosition === 'right' && (
+                                    <div className="flex items-center gap-2">
+                                       <span className="relative inline-flex size-4">
+                                          <span className="absolute right-[2px] top-[2px] bottom-[2.5px] w-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                          <PanelRight className="relative size-4" />
+                                       </span>
+                                       Right
+                                    </div>
+                                 )}
+                                 {imagePosition === 'top' && (
+                                    <div className="flex items-center gap-2">
+                                       <span className="relative inline-flex size-4">
+                                          <span className="absolute top-[2px] left-[2.5px] right-[2.5px] h-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                          <PanelTop className="relative size-4" />
+                                       </span>
+                                       Top
+                                    </div>
+                                 )}
+                                 {imagePosition === 'bottom' && (
+                                    <div className="flex items-center gap-2">
+                                       <span className="relative inline-flex size-4">
+                                          <span className="absolute bottom-[2px] left-[2.5px] right-[2.5px] h-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                          <PanelBottom className="relative size-4" />
+                                       </span>
+                                       Bottom
+                                    </div>
+                                 )}
+                                 <ChevronDown className="size-4 text-muted-foreground" />
+                              </Button>
+                           }
+                        />
 
-               <div className="flex items-center gap-3">
+                        <DropdownMenuContent className="min-w-62">
+                           <DropdownMenuGroup>
+                              <DropdownMenuItem
+                                 onClick={() => setImagePosition('left')}
+                              >
+                                 {imageLeft}
+
+                                 {imagePosition === 'left' && (
+                                    <Check className="ml-auto size-4" />
+                                 )}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                 onClick={() => setImagePosition('right')}
+                                 className="flex items-center"
+                              >
+                                 {imageRight}
+                                 {imagePosition === 'right' && (
+                                    <Check className="ml-auto size-4" />
+                                 )}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                 onClick={() => setImagePosition('top')}
+                                 className="flex items-center"
+                              >
+                                 {imageTop}
+                                 {imagePosition === 'top' && (
+                                    <Check className="ml-auto size-4" />
+                                 )}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                 onClick={() => setImagePosition('bottom')}
+                                 className="flex items-center"
+                              >
+                                 {imageBottom}
+                                 {imagePosition === 'bottom' && (
+                                    <Check className="ml-auto size-4" />
+                                 )}
+                              </DropdownMenuItem>
+                           </DropdownMenuGroup>
+                        </DropdownMenuContent>
+                     </DropdownMenu>
+
+                     <Button
+                        variant="outline"
+                        onClick={() => setFocusMode(!focusMode)}
+                        aria-label={focusMode ? 'Minimize' : 'Maximize'}
+                     >
+                        {focusMode ? <Minimize2 /> : <Maximize2 />}
+                        <span className="tablet-sm:hidden">
+                           {focusMode ? 'Minimize' : 'Maximize'}
+                        </span>
+                     </Button>
+                  </div>
+               )}
+
+               <div className="flex items-center gap-3 phone:mb-3">
                   <Pagination className="border w-fit rounded-md border-border py-1 phone:py-1.5 px-1 dark:bg-input/30 bg-white">
                      <PaginationContent>
                         <PaginationItem className="flex items-center pr-0.5">
@@ -359,8 +463,8 @@ function PageDetails() {
                               }
                            />
                         </BreadcrumbItem>
-                        <BreadcrumbSeparator />
-                        <BreadcrumbItem>
+                        <BreadcrumbSeparator className="phone:hidden" />
+                        <BreadcrumbItem className="phone:hidden">
                            <BreadcrumbPage>
                               {truncate(page.title)}
                            </BreadcrumbPage>
@@ -391,34 +495,86 @@ function PageDetails() {
                   focusMode={focusMode}
                   pageTitle={page.title}
                >
-                  <div className="flex items-center justify-center gap-3 text-sm phone:hidden">
+                  <div className="flex items-center justify-center gap-3 text-sm phone-lg:hidden">
                      {canFocus && (
-                        <div className="flex items-center justify-center gap-3 text-sm tablet-sm:hidden">
+                        <div className="flex items-center justify-center gap-3 text-sm phone-lg:hidden">
                            <DropdownMenu modal={false}>
                               <DropdownMenuTrigger
                                  render={
                                     <Button
                                        variant="outline"
-                                       className="justify-between min-w-50"
+                                       className="justify-between min-w-50 tablet-sm:min-w-0"
                                     >
                                        {imagePosition === 'left' && (
-                                          <>{imageLeft}</>
+                                          <>
+                                             {' '}
+                                             <span className="tablet-sm:hidden">
+                                                {imageLeft}
+                                             </span>{' '}
+                                             <span className="hidden tablet-sm:block">
+                                                <div className="flex items-center gap-2">
+                                                   <span className="relative inline-flex size-4">
+                                                      <span className="absolute left-[2px] top-[2px] bottom-[2.5px] w-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                                      <PanelLeft className="relative size-4" />
+                                                   </span>
+                                                </div>
+                                             </span>
+                                          </>
                                        )}
                                        {imagePosition === 'right' && (
-                                          <>{imageRight}</>
+                                          <>
+                                             {' '}
+                                             <span className="tablet-sm:hidden">
+                                                {imageRight}
+                                             </span>{' '}
+                                             <span className="hidden tablet-sm:block">
+                                                <div className="flex items-center gap-2">
+                                                   <span className="relative inline-flex size-4">
+                                                      <span className="absolute right-[2px] top-[2px] bottom-[2.5px] w-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                                      <PanelRight className="relative size-4" />
+                                                   </span>
+                                                </div>
+                                             </span>
+                                          </>
                                        )}
                                        {imagePosition === 'top' && (
-                                          <>{imageTop}</>
+                                          <>
+                                             {' '}
+                                             <span className="tablet-sm:hidden">
+                                                {imageTop}
+                                             </span>{' '}
+                                             <span className="hidden tablet-sm:block">
+                                                <div className="flex items-center gap-2">
+                                                   <span className="relative inline-flex size-4">
+                                                      <span className="absolute top-[2px] left-[2.5px] right-[2.5px] h-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                                      <PanelTop className="relative size-4" />
+                                                   </span>
+                                                </div>
+                                             </span>
+                                          </>
                                        )}
                                        {imagePosition === 'bottom' && (
-                                          <>{imageBottom}</>
+                                          <>
+                                             {' '}
+                                             <span className="tablet-sm:hidden">
+                                                {imageBottom}
+                                             </span>{' '}
+                                             <span className="hidden tablet-sm:block">
+                                                <div className="flex items-center gap-2">
+                                                   <span className="relative inline-flex size-4">
+                                                      <span className="absolute bottom-[2px] left-[2.5px] right-[2.5px] h-[4px] rounded-l-[1.5px] dark:bg-white bg-stone-900" />
+                                                      <PanelBottom className="relative size-4" />
+                                                   </span>
+                                                </div>
+                                             </span>
+                                          </>
                                        )}
                                        <ChevronDown className="size-4 text-muted-foreground" />
                                     </Button>
                                  }
                               />
 
-                              <DropdownMenuContent>
+                              <DropdownMenuContent className="tablet-sm:min-w-50">
                                  <DropdownMenuGroup>
                                     <DropdownMenuItem
                                        onClick={() => setImagePosition('left')}
@@ -465,23 +621,19 @@ function PageDetails() {
                            <Button
                               variant="outline"
                               onClick={() => setFocusMode(!focusMode)}
+                              aria-label={focusMode ? 'Minimize' : 'Maximize'}
                            >
-                              {focusMode ? (
-                                 <>
-                                    <Minimize2 /> Minimize
-                                 </>
-                              ) : (
-                                 <>
-                                    <Maximize2 /> Maximize
-                                 </>
-                              )}
+                              {focusMode ? <Minimize2 /> : <Maximize2 />}
+                              <span className="tablet-sm:hidden">
+                                 {focusMode ? 'Minimize' : 'Maximize'}
+                              </span>
                            </Button>
                         </div>
                      )}
 
                      <Pagination className="border rounded-md border-border py-1 px-1 dark:bg-input/30 bg-white">
                         <PaginationContent>
-                           <PaginationItem className="flex items-center border-r border-border pr-1">
+                           <PaginationItem className="flex items-center border-r border-border tablet-sm:border-none pr-1">
                               <button
                                  onClick={(e) => {
                                     e.preventDefault();
@@ -501,11 +653,11 @@ function PageDetails() {
                               </button>
                            </PaginationItem>
 
-                           <span className="px-2">
+                           <span className="px-2 tablet-sm:hidden">
                               Page {page.pageNumber} of {pageCount}
                            </span>
 
-                           <PaginationItem className="flex items-center border-l border-border pl-1">
+                           <PaginationItem className="flex items-center border-l border-border pl-1 tablet-sm:pl-1.5">
                               <button
                                  onClick={(e) => {
                                     e.preventDefault();
