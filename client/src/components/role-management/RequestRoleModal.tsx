@@ -90,6 +90,7 @@ function RequestRoleModal({
                      placeholder="What would you like to work on, and what experience do you have with historical documents?"
                      aria-invalid={!!errors.message}
                      {...register('message')}
+                     className="scrollbar"
                   />
                   <div className="flex justify-between text-sm">
                      <span className="text-error">

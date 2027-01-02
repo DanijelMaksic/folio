@@ -380,7 +380,7 @@ function TranscriptionPanel({
             </div>
          ) : (
             <Textarea
-               className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! dark:border-none ${
+               className={`font-serif leading-7 text-[1rem]! disabled:opacity-60 bg-background/50! disabled:caret-transparent flex-1 px-6 py-3 field-sizing-fixed! dark:border-none scrollbar ${
                   focusMode
                      ? 'min-h-0 resize-none overflow-y-auto'
                      : 'min-h-90 resize-y'
